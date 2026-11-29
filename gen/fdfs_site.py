@@ -2621,8 +2621,10 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
             f'<a class="more" href="/changes/">All changes {icon("arrow")}</a></div>{history_html(hist)}</section>'
             f'<section class="wrap block" aria-labelledby="h-mo"><div class="sec-head"><h2 id="h-mo">More offers</h2></div>'
             f'<ul class="links">{"".join(more)}</ul></section>')
-    title = fit_title([f"{name}, {cap(o)}" + ("" if live else " (ended)"), name + ("" if live else " (ended)"),
-                       f"{who(o)} offer"])
+    # decision 176: "(ended)" only when the terms' own end date has passed; an offer whose terms couldn't be re-confirmed
+    # (withdrawn: a moved or unreadable page) hasn't been shown to have ended, so its title says what we know
+    tail = "" if live else " (ended)" if status == "expired" else " (no longer shown)"
+    title = fit_title([f"{name}, {cap(o)}{tail}", f"{name}{tail}", f"{who(o)} offer{tail}", f"{who(o)} offer"])
     desc = (f"{name}, {cap(o)}. {cards_text(o)}. {validity_text(o)}. The exact terms, checked {fmt_day(o.checked_at.astimezone(IST).date())}."
             if live else f"Record of a {'movie' if o.is_movie else 'live event'} ticket offer that is no longer shown: {name}, {cap(o)}.")
     key = facts([o]) + json.dumps(hist, sort_keys=True) + status
