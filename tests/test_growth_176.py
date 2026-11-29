@@ -1,6 +1,7 @@
 """Decision 176: a gone offer's title says "(ended)" only when its terms' own end date has passed. An offer whose terms
 couldn't be re-confirmed (withdrawn: its page moved or couldn't be read) says "(no longer shown)", like its page does."""
 import copy
+import json
 import re
 import sys
 import unittest
@@ -21,10 +22,18 @@ class GoneTitles(Base):
     def test_withdrawn_offer_is_not_called_ended(self):
         day2 = copy.deepcopy(FIX)
         day2["offers"] = [o for o in day2["offers"] if o["id"] != "axis-select-district-bogo"]
-        out, _, _ = self.build(day2, name="wd176", history={"2026-11-24": FIX, "2026-11-25": day2})
+        out, result, _ = self.build(day2, name="wd176", history={"2026-11-24": FIX, "2026-11-25": day2})
         ti = title(out, "/offer/axis-select-district-bogo/")
         self.assertNotIn("(ended)", ti)
         self.assertIn("(no longer shown)", ti)
+        history_page = "/offer/axis-select-district-bogo/"
+        self.assertIn(history_page, result["pages"])
+        self.assertIn('content="noindex', (out / history_page.strip("/") / "index.html").read_text())
+        self.assertNotIn("/v2" + history_page, result["v2"])
+        live_feed = json.loads((out / "offers.json").read_text())["offers"]
+        self.assertTrue(live_feed)
+        for offer in live_feed:
+            self.assertIn("/v2/offer/" + offer["id"] + "/", result["v2"])
 
     def test_expired_offer_keeps_ended(self):
         day2 = copy.deepcopy(FIX)

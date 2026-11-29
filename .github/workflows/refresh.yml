@@ -92,10 +92,5 @@ jobs:
       # On failure, keep the read data and the spend ledger on the source branch (nothing is published), so the
       # day's two reads per page aren't wasted and the ₹2/day discovery cap keeps counting.
       - name: Keep the data of a run whose build failed (nothing published)
-        if: failure()
-        run: |
-          for f in data/offers.json data/offers.source.txt data/spotted.json data/discover-spend.json data/carry-state.json; do
-            [ -f "$f" ] && git add "$f"
-          done
-          git diff --cached --quiet || git commit -q -m "Data kept from run ${GITHUB_RUN_ID}: the build failed, nothing was published"
-          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+        if: failure() && github.ref == 'refs/heads/site-src'
+        run: sh scripts/retain_refresh_data.sh
