@@ -51,6 +51,11 @@ class V2Static(unittest.TestCase):
         want = {"/", "/this-week/", "/spotted/", "/best-card-for-movie-tickets/", g.GUIDE_PATH} | \
             {p for p in live if p.startswith(("/bank/", "/card/", "/offers-on/", "/offer/")) or p in ("/bookmyshow-offers/", "/district-offers/")}
         want = {p for p in want if p in live and p.count("/") <= 3}
+        # The reason: an offer that is gone or held keeps a live history page (expired, withdrawn, or a stub), and the
+        # v2 preview only shows offers that pass today. Those pages need no twin (29 Nov: ICICI MakeMyTrip's card page
+        # moved, its offer left the run, and its history page broke the publish).
+        shown = {g.offer_path(o["id"]) for o in self.feed["offers"]}
+        want = {p for p in want if not p.startswith("/offer/") or p in shown}
         self.assertEqual({p for p in want if V2.vp(p) not in self.pages}, set(), "live pages without a v2 twin")
         for extra in (V2.OFFERS_PATH, V2.CALC_PATH, V2.MY_PATH):
             self.assertIn(V2.vp(extra), self.pages)
