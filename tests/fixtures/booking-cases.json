@@ -1,0 +1,806 @@
+{
+ "_note": "Booking-check cases, expected results set from each issuer's own terms before the check was built (Nov 30 2026 replay). The offers are a frozen copy so a nightly refresh can't change the answers; AU's min_txn 250 is from its terms ('Minimum transaction: Rs. 250').",
+ "now": "2026-11-30T12:00:00+05:30",
+ "offers": [
+  {
+   "cap_text": "up to ₹250",
+   "cap_type": "per_ticket",
+   "card_variants": [
+    "Laksya"
+   ],
+   "category": "card",
+   "channel": "both",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": "AULAKSHYA250",
+   "condition_codes": [
+    {
+     "code": "min_tickets",
+     "quote": "Minimum two tickets need to be booked to avail the offer"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "Valid once per card per month on movies only"
+    },
+    {
+     "code": "excludes_any_other_offer_or_promotion",
+     "quote": "The offers cannot be redeemed for cash or clubbed with any other offer or promotion"
+    }
+   ],
+   "conditions": [],
+   "day_basis": null,
+   "days": [],
+   "display_name": "AU Laksya Credit Card",
+   "excludes": [
+    "any other offer or promotion"
+   ],
+   "first_verified_at": "2026-11-28T01:44:39.324779+00:00",
+   "how_to_redeem": {
+    "label": "AULAKSHYA250",
+    "method": "code"
+   },
+   "id": "au-laksya-district-bogo",
+   "instrument": "credit",
+   "issuer": "AU",
+   "kind": "bogo",
+   "min_tickets": 2,
+   "monthly_limit": 1,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "district",
+   "quota_note": null,
+   "quote_sources": {},
+   "quotes": {
+    "card_variants": "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions",
+    "category": "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions",
+    "channel": "Visit District app or website",
+    "code": "Promo Code: AULAKSHYA250",
+    "display_name": "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions",
+    "excludes": "The offers cannot be redeemed for cash or clubbed with any other offer or promotion",
+    "how_to_redeem": "Promo Code: AULAKSHYA250",
+    "instrument": "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions",
+    "issuer": "AU Small Finance Bank standard terms and conditions apply",
+    "kind": "AU Laksya Credit Cardholders are eligible for monthly BOGO on movie tickets in District by Zomato",
+    "min_tickets": "Minimum two tickets need to be booked to avail the offer",
+    "monthly_limit": "Valid once per card per month on movies only",
+    "platform": "AU Laksya Credit Cardholders are eligible for monthly BOGO on movie tickets in District by Zomato",
+    "value": [
+     "AU Laksya Credit Cardholders are eligible for monthly BOGO on movie tickets in District by Zomato",
+     "Maximum discount: 250"
+    ],
+    "variants_scope": "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_kind": "official",
+   "source_url": "https://www.au.bank.in/pdf/District-by-Zomato-AU-Laksya-Credit-Card.pdf",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://www.au.bank.in/pdf/District-by-Zomato-AU-Laksya-Credit-Card.pdf"
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "validity_note": null,
+   "value": {
+    "free_cap": 250
+   },
+   "variants_scope": "listed",
+   "min_txn": 250
+  },
+  {
+   "cap_text": "up to ₹500",
+   "cap_type": "unstated",
+   "card_variants": [
+    "Vantage"
+   ],
+   "category": "card",
+   "channel": "both",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": null,
+   "condition_codes": [
+    {
+     "code": "min_tickets",
+     "quote": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website"
+    },
+    {
+     "code": "booking_day",
+     "quote": "Offer can be availed only on Friday, Saturday and Sunday"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "This Offer can be availed twice per card per Customer in a calendar month"
+    },
+    {
+     "code": "quota",
+     "quote": "Maximum discount per card in a calendar month is INR1000"
+    },
+    {
+     "code": "excludes_bookmyshow_bms_stream",
+     "quote": "Offer is not applicable on BookMyShow (BMS) Stream and food and beverages"
+    },
+    {
+     "code": "excludes_food_and_beverages",
+     "quote": "Offer is not applicable on BookMyShow (BMS) Stream and food and beverages"
+    }
+   ],
+   "conditions": [],
+   "day_basis": "booking",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "display_name": "DBS Vantage Credit Card",
+   "excludes": [
+    "BookMyShow (BMS) Stream",
+    "food and beverages"
+   ],
+   "first_verified_at": "2026-11-28T01:42:24.336595+00:00",
+   "how_to_redeem": {
+    "label": "DBS Bank Credit Card Offer",
+    "method": "pick_offer"
+   },
+   "id": "dbs-vantage-bms-50pct",
+   "instrument": "credit",
+   "issuer": "DBS",
+   "kind": "pct",
+   "min_tickets": 2,
+   "monthly_limit": 2,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "bms",
+   "quota_note": "Maximum discount per card in a calendar month is INR1000",
+   "quote_sources": {},
+   "quotes": {
+    "card_variants": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "category": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "channel": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "day_basis": [
+     "Offer can be availed only on Friday, Saturday and Sunday",
+     "minimum purchase of 2 ticket bookings"
+    ],
+    "days": "Offer can be availed only on Friday, Saturday and Sunday",
+    "display_name": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "excludes": "Offer is not applicable on BookMyShow (BMS) Stream and food and beverages",
+    "how_to_redeem": "Click on 'Select Offer' and choose \"DBS Bank Credit Card Offer\"",
+    "instrument": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "issuer": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "kind": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "min_tickets": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "monthly_limit": "This Offer can be availed twice per card per Customer in a calendar month",
+    "platform": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "quota_note": "Maximum discount per card in a calendar month is INR1000",
+    "valid_to": "Till 3 1 st December 202 6",
+    "value": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
+    "variants_scope": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_kind": "official",
+   "source_url": "https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf"
+   ],
+   "valid_from": null,
+   "valid_to": "2026-12-31",
+   "validity_note": null,
+   "value": {
+    "cap": 500,
+    "pct": 50
+   },
+   "variants_scope": "listed"
+  },
+  {
+   "cap_text": "up to ₹250",
+   "cap_type": "per_ticket",
+   "card_variants": [
+    "Diners Club Privilege"
+   ],
+   "category": "card",
+   "channel": "both",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": null,
+   "condition_codes": [
+    {
+     "code": "min_tickets",
+     "quote": "Offer is valid on purchase of minimum 2 tickets"
+    },
+    {
+     "code": "show_day",
+     "quote": "Offer is valid for shows on Friday/Saturday/Sunday (irrespective of booking day)"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "Maximum discount which can be availed is Rs. 250 per ticket and up to 2 free tickets per calendar month"
+    },
+    {
+     "code": "excludes_bms_stream_f_b",
+     "quote": "Offer is valid on Movies, Events, Concerts, Plays, Sports & Activities, Excluding BMS Stream & F&B"
+    }
+   ],
+   "conditions": [],
+   "day_basis": "show",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "display_name": "HDFC Bank Diners Club Privilege Credit Card",
+   "excludes": [
+    "BMS Stream & F&B"
+   ],
+   "first_verified_at": "2026-11-28T01:45:12.605359+00:00",
+   "how_to_redeem": {
+    "method": "auto"
+   },
+   "id": "hdfc-diners-privilege-bms-bogo",
+   "instrument": "credit",
+   "issuer": "HDFC Bank",
+   "kind": "bogo",
+   "min_tickets": 2,
+   "monthly_limit": 2,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "bms",
+   "quota_note": null,
+   "quote_sources": {},
+   "quotes": {
+    "card_variants": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions",
+    "category": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions",
+    "channel": "Offer is applicable for bookings via BookMyShow website and mobile app",
+    "day_basis": "Offer is valid for shows on Friday/Saturday/Sunday (irrespective of booking day)",
+    "days": "Offer is valid for shows on Friday/Saturday/Sunday (irrespective of booking day)",
+    "display_name": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions",
+    "excludes": "Offer is valid on Movies, Events, Concerts, Plays, Sports & Activities, Excluding BMS Stream & F&B",
+    "how_to_redeem": "the website/app will recognize the eligible card & reduce the bill amount",
+    "instrument": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions",
+    "issuer": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions",
+    "kind": "Maximum discount which can be availed is Rs. 250 per ticket and up to 2 free tickets per calendar month",
+    "min_tickets": "Offer is valid on purchase of minimum 2 tickets",
+    "monthly_limit": "Maximum discount which can be availed is Rs. 250 per ticket and up to 2 free tickets per calendar month",
+    "platform": "Offer is applicable for bookings via BookMyShow website and mobile app",
+    "value": "Maximum discount which can be availed is Rs. 250 per ticket and up to 2 free tickets per calendar month",
+    "variants_scope": "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_kind": "official",
+   "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-tnc-2026.pdf",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-tnc-2026.pdf"
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "validity_note": null,
+   "value": {
+    "free_cap": 250
+   },
+   "variants_scope": "listed"
+  },
+  {
+   "cap_text": "up to ₹250",
+   "cap_type": "per_ticket",
+   "card_variants": [],
+   "category": "card",
+   "channel": "app",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": null,
+   "condition_codes": [
+    {
+     "code": "booking_day",
+     "quote": "needs to be booked on a Saturday only"
+    },
+    {
+     "code": "show_day",
+     "quote": "applicable on tickets for a show on any day of the week"
+    },
+    {
+     "code": "app_only",
+     "quote": "only on BookMyShow mobile application"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "Offer can be used only once per card per calendar month on other HSBC credit card variants"
+    },
+    {
+     "code": "quota",
+     "quote": "Only the first 2,000 HSBC Credit Cardholders booking on a Saturday can avail the offer"
+    },
+    {
+     "code": "excludes_corporate_cardholders",
+     "quote": "excluding corporate cardholders"
+    },
+    {
+     "code": "full_payment_on_card",
+     "quote": "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer"
+    },
+    {
+     "code": "no_wallet",
+     "quote": "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer"
+    },
+    {
+     "code": "overdue_cards_excluded",
+     "quote": "Credit Cardholders who have not repaid their minimum payment due within 30 days of their payment due date"
+    }
+   ],
+   "conditions": [
+    "full_payment_on_card",
+    "no_wallet",
+    "overdue_cards_excluded"
+   ],
+   "day_basis": "booking",
+   "days": [
+    "sat"
+   ],
+   "display_name": "HSBC Credit Card",
+   "excludes": [
+    "corporate cardholders"
+   ],
+   "first_verified_at": "2026-11-28T01:39:25.878535+00:00",
+   "how_to_redeem": {
+    "label": "HSBC Saturday offer: BOGO on Mobile App",
+    "method": "pick_offer"
+   },
+   "id": "hsbc-select-bms-saturday-bogo",
+   "instrument": "credit",
+   "issuer": "HSBC",
+   "kind": "bogo",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "bms",
+   "quota_note": "Only the first 2,000 HSBC Credit Cardholders booking on a Saturday can avail the offer",
+   "quote_sources": {},
+   "quotes": {
+    "category": "using their valid HSBC Credit Card issued in India only",
+    "channel": "only on BookMyShow mobile application",
+    "conditions:full_payment_on_card": "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer",
+    "conditions:no_wallet": "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer",
+    "conditions:overdue_cards_excluded": "Credit Cardholders who have not repaid their minimum payment due within 30 days of their payment due date",
+    "day_basis": "needs to be booked on a Saturday only",
+    "days": "needs to be booked on a Saturday only",
+    "display_name": "using their valid HSBC Credit Card issued in India only",
+    "excludes": "excluding corporate cardholders",
+    "how_to_redeem": "Select the \"HSBC Saturday offer: BOGO on Mobile App\" in the other offers section",
+    "instrument": "using their valid HSBC Credit Card issued in India only",
+    "issuer": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards",
+    "kind": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards",
+    "monthly_limit": "Offer can be used only once per card per calendar month on other HSBC credit card variants",
+    "platform": "only on BookMyShow mobile application",
+    "quota_note": "Only the first 2,000 HSBC Credit Cardholders booking on a Saturday can avail the offer",
+    "show_days": "applicable on tickets for a show on any day of the week",
+    "valid_from": "During the period from 1 July 2026 to 31 December 2026",
+    "valid_to": "During the period from 1 July 2026 to 31 December 2026",
+    "value": "The maximum price of the free ticket is INR250 for select HSBC Credit Cards",
+    "variants_scope": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards"
+   },
+   "requires_purchase": null,
+   "show_days": [
+    "any"
+   ],
+   "source_kind": "official",
+   "source_url": "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/"
+   ],
+   "valid_from": "2026-07-01",
+   "valid_to": "2026-12-31",
+   "validity_note": null,
+   "value": {
+    "free_cap": 250
+   },
+   "variants_scope": "unstated"
+  },
+  {
+   "cap_text": "up to ₹200",
+   "cap_type": "per_ticket",
+   "card_variants": [
+    "Platinum Max",
+    "Platinum Prime",
+    "Titanium Delight"
+   ],
+   "category": "card",
+   "channel": "both",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": null,
+   "condition_codes": [
+    {
+     "code": "show_day",
+     "quote": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
+    }
+   ],
+   "conditions": [],
+   "day_basis": "show",
+   "days": [
+    "wed"
+   ],
+   "display_name": "RBL Bank Credit Cards",
+   "excludes": [],
+   "first_verified_at": "2026-11-28T01:44:16.778183+00:00",
+   "how_to_redeem": {},
+   "id": "rbl-bogo200-wednesday-bms",
+   "instrument": "credit",
+   "issuer": "RBL Bank",
+   "kind": "bogo",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "bms",
+   "quota_note": null,
+   "quote_sources": {},
+   "quotes": {
+    "card_variants": [
+     "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+     "Platinum Prime Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+     "Titanium Delight Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
+    ],
+    "category": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "channel": [
+     "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow Website",
+     "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow app"
+    ],
+    "day_basis": "Card Name Offer Type Show Day(s) Eligibility",
+    "days": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+    "display_name": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "instrument": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "issuer": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "kind": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+    "monthly_limit": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+    "platform": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "value": "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month",
+    "variants_scope": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_kind": "official",
+   "source_url": "https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf"
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "validity_note": null,
+   "value": {
+    "free_cap": 200
+   },
+   "variants_scope": "listed"
+  },
+  {
+   "cap_text": "up to ₹200",
+   "cap_type": "per_ticket",
+   "card_variants": [
+    "MoneyTap",
+    "Paisabazaar Duet Plus"
+   ],
+   "category": "card",
+   "channel": "both",
+   "check_method": "auto",
+   "checked_at": "2026-11-30T06:00:00+05:30",
+   "checked_by": "watchdog",
+   "checked_on": "2026-11-28",
+   "cities": [],
+   "code": null,
+   "condition_codes": [
+    {
+     "code": "show_day",
+     "quote": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month"
+    },
+    {
+     "code": "monthly_limit",
+     "quote": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month"
+    }
+   ],
+   "conditions": [],
+   "day_basis": "show",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "display_name": "RBL Bank Credit Cards",
+   "excludes": [],
+   "first_verified_at": "2026-11-28T01:44:16.778183+00:00",
+   "how_to_redeem": {},
+   "id": "rbl-bogo200-weekend-bms",
+   "instrument": "credit",
+   "issuer": "RBL Bank",
+   "kind": "bogo",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "network": null,
+   "per_txn_cap": null,
+   "platform": "bms",
+   "quota_note": null,
+   "quote_sources": {},
+   "quotes": {
+    "card_variants": [
+     "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month",
+     "Paisabazaar Duet Plus Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month"
+    ],
+    "category": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "channel": [
+     "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow Website",
+     "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow app"
+    ],
+    "day_basis": "Card Name Offer Type Show Day(s) Eligibility",
+    "days": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month",
+    "display_name": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "instrument": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "issuer": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "kind": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month",
+    "monthly_limit": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month",
+    "platform": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards",
+    "value": "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month",
+    "variants_scope": "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_kind": "official",
+   "source_url": "https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf",
+   "state": "terms_verified",
+   "terms_urls": [
+    "https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf"
+   ],
+   "valid_from": null,
+   "valid_to": null,
+   "validity_note": null,
+   "value": {
+    "free_cap": 200
+   },
+   "variants_scope": "listed"
+  }
+ ],
+ "cases": [
+  {
+   "id": "C01",
+   "offer": "hdfc-diners-privilege-bms-bogo",
+   "card": "HDFC Diners Club Privilege",
+   "booking": "2026-11-30",
+   "show": "2026-12-05",
+   "tickets": 2,
+   "price": 300,
+   "expect": "yes",
+   "saving": 250,
+   "rule": "show day Sat is Fri-Sun; booking day irrelevant; 1 free ticket capped Rs 250"
+  },
+  {
+   "id": "C02",
+   "offer": "dbs-vantage-bms-50pct",
+   "card": "DBS Vantage",
+   "booking": "2026-11-30",
+   "show": "2026-12-05",
+   "tickets": 2,
+   "price": 300,
+   "expect": "no",
+   "rule": "availed (booked) Monday; DBS only Fri-Sun"
+  },
+  {
+   "id": "C03",
+   "offer": "dbs-vantage-bms-50pct",
+   "card": "DBS Vantage",
+   "booking": "2026-12-04",
+   "show": "2026-12-07",
+   "tickets": 2,
+   "price": 300,
+   "expect": "yes",
+   "saving": 300,
+   "rule": "availed Friday; 50% of 600 = 300 under 500 cap"
+  },
+  {
+   "id": "C04",
+   "offer": "hdfc-diners-privilege-bms-bogo",
+   "card": "HDFC Diners Club Privilege",
+   "booking": "2026-12-04",
+   "show": "2026-12-07",
+   "tickets": 2,
+   "price": 300,
+   "expect": "no",
+   "rule": "show Monday; HDFC needs Fri-Sun show"
+  },
+  {
+   "id": "C05",
+   "offer": "au-laksya-district-bogo",
+   "card": "AU Laksya",
+   "booking": "2026-11-30",
+   "show": "2026-11-30",
+   "tickets": 2,
+   "price": 120,
+   "expect": "no",
+   "rule": "total 240 below Rs 250 minimum transaction"
+  },
+  {
+   "id": "C06",
+   "offer": "au-laksya-district-bogo",
+   "card": "AU Laksya",
+   "booking": "2026-11-30",
+   "show": "2026-11-30",
+   "tickets": 2,
+   "price": 125,
+   "expect": "yes",
+   "saving": 125,
+   "rule": "total 250 meets the Rs 250 minimum; free ticket 125 under 250 cap"
+  },
+  {
+   "id": "C07",
+   "offer": "au-laksya-district-bogo",
+   "card": "AU Laksya",
+   "booking": "2026-11-30",
+   "show": "2026-11-30",
+   "tickets": 1,
+   "price": 300,
+   "expect": "no",
+   "rule": "one ticket; needs two"
+  },
+  {
+   "id": "C08",
+   "offer": "hdfc-diners-privilege-bms-bogo",
+   "card": "HDFC Diners Club Privilege",
+   "booking": "2026-11-30",
+   "show": "2026-12-05",
+   "tickets": 1,
+   "price": 300,
+   "expect": "no",
+   "rule": "one ticket; needs two"
+  },
+  {
+   "id": "C09",
+   "offer": "hsbc-select-bms-saturday-bogo",
+   "card": "HSBC Visa Platinum",
+   "booking": "2026-12-05",
+   "show": "2026-12-08",
+   "tickets": 2,
+   "price": 300,
+   "expect": "yes",
+   "saving": 250,
+   "rule": "booked Saturday, show any day; select cards and first 2,000 per Saturday can't be checked"
+  },
+  {
+   "id": "C10",
+   "offer": "hsbc-select-bms-saturday-bogo",
+   "card": "HSBC Visa Platinum",
+   "booking": "2026-12-04",
+   "show": "2026-12-05",
+   "tickets": 2,
+   "price": 300,
+   "expect": "no",
+   "rule": "booked Friday; must book on a Saturday"
+  },
+  {
+   "id": "C11",
+   "offer": "rbl-bogo200-wednesday-bms",
+   "card": "RBL Platinum Max",
+   "booking": "2026-11-30",
+   "show": "2026-12-02",
+   "tickets": 2,
+   "price": 300,
+   "expect": "yes",
+   "saving": 200,
+   "rule": "show Wednesday (table header Show Day(s)); cap 200"
+  },
+  {
+   "id": "C12",
+   "offer": "rbl-bogo200-wednesday-bms",
+   "card": "RBL Platinum Max",
+   "booking": "2026-12-02",
+   "show": "2026-12-03",
+   "tickets": 2,
+   "price": 300,
+   "expect": "no",
+   "rule": "booked Wednesday but show Thursday"
+  },
+  {
+   "id": "C13",
+   "offer": "rbl-bogo200-weekend-bms",
+   "card": "RBL MoneyTap",
+   "booking": "2026-11-30",
+   "show": "2026-12-06",
+   "tickets": 2,
+   "price": 300,
+   "expect": "yes",
+   "saving": 200,
+   "rule": "show Sunday; cap 200"
+  },
+  {
+   "id": "C14",
+   "offer": "hdfc-diners-privilege-bms-bogo",
+   "card": "HDFC Diners Club Privilege",
+   "booking": "2026-11-30",
+   "show": null,
+   "tickets": 2,
+   "price": 300,
+   "expect": "unknown",
+   "missing": "show_date",
+   "rule": "show-day rule needs the show date"
+  },
+  {
+   "id": "C15",
+   "offer": "dbs-vantage-bms-50pct",
+   "card": "DBS Vantage",
+   "booking": "2026-12-04",
+   "show": "2026-12-05",
+   "tickets": 2,
+   "price": null,
+   "expect": "yes",
+   "saving": null,
+   "missing": "price",
+   "rule": "qualifies; saving needs the ticket price"
+  },
+  {
+   "id": "C16",
+   "offer": "au-laksya-district-bogo",
+   "card": "AU Laksya",
+   "booking": "2026-11-30",
+   "show": "2026-11-30",
+   "tickets": 2,
+   "price": null,
+   "expect": "unknown",
+   "missing": "price",
+   "rule": "minimum transaction can't be checked without price"
+  },
+  {
+   "id": "C17",
+   "offer": "dbs-vantage-bms-50pct",
+   "card": "DBS Vantage",
+   "booking": "2026-12-06",
+   "show": "2026-12-06",
+   "tickets": 3,
+   "price": 400,
+   "expect": "yes",
+   "saving": 500,
+   "rule": "50% of 1200 = 600 capped at 500"
+  },
+  {
+   "id": "C18",
+   "offer": "dbs-vantage-bms-50pct",
+   "card": "DBS Vantage",
+   "booking": "2027-01-01",
+   "show": "2027-01-02",
+   "tickets": 2,
+   "price": 300,
+   "expect": "no",
+   "rule": "offer period ends 31 Dec 2026 (booking 1 Jan, a Friday)"
+  },
+  {
+   "id": "C19",
+   "offer": "hdfc-diners-privilege-bms-bogo",
+   "card": "HDFC Diners Club Privilege",
+   "booking": "2026-11-30",
+   "show": "2026-12-05",
+   "tickets": 2,
+   "price": 300,
+   "stale_days": 10,
+   "expect": "yes",
+   "saving": 250,
+   "stale": true,
+   "rule": "qualifies on old terms, but flag terms not re-checked for 10 days"
+  }
+ ]
+}

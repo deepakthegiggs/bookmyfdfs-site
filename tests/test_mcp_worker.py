@@ -54,6 +54,16 @@ def calls(feed: dict) -> list:
            tc("match_cards", {"cards": []}), tc("match_cards", {"cards": "HSBC"}),
            tc("get_offer", {"id": "nope"}), tc("get_offer", {"id": "it's"}), tc("get_offer", {}),
            tc("nope", {}), {"name": "find_offers", "arguments": "x"}, {"name": "find_offers", "arguments": []}]
+    out += [tc("find_offers", {"booking_date": "today", "show_date": "2026-12-05", "tickets": 2, "ticket_price": 300}),
+            tc("find_offers", {"booking_date": "2026-12-05", "show_date": "2026-12-07", "tickets": 1, "ticket_price": 249}),
+            tc("find_offers", {"booking_date": "tomorrow", "tickets": 3}), tc("find_offers", {"ticket_price": 400}),
+            tc("find_offers", {"booking_date": "2026-12-05", "show_date": "2026-12-04"}),
+            tc("find_offers", {"booking_date": "05/12/2026"}), tc("find_offers", {"ticket_price": 0}),
+            tc("find_offers", {"show_date": "2027-01-02", "tickets": 2, "ticket_price": 250, "app": "District"}),
+            tc("match_cards", {"cards": issuers[:10], "booking_date": "today", "show_date": "2026-12-06",
+                               "tickets": 2, "ticket_price": 350}),
+            tc("match_cards", {"cards": ["AU", "DBS", "HDFC", "HSBC", "RBL"], "booking_date": "2026-12-04",
+                               "show_date": "2026-12-04", "tickets": 1, "ticket_price": 250})]
     out += [tc("find_offers", {"bank": i}) for i in issuers]
     out += [tc("get_offer", {"id": i}) for i in ids]
     msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
@@ -109,6 +119,12 @@ class Parity(R1):
 
     def test_same_answers_on_the_fixture(self):
         self.check(json.loads((self.site() / "offers.json").read_text()))
+
+    def test_same_answers_with_a_minimum_booking_total(self):
+        feed = json.loads((self.site() / "offers.json").read_text())
+        for i, o in enumerate(feed["offers"]):
+            o["min_txn"] = (250, None, 600)[i % 3]
+        self.check(feed)
 
     def test_same_answers_on_the_real_export(self):
         tmp = Path(tempfile.mkdtemp())

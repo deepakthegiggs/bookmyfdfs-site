@@ -524,6 +524,8 @@ def terms_lines(o: Offer, warn: list) -> list[str]:
         out.append(times(o.monthly_limit))
     if o.min_tickets:
         out.append(f"Minimum {o.min_tickets} tickets in one booking")
+    if isinstance(o.raw.get("min_txn"), int) and o.raw["min_txn"] > 0:   # the issuer's minimum booking total
+        out.append(f"Minimum booking total ₹{o.raw['min_txn']:,}")
     if "any" in o.days:
         out.append("Any day of the week")
     if o.quota_note:
@@ -2419,7 +2421,7 @@ def last_published(hist_dir: Path, cfg: dict) -> dict:
 FIELD_LABEL = {"value": "Benefit", "kind": "Benefit", "cap_text": "Cap", "card_variants": "Cards", "variants_scope": "Cards",
                "issuer": "Issuer", "display_name": "Card", "instrument": "Card type", "category": "Type", "platform": "App",
                "channel": "App or website", "days": "Days", "day_basis": "Booking or show day", "show_days": "Show days",
-               "monthly_limit": "Limit", "min_tickets": "Minimum tickets", "quota_note": "Quota or spend rule", "code": "Code",
+               "monthly_limit": "Limit", "min_tickets": "Minimum tickets", "min_txn": "Minimum booking total", "quota_note": "Quota or spend rule", "code": "Code",
                "how_to_redeem": "How to redeem", "valid_from": "Start", "valid_to": "End", "excludes": "Exclusions",
                "requires_purchase": "Paid pass", "cities": "Cities", "max_benefit_per_booking": "Per booking"}
 
@@ -3530,7 +3532,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
            "generated_at": now.isoformat(timespec="seconds"), "method": base + "/how-we-check/",
            "offers": [{**{k: o.raw.get(k) for k in ("id", "issuer", "card_variants", "variants_scope", "category", "kind", "value",
                                                      "cap_text", "platform", "channel", "days", "day_basis", "show_days",
-                                                     "min_tickets", "monthly_limit", "quota_note", "requires_purchase", "cities",
+                                                     "min_tickets", "min_txn", "monthly_limit", "quota_note", "requires_purchase", "cities",
                                                      "code", "excludes", "valid_from", "valid_to", "source_url", "terms_urls",
                                                      "quotes", "checked_at")},
                        "label": who(o), "checked_by": checked_by(o, cfg), "url": base + offer_path(o.id),

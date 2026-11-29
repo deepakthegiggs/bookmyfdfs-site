@@ -17,7 +17,8 @@ def constants() -> dict:
     return {"VERSION": m.VERSION, "FEED": m.FEED, "PROTOCOLS": list(m.PROTOCOLS), "CACHE_SECONDS": m.CACHE_SECONDS,
             "STALE_DAYS": m.STALE_DAYS, "DAYS": list(m.DAYS), "DAY_WORDS": m.DAY_WORDS, "APPS": m.APPS,
             "APP_WORDS": m.APP_WORDS, "NOTE": m.NOTE, "TOOLS": m.TOOLS, "NETWORKS": m.NETWORKS, "RANK": m.RANK,
-            "HINTS": m.HINTS, "STOP": sorted(m._STOP), "DAY_NAMES": m.DAY_NAMES}
+            "HINTS": m.HINTS, "STOP": sorted(m._STOP), "DAY_NAMES": m.DAY_NAMES,
+            "WEEKDAY_NAMES": list(m.WEEKDAY_NAMES), "CHECK_NOTE": m.CHECK_NOTE}
 
 
 def render() -> str:

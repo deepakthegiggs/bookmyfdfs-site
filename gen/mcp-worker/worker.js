@@ -8,7 +8,7 @@
 
 // BEGIN CONSTANTS (copied from gen/fdfs_mcp.py; the parity test checks them)
 const CONSTANTS = {
-  "VERSION": "1.1.0",
+  "VERSION": "1.2.0",
   "FEED": "https://bookmyfdfs.in/offers.json",
   "PROTOCOLS": [
     "2025-11-25",
@@ -64,14 +64,34 @@ const CONSTANTS = {
     {
       "name": "find_offers",
       "title": "Find checked movie ticket offers",
-      "description": "Checked bank, card and membership offers on movie tickets in India (BookMyShow, District and others), from FDFS. Filter by booking day, app, bank or free text. Answers questions like \"which card gets me a deal on Saturday on BookMyShow?\". Every result has its cap, key conditions, end date, official source and check time.",
+      "description": "Checked bank, card and membership offers on movie tickets in India (BookMyShow, District and others), from FDFS. Filter by app, bank or free text, and by booking date and show date. Answers questions like \"which card gets me a deal on Saturday on BookMyShow?\". Every result has its cap, key conditions, end date, official source and check time. With booking_date, show_date, tickets or ticket_price, each result also has a `booking_check`: whether the booking fits the terms, the rule that decided it, what's missing and an estimated saving before fees (never a confirmed one).",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "day": {
             "type": "string",
-            "description": "Booking or show day: monday..sunday, mon..sun, today or tomorrow (IST)."
+            "description": "One weekday for both the booking and the show: monday..sunday, today or tomorrow (IST). Prefer booking_date and show_date: some offers count the day you book, others the show's day. Ignored when either date is given."
+          },
+          "booking_date": {
+            "type": "string",
+            "description": "When they will book (pay): YYYY-MM-DD, today or tomorrow (IST). Default today."
+          },
+          "show_date": {
+            "type": "string",
+            "description": "When the show is: YYYY-MM-DD, today or tomorrow (IST)."
+          },
+          "tickets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "How many tickets in the booking."
+          },
+          "ticket_price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Price of one ticket in rupees, before fees. Needed for a saving estimate and for minimum-spend rules."
           },
           "app": {
             "type": "string",
@@ -99,7 +119,7 @@ const CONSTANTS = {
     {
       "name": "match_cards",
       "title": "Which of my cards gets a movie ticket deal?",
-      "description": "Give the cards in the user's wallet (for example \"Axis My Zone\", \"HDFC Diners Club Privilege\", \"ICICI\") and, if known, the app, day and number of tickets. Returns, for each card, the checked offers it qualifies for, best first, and says whether the terms name that card or only its bank. Each match has a ready message to send a WhatsApp group and a link to the offer page.",
+      "description": "Give the cards in the user's wallet (for example \"Axis My Zone\", \"HDFC Diners Club Privilege\", \"ICICI\") and, if known, the app, booking date, show date, tickets and ticket price. Returns, for each card, the checked offers it qualifies for, best first, and says whether the terms name that card or only its bank. With dates or a price, each match has a `booking_check` (fits the terms or can't tell, the rule that decided it, what's missing, an estimated saving before fees). Each match has a ready message to send a WhatsApp group and a link to the offer page.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -123,13 +143,27 @@ const CONSTANTS = {
           },
           "day": {
             "type": "string",
-            "description": "Booking or show day: monday..sunday, mon..sun, today or tomorrow (IST)."
+            "description": "One weekday for both the booking and the show: monday..sunday, today or tomorrow (IST). Prefer booking_date and show_date: some offers count the day you book, others the show's day. Ignored when either date is given."
+          },
+          "booking_date": {
+            "type": "string",
+            "description": "When they will book (pay): YYYY-MM-DD, today or tomorrow (IST). Default today."
+          },
+          "show_date": {
+            "type": "string",
+            "description": "When the show is: YYYY-MM-DD, today or tomorrow (IST)."
           },
           "tickets": {
             "type": "integer",
             "minimum": 1,
             "maximum": 20,
             "description": "How many tickets in the booking."
+          },
+          "ticket_price": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Price of one ticket in rupees, before fees. Needed for a saving estimate and for minimum-spend rules."
           },
           "include_events": {
             "type": "boolean",
@@ -216,12 +250,22 @@ const CONSTANTS = {
     "fri": "Fri",
     "sat": "Sat",
     "sun": "Sun"
-  }
+  },
+  "WEEKDAY_NAMES": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "CHECK_NOTE": "A saving is an estimate before internet handling fees, from the checked terms; it is confirmed only if checkout applies it. Monthly uses, quotas and select-card lists can't be checked from outside."
 };
 // END CONSTANTS
 
 const { VERSION, FEED, PROTOCOLS, CACHE_SECONDS, STALE_DAYS, DAYS, DAY_WORDS, APPS, APP_WORDS, NOTE, TOOLS, NETWORKS,
-  RANK, HINTS, STOP, DAY_NAMES } = CONSTANTS;
+  RANK, HINTS, STOP, DAY_NAMES, WEEKDAY_NAMES, CHECK_NOTE } = CONSTANTS;
 const IST_MS = 330 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MAX_BODY = 64 * 1024;
@@ -384,7 +428,7 @@ function summary(o, now, note) {
   const out = {
     id: o.id, offer: str(o.label) ? o.label : o.issuer, issuer: o.issuer, app: appName(o), deal: dealText(o),
     benefit: o.value, cap: o.cap_text, days: falsy(o.days) ? "not stated in the terms" : o.days, day_basis: o.day_basis,
-    min_tickets: o.min_tickets, monthly_limit: o.monthly_limit, conditions: o.quota_note,
+    show_days: o.show_days, min_tickets: o.min_tickets, min_txn: o.min_txn, monthly_limit: o.monthly_limit, conditions: o.quota_note,
     requires_purchase: o.requires_purchase, code: o.code, valid_to: o.valid_to,
     days_left: end !== null ? Math.round((end - istDay(now)) / 86400000) : null,
     ends: end !== null ? null : (str(o.validity_note) ? o.validity_note : "no end date in the terms"), checked_at: o.checked_at,
@@ -404,8 +448,101 @@ function cmp(a, b) {                                   // compare Python-style t
   return 0;
 }
 
+// ---- booking check (gen/fdfs_mcp.py booking_check) ---------------------------------------------------------------
+const isInt = (v) => typeof v === "number" && Number.isInteger(v);
+const dayWd = (day) => (new Date(day).getUTCDay() + 6) % 7;     // a "day" timestamp's weekday, Monday = 0
+
+function dateArg(v, name, now) {
+  const s = String(v).trim().toLowerCase();
+  if (s === "today") return istDay(now);
+  if (s === "tomorrow") return istDay(now) + 86400000;
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? dateOf(s) : null;
+  if (d === null) throw new ToolError(`${name} must be YYYY-MM-DD, today or tomorrow`);
+  return d;
+}
+
+function countArg(v, name, hi) {
+  if (v === undefined || v === null) return null;
+  if (!isInt(v) || v < 1 || v > hi) throw new ToolError(`${name} must be a whole number from 1 to ${hi}`);
+  return v;
+}
+
+function bookingArgs(args, now) {
+  if (!["booking_date", "show_date", "ticket_price"].some((k) => args[k] !== undefined && args[k] !== null && args[k] !== "")) return null;
+  const booking = !falsy(args.booking_date) ? dateArg(args.booking_date, "booking_date", now) : istDay(now);
+  const show = !falsy(args.show_date) ? dateArg(args.show_date, "show_date", now) : null;
+  if (show !== null && show < booking) throw new ToolError("show_date can't be before booking_date");
+  return [booking, show, countArg(args.tickets, "tickets", 20), countArg(args.ticket_price, "ticket_price", 100000)];
+}
+
+const dlist = (ks) => ks.map((k) => DAY_NAMES[k] ?? k).join("/");
+
+function bookingCheck(o, now, booking, show, tickets, price) {
+  const no = (rule, why) => ({ verdict: "doesn't fit", decided_by: rule, why });
+  const end = dateOf(o.valid_to), start = dateOf(o.valid_from);
+  if (end !== null && booking > end) return no("valid_to", `The offer ends on ${isoDate(end)}, before the booking on ${isoDate(booking)}.`);
+  if (start !== null && booking < start) return no("valid_from", `The offer starts on ${isoDate(start)}, after the booking on ${isoDate(booking)}.`);
+  const fits = [], missing = [], unchecked = [];
+  const days = (falsy(o.days) ? [] : o.days).map((x) => String(x).toLowerCase()).filter((d) => d !== "any");
+  const basis = o.day_basis;
+  if (days.length) {
+    const which = basis === "booking" || basis === "show" ? [basis] : ["booking", "show"];
+    if (!(basis === "booking" || basis === "show")) unchecked.push("The terms don't say if the day is the booking day or the show day: both must fit.");
+    for (const w of which) {
+      const d = w === "booking" ? booking : show;
+      if (d === null) { missing.push("show_date"); continue; }
+      if (!days.includes(DAYS[dayWd(d)])) return no(`${w}_day`, `The ${w} day is ${WEEKDAY_NAMES[dayWd(d)]}; the terms need a ${dlist(days)} ${w}.`);
+      fits.push(`${w} day ${WEEKDAY_NAMES[dayWd(d)]}`);
+    }
+  }
+  const shows = (falsy(o.show_days) ? [] : o.show_days).map((x) => String(x).toLowerCase()).filter((d) => d !== "any");
+  if (shows.length) {
+    if (show === null) missing.push("show_date");
+    else if (!shows.includes(DAYS[dayWd(show)])) return no("show_days", `The show day is ${WEEKDAY_NAMES[dayWd(show)]}; the terms cover ${dlist(shows)} shows.`);
+  }
+  const mt = o.min_tickets;
+  if (isInt(mt)) {
+    if (tickets === null) missing.push("tickets");
+    else if (tickets < mt) return no("min_tickets", `${tickets} ticket${tickets === 1 ? "" : "s"}; the terms need at least ${mt}.`);
+    else fits.push(`${tickets} tickets`);
+  }
+  const total = tickets !== null && price !== null ? tickets * price : null;
+  const mx = o.min_txn;
+  if (isInt(mx)) {
+    if (total === null) missing.push(tickets !== null ? "ticket_price" : "tickets");
+    else if (total < mx) return no("min_txn", `The booking total is ₹${total}; the terms need at least ₹${mx}.`);
+    else fits.push(`total ₹${total}`);
+  }
+  const v = isObj(o.value) ? o.value : {};
+  let saving = null;
+  if (total !== null) {
+    if (o.kind === "bogo" && isInt(v.free_cap) && tickets >= 2) saving = Math.min(price, v.free_cap);
+    else if (isInt(v.pct)) {
+      saving = Math.floor((total * v.pct) / 100);
+      if (isInt(v.cap) && [undefined, null, "transaction", "ticket"].includes(v.cap_unit)) {
+        saving = Math.min(saving, v.cap * (v.cap_unit === "ticket" ? tickets : 1));
+      }
+    } else if (isInt(v.flat)) saving = Math.min(v.flat, total);
+  }
+  if (!falsy(o.monthly_limit)) unchecked.push(`Uses left this month (the terms allow ${o.monthly_limit}).`);
+  if (!falsy(o.quota_note)) unchecked.push(`Quota or spend rule: ${o.quota_note}`);
+  const note = live(o, now)[1];
+  if (note) unchecked.push(note);
+  const miss = [...new Set(missing)];
+  const out = {
+    verdict: miss.length ? "can't tell" : "fits the terms",
+    decided_by: miss.length ? "missing input" : "all checked rules",
+    why: miss.length ? "Need " + miss.join(", ") + " to check." :
+      (fits.length ? "Fits: " + fits.join(", ") + "." : "No day, ticket or spend rule in the terms."),
+    missing: miss, unchecked, saving_estimate: miss.length ? null : saving,
+    saving_needs: !miss.length && total === null && Object.keys(v).length ? "ticket_price and tickets" : null,
+  };
+  return Object.fromEntries(Object.entries(out).filter(([, x]) => !(x == null || (Array.isArray(x) && !x.length))));
+}
+
 function findOffers(feed, args, now) {
-  const day = !falsy(args.day) ? dayKey(args.day, now) : null;
+  const bk = bookingArgs(args, now);
+  const day = !falsy(args.day) && !bk ? dayKey(args.day, now) : null;
   let app = null;
   if (!falsy(args.app)) {
     app = APP_WORDS[String(args.app).trim().toLowerCase()];
@@ -428,7 +565,13 @@ function findOffers(feed, args, now) {
                ...(falsy(o.card_variants) ? [] : o.card_variants).map(String)].join(" ").toLowerCase();
     if (o.kind === "bogo") hay += " bogo buy 1 get 1 buy one get one 2nd ticket free";
     if (words.some((w) => !hay.includes(w))) continue;
-    hits.push(summary(o, now, note));
+    const rec = summary(o, now, note);
+    if (bk) {
+      const chk = bookingCheck(o, now, ...bk);
+      if (chk.verdict === "doesn't fit") continue;
+      rec.booking_check = chk;
+    }
+    hits.push(rec);
   }
   hits.sort((x, y) => cmp([x.days_left == null ? 1 : 0, x.days_left || 0, String(x.id)],
                           [y.days_left == null ? 1 : 0, y.days_left || 0, String(y.id)]));
@@ -437,6 +580,12 @@ function findOffers(feed, args, now) {
     out.day = { key: day, rule: "An offer matches when its terms name that day or every day. Offers whose terms " +
       "name no day are included with days \"not stated in the terms\": say so, don't promise that day. `day_basis` says " +
       "whether the day is the booking day or the show day." };
+  }
+  if (bk) {
+    out.booking = Object.fromEntries([["booking_date", isoDate(bk[0])], ["show_date", bk[1] !== null ? isoDate(bk[1]) : null],
+      ["tickets", bk[2]], ["ticket_price", bk[3]]].filter(([, x]) => x !== null));
+    out.booking.rule = "Offers whose terms rule this booking out are left out. Each result's `booking_check` " +
+      "says fits the terms or can't tell (with what's missing). " + CHECK_NOTE;
   }
   if (!hits.length) {
     out.hint = "No checked offer matches. FDFS lists only offers it has checked; there may be others it hasn't " +
@@ -451,8 +600,9 @@ function matchCards(feed, args, now) {
     throw new ToolError("cards must be a list of card names, for example [\"Axis My Zone\", \"ICICI\"]");
   }
   const base = {};
-  for (const k of ["app", "day", "include_events"]) if (k in args) base[k] = args[k];
-  const pool = findOffers(feed, base, now).offers;
+  for (const k of ["app", "day", "include_events", "booking_date", "show_date", "tickets", "ticket_price"]) if (k in args) base[k] = args[k];
+  const poolOut = findOffers(feed, base, now);
+  const pool = poolOut.offers;
   const byId = {};
   for (const o of feed.offers || []) byId[o.id] = o;
   const tickets = args.tickets;
@@ -463,7 +613,7 @@ function matchCards(feed, args, now) {
       const o = byId[s.id] || {};
       const how = cardMatch(o, card);
       if (!how) continue;
-      if (Number.isInteger(tickets) && Number.isInteger(o.min_tickets) && tickets < o.min_tickets) continue;
+      if (!("booking_check" in s) && Number.isInteger(tickets) && Number.isInteger(o.min_tickets) && tickets < o.min_tickets) continue;
       hits.push({ ...s, card_match: how });
     }
     const k = (h) => [RANK[h.card_match], -value(byId[h.id] || {}), h.days_left || 0];
@@ -474,6 +624,7 @@ function matchCards(feed, args, now) {
     rows.push(row);
   }
   const out = { cards: rows, generated_at: feed.generated_at ?? null, note: NOTE };
+  if ("booking" in poolOut) out.booking = poolOut.booking;
   const firsts = rows.filter((r) => r.offers.length).map((r) => r.offers[0]);
   if (firsts.length) {
     const k = (h) => [RANK[h.card_match], -value(byId[h.id] || {})];
@@ -519,6 +670,8 @@ function readable(name, data) {
     const bits = [`${h.offer} on ${h.app}: ${h.deal}`];
     if (Array.isArray(h.days)) bits.push(h.days.includes("any") ? "any day" : h.days.join(", "));
     if (h.card_match) bits.push(h.card_match);
+    const bc = h.booking_check;
+    if (bc) bits.push(bc.verdict + (bc.saving_estimate != null ? `, about ₹${bc.saving_estimate} off before fees` : ""));
     if (h.valid_to) bits.push(`until ${h.valid_to}`);
     if (h.freshness) bits.push(h.freshness.split(":")[0].toLowerCase());
     return "- " + bits.join(", ") + `. ${h.url}`;
