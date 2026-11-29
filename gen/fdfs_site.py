@@ -2737,8 +2737,18 @@ def variant_name(v: str) -> str:
     return v.title() if v.isupper() else v
 
 
-def card_slug(o: Offer, v: str) -> str:
+# decision 177: card names that a bank uses for both a credit and a debit card ("ICICI Sapphiro"). card_products()
+# refills it from the shown offers before any page links a card; the debit card's page then gets its own "-debit" path.
+_BOTH_KINDS: set = set()
+
+
+def _card_base(o: Offer, v: str) -> str:
     return f"{o.slug}-{re.sub(r'[^a-z0-9]+', '-', v.lower()).strip('-')}"
+
+
+def card_slug(o: Offer, v: str) -> str:
+    base = _card_base(o, v)
+    return f"{base}-debit" if o.instrument == "debit" and base in _BOTH_KINDS and not base.endswith("-debit") else base
 
 
 def card_path_of(o: Offer, v: str) -> str:
@@ -2753,12 +2763,22 @@ def card_products(offers: list) -> dict:
     """{card slug: {"short", "name", "issuer", "bank_slug", "offers": [...]}} for every exact card product that a shown
     movie offer lists by name. Unstated and all-cards scopes never make a card page (they stay on the bank page)."""
     out: dict = {}
+    # decision 177: one card name on both a credit and a debit card is two products, two pages. Without this the
+    # credit card's offers sat on a page titled "<name> Debit Card".
+    kinds: dict = {}
+    for o in offers:
+        if o.is_bank and o.is_movie and o.variants_scope == "listed" and o.variants and o.instrument in ("credit", "debit"):
+            for v in o.variants:
+                kinds.setdefault(_card_base(o, v), set()).add(o.instrument)
+    _BOTH_KINDS.clear()
+    _BOTH_KINDS.update(b for b, k in kinds.items() if k == {"credit", "debit"})
     for o in sorted(offers, key=lambda x: x.id):
         if not (o.is_bank and o.is_movie and o.variants_scope == "listed" and o.variants):
             continue
         for v in o.variants:
             s = card_slug(o, v)
-            c = out.setdefault(s, {"short": f"{o.issuer} {variant_name(v)}", "issuer": o.issuer, "bank_slug": o.slug,
+            kind = f" {o.instrument} card" if _card_base(o, v) in _BOTH_KINDS else ""   # decision 177: tell the two apart
+            c = out.setdefault(s, {"short": f"{o.issuer} {variant_name(v)}{kind}", "issuer": o.issuer, "bank_slug": o.slug,
                                    "variant": v, "offers": []})
             c["name"] = f"{o.issuer} {variant_name(v)} {instrument_word(o)}"
             c["offers"].append(o)
