@@ -1,5 +1,59 @@
 [
  {
+  "id": "yes-bank-bookmyshow-grandeur-debit-card",
+  "issuer": "YES Bank",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "YES Bank Grandeur Debit Card: Buy One Get One Free up to Rs. 500 on movie tickets",
+  "quote": "YES Bank Grandeur Debit Card: Buy One Get One Free up to Rs. 500 on movie tickets, available once per calendar month per cardholder.",
+  "source_url": "https://www.bankbazaar.com/debit-card/debit-cards-for-movie-tickets.html",
+  "source_name": "bankbazaar.com",
+  "source_kind": "aggregator",
+  "source_date": "2026-11-26",
+  "valid_to": null,
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "axis-bank-pvr-credit-card",
+  "issuer": "Axis Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Axis Bank Credit Card: Buy 1 get 1 free on movie tickets",
+  "quote": "Valid On Axis Bank, Federal Bank & More",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": "2026-11-27",
+  "valid_to": null,
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "standard-chartered-pvr-credit-card",
+  "issuer": "Standard Chartered",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Standard Chartered Credit Card: Buy 1 get 1 free on movie tickets",
+  "quote": "Valid on axi s bank, standard chartered, federal bank",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": "2026-11-27",
+  "valid_to": null,
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "aurum-bookmyshow",
   "issuer": "AURUM",
   "kind": "card",
@@ -175,7 +229,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-11-29T03:20:13+05:30",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -320,7 +374,7 @@
   "source_date": null,
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-11-25",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
   "notes": "INOX digital platforms only; min 2 tickets in one transaction. No dates on page."
  },
  {
@@ -416,7 +470,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-11-29T03:20:13+05:30",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -432,7 +486,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-11-29T03:20:13+05:30",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -480,7 +534,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-11-29T03:20:13+05:30",
+  "spotted_at": "2026-11-30T03:00:08+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "83b6dbffb7e68069",
+  "hash": "aa042664c61c8f48",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:09:25+05:30",
   "noindex": false
@@ -114,7 +114,7 @@
   "noindex": false
  },
  "/bookmyshow-offers/": {
-  "hash": "f1d3dab779156db1",
+  "hash": "e036b51562ee7257",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:09:25+05:30",
   "noindex": false
@@ -137,62 +137,68 @@
   "modified": "2026-11-28T07:24:13+05:30",
   "noindex": false
  },
- "/card/axis-burgundy-private/": {
-  "hash": "788f34582aa34eb9",
+ "/card/axis-burgundy-private-debit/": {
+  "hash": "309872f11dc069ed",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:22:56+05:30",
   "noindex": false
  },
+ "/card/axis-burgundy-private/": {
+  "hash": "147f746d99f138a4",
+  "lastmod": "2026-11-28",
+  "modified": "2026-11-28T07:23:17+05:30",
+  "noindex": false
+ },
  "/card/axis-burgundy/": {
-  "hash": "96e061738e24dccc",
+  "hash": "7b5028c0e9d93eb6",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:17:24+05:30",
   "noindex": false
  },
  "/card/axis-indianoil/": {
-  "hash": "227f20dd575da384",
+  "hash": "c3d5f92f7a584c45",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:23:38+05:30",
   "noindex": false
  },
  "/card/axis-my-zone/": {
-  "hash": "264759e0525a79e2",
+  "hash": "4328dd4d6e2e4cff",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:10:57+05:30",
   "noindex": false
  },
  "/card/axis-neo/": {
-  "hash": "5ba5945514412ef3",
+  "hash": "b04ef337141648b4",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:14:50+05:30",
   "noindex": false
  },
  "/card/axis-olympus/": {
-  "hash": "62613e34728d108f",
+  "hash": "9b40b0b20eacf03b",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:22:34+05:30",
   "noindex": false
  },
  "/card/axis-priority/": {
-  "hash": "c1bad6c7955cce85",
+  "hash": "ba425553c3dc7c7a",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:24:00+05:30",
   "noindex": false
  },
  "/card/axis-privilege/": {
-  "hash": "012320fa3a6cc604",
+  "hash": "5f8486c9b3846ae2",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:17:02+05:30",
   "noindex": false
  },
  "/card/axis-reserve/": {
-  "hash": "d0ff6fe77ae0a148",
+  "hash": "dca1efd60820ee90",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:16:41+05:30",
   "noindex": false
  },
  "/card/axis-select/": {
-  "hash": "d15a508fe73657b5",
+  "hash": "0c04e0d12bc13bc3",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:10:34+05:30",
   "noindex": false
@@ -228,73 +234,91 @@
   "noindex": false
  },
  "/card/icici-adani-one-icici-bank-platinum/": {
-  "hash": "53a287ae8ccdf7f9",
+  "hash": "81de84889e4c8520",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:20:22+05:30",
   "noindex": false
  },
  "/card/icici-adani-one-signature/": {
-  "hash": "99bf42d507465081",
+  "hash": "2e54ea777371c72e",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:19:59+05:30",
   "noindex": false
  },
  "/card/icici-chennai-super-kings/": {
-  "hash": "5782c2c0f1540959",
+  "hash": "b598de247fee621b",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:21:30+05:30",
   "noindex": false
  },
+ "/card/icici-coral-debit/": {
+  "hash": "7170185a2f63c0da",
+  "lastmod": "2026-11-28",
+  "modified": "2026-11-28T07:18:34+05:30",
+  "noindex": false
+ },
  "/card/icici-coral/": {
-  "hash": "c6ec3341ba9c38e1",
+  "hash": "6cb145b9872cedb9",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:15:26+05:30",
   "noindex": false
  },
  "/card/icici-emeralde/": {
-  "hash": "81093495102e3317",
+  "hash": "93606b26e69d61f1",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:16:30+05:30",
   "noindex": false
  },
  "/card/icici-emirates-emeralde/": {
-  "hash": "7ec720ad72f5ee27",
+  "hash": "ca862caae4b1c60d",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:19:16+05:30",
   "noindex": false
  },
  "/card/icici-emirates-sapphiro/": {
-  "hash": "e847a8c9104d49e6",
+  "hash": "9b4aedccdbc6cbb2",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:19:36+05:30",
   "noindex": false
  },
  "/card/icici-expressions/": {
-  "hash": "895416ed9ebb1a62",
+  "hash": "6ee7d9bb58d08e45",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:21:52+05:30",
   "noindex": false
  },
  "/card/icici-hpcl-super-saver/": {
-  "hash": "c29a4989b53449c9",
+  "hash": "ac39cadc692609ac",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:21:06+05:30",
   "noindex": false
  },
  "/card/icici-makemytrip/": {
-  "hash": "8670d0c41e916b9b",
+  "hash": "ca8387481ad1e407",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:20:45+05:30",
   "noindex": false
  },
+ "/card/icici-rubyx-debit/": {
+  "hash": "63b8385e22f0bd7c",
+  "lastmod": "2026-11-28",
+  "modified": "2026-11-28T07:18:55+05:30",
+  "noindex": false
+ },
  "/card/icici-rubyx/": {
-  "hash": "b894935537f86f86",
+  "hash": "81f10c84dff56286",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:15:47+05:30",
   "noindex": false
  },
+ "/card/icici-sapphiro-debit/": {
+  "hash": "394ac8082dbbfaeb",
+  "lastmod": "2026-11-28",
+  "modified": "2026-11-28T07:18:14+05:30",
+  "noindex": false
+ },
  "/card/icici-sapphiro/": {
-  "hash": "af41ab5015344d9f",
+  "hash": "e0b51a2bf92e0112",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:16:07+05:30",
   "noindex": false
@@ -750,7 +774,7 @@
   "noindex": false
  },
  "/spotted/": {
-  "hash": "dd1774aaac112f5c",
+  "hash": "6fa0390f1a6b43a9",
   "lastmod": "2026-11-28",
   "modified": "2026-11-28T07:24:13+05:30",
   "noindex": false
