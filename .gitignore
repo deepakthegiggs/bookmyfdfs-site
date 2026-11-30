@@ -15,6 +15,7 @@ data/spotted.review.md
 /scripts/sync_offers_engine.sh
 /scripts/gsc_gaps.py
 /scripts/growth_scoreboard.py
+/scripts/index_check.py
 /docs/growth/
 /docs/site-decisions.md
 /docs/gsc/
@@ -23,9 +24,11 @@ data/spotted.review.md
 /data/growth-goals.json
 /data/growth-history.json
 /data/gsc-gaps.json
+/data/index-status.json
 /tests/test_refresh.py
 /tests/test_discover.py
 /tests/test_gsc_gaps.py
 /tests/test_growth_scoreboard.py
+/tests/test_index_check.py
 /tests/fixtures/discover-response*.json
 /tests/fixtures/gsc/

@@ -5,6 +5,9 @@
 # Nothing is built for publishing, deployed or pinged: this only commits its two outputs to the source branch.
 # No secret GSC_SA_JSON: the script prints "not configured" and exits 0, so this never fails for that reason.
 # The repo is public: outputs carry aggregated query-level data only, impressions and clicks as buckets.
+# Index check (30 Nov draft): per-page indexed / not indexed from the URL Inspection API, a rotating sample of the
+#   sitemap within Google's daily quota; Bing crawl data only when the optional secret BING_WEBMASTER_API_KEY exists.
+#   -> data/index-status.json + docs/gsc/index-YYYY-MM-DD.md, kept in bookmyfdfs-ops like the rest. Log: counts only.
 # NOTE: scheduled workflows only run from the default branch (site-src).
 # 28 Nov: re-saved in the fresh public repo so GitHub registers the schedule (a first push does not).
 name: Search Console gaps + growth scoreboard
@@ -57,16 +60,24 @@ jobs:
       - name: Growth scoreboard (decision 160; reads the repo only, counts and buckets only)
         run: python3 scripts/growth_scoreboard.py > /dev/null   # the scoreboard stays private: no run summary, since this repo and its logs are public
 
+      - name: Per-page index check (URL Inspection; Bing only if its key is set; counts only in this log)
+        continue-on-error: true   # a failed check never blocks the gap report or the scoreboard being saved
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: python3 scripts/index_check.py --budget 100 --bing-budget 30
+
       - name: Keep the report in bookmyfdfs-ops (private; nothing is committed to this public repo)
         run: |
           mkdir -p ops/docs/gsc ops/docs/growth ops/data
-          cp data/gsc-gaps.json data/growth.json data/growth-history.json ops/data/ 2>/dev/null || true
+          cp data/gsc-gaps.json data/growth.json data/growth-history.json data/index-status.json ops/data/ 2>/dev/null || true
           cp -R docs/gsc/. ops/docs/gsc/ 2>/dev/null || true
           cp -R docs/growth/. ops/docs/growth/ 2>/dev/null || true
           cd ops
           git config user.name "FDFS search console loop"
           git config user.email "site-refresh@users.noreply.github.com"
           git add data/gsc-gaps.json docs/gsc data/growth.json data/growth-history.json docs/growth 2>/dev/null || true
+          if [ -f data/index-status.json ]; then git add data/index-status.json; fi   # separate: a missing path would make git add skip everything
           if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
           git commit -q -m "Search Console gaps + growth scoreboard $(TZ=Asia/Kolkata date +%F) (site run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do
