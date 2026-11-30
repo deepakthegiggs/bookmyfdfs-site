@@ -216,7 +216,8 @@ class V:
     """One v2 page. `live` is the live path it will replace (canonical), or None for a page that has no live twin."""
 
     def __init__(self, path, title, desc, h1, answer, body, crumbs, stamp, live=None, eyebrow="", kind="Checked",
-                 hero_cls=""):
+                 hero_cls="", note=""):
+        self.note = note          # decision 179: carried rows, named with their own date
         self.path, self.title, self.desc, self.h1, self.answer, self.body = path, title, desc, h1, answer, body
         self.crumbs, self.stamp, self.live, self.eyebrow, self.kind, self.hero_cls = crumbs, stamp, live, eyebrow, kind, hero_cls
 
@@ -275,7 +276,7 @@ def shell(site, p: V, css_v: str, js_v: str) -> str:
 <p class="pv w">You're looking at the new FDFS, a preview. <a href="{live_link}">Open the current site</a></p>
 <section class="hero w{p.hero_cls}" aria-labelledby="h1">
 {f'<p class="ey">{E(p.eyebrow)}</p>' if p.eyebrow else ""}<h1 id="h1">{p.h1}</h1>
-<div class="tk" id="answer"><p class="tk-q"><span class="dot" aria-hidden="true"></span>{p.kind} <time datetime="{g.iso(p.stamp)}" data-stamp>{g.fmt_stamp(p.stamp)}</time></p>
+<div class="tk" id="answer"><p class="tk-q"><span class="dot" aria-hidden="true"></span>{p.kind} <time datetime="{g.iso(p.stamp)}" data-stamp>{g.fmt_stamp(p.stamp)}</time></p>{f'<p class="tk-q" data-carried>{E(p.note)}</p>' if p.note else ""}
 <div class="tk-a">{p.answer}</div></div>
 </section>
 {crumbs}
@@ -428,7 +429,7 @@ def list_page(site, live, path, offers, now, today, v2paths, crumb, extra="") ->
     body = section("list-s", "The checked offers", tools_bar(with_app=app_count(offers) > 1) + offer_list(site, order(offers), today, lid="list")) + extra
     crumbs = [("Offers", vp("/"))] + [(n, vp(p_)) for n, p_ in lp.crumbs[1:]] if len(lp.crumbs) > 1 else [("Offers", vp("/")), (crumb, vp(path))]
     return V(vp(path), lp.title, lp.desc, lp.h1, relink(lp.answer, v2paths), body, crumbs, lp.stamp, live=path,
-             kind=lp.stamp_kind)
+             kind=lp.stamp_kind, note=lp.stamp_note)
 
 
 def app_count(offers) -> int:

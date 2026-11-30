@@ -616,6 +616,7 @@ class Page:
     extra_ld: list = field(default_factory=list)
     canonical: bool = True
     title_options: tuple | None = None
+    stamp_note: str = ""          # decision 179: carried rows named with their own date, under the stamp
     js: str = ""                  # page-only script (after the guard)
     published: datetime | None = None   # Article datePublished (weekly digest)
 
@@ -776,7 +777,7 @@ class Site:
 <section class="hero{'' if p.path == '/' else ' hero-sm'} wrap" aria-labelledby="h1">
 <div class="hero-copy">{p.hero}<h1 id="h1">{p.h1}</h1></div>
 <div class="{'stage' if p.path == '/' else 'stage-sm'}"><div class="ticket answer" id="answer">
-<p class="s-q"><span class="live"></span>{p.stamp_kind} <time datetime="{iso(p.stamp)}" data-stamp>{fmt_stamp(p.stamp)}</time></p>
+<p class="s-q"><span class="live"></span>{p.stamp_kind} <time datetime="{iso(p.stamp)}" data-stamp>{fmt_stamp(p.stamp)}</time></p>{f'<p class="s-n" data-carried>{E(p.stamp_note)}</p>' if p.stamp_note else ""}
 <p class="s-a">{p.answer}</p>
 </div></div>
 </section>
@@ -1230,6 +1231,41 @@ ANSWER_TOP = 3   # decision 178: offers named in a bank page's answer before "an
 
 def stamp_of(items) -> datetime:
     return min(o.checked_at for o in items)
+
+
+def read_stamp(items, today: date, group=None) -> tuple[str, datetime, str]:
+    """Decision 179 (P5): the hero stamp of a page that lists several rows: (kind, time, note).
+
+    Every row read on `today` (IST): 'Checked' and the oldest check, as before. When any row is carried (the issuer's
+    page didn't load today, so the row keeps its last read), the stamp says how many were re-read and the note names
+    the older ones with their own date: '43 of 54 re-read 30 Nov 2026, 00:44 IST' + 'Axis last read 28 Nov'. The time
+    shown is the earliest of today's reads; a carried row never counts as re-read. Nothing on the page is relative to
+    the visitor's clock ('today' would lie the day after a failed run), so every claim carries its own date.
+    `group(o)` names a carried row in the note (the bank on the home page); None counts them instead (a bank's own page)."""
+    fresh = [o for o in items if o.checked_at.astimezone(IST).date() >= today]
+    old = [o for o in items if o.checked_at.astimezone(IST).date() < today]
+    if not old:
+        return "Checked", stamp_of(items), ""
+    if group is None:
+        last = fmt_dm(stamp_of(old).astimezone(IST).date())
+        note = (f"Not re-read on {fmt_dm(today)}" if not fresh else
+                f"{len(old)} {'offer' if len(old) == 1 else 'offers'} last read {last}")
+    else:
+        by: dict[str, date] = {}
+        for o in old:
+            k, d = group(o), o.checked_at.astimezone(IST).date()
+            by[k] = min(by.get(k, d), d)
+        named = sorted(by.items(), key=lambda kv: (kv[1], kv[0]))
+        if len(named) > 3:
+            lo, hi = named[0][1], max(d for _, d in named)
+            span = fmt_dm(lo) if lo == hi else (f"{lo.day}–{fmt_dm(hi)}" if (lo.year, lo.month) == (hi.year, hi.month)
+                                                 else f"{fmt_dm(lo)}–{fmt_dm(hi)}")
+            note = f"{len(old)} offers last read {span}"
+        else:
+            note = " · ".join(f"{k} last read {fmt_dm(d)}" for k, d in named)
+    if not fresh:
+        return "Last read", stamp_of(old), note
+    return f"{len(fresh)} of {len(items)} re-read", stamp_of(fresh), note
 
 
 # ---------------------------------------------------------------- spotted (decision 135)
@@ -1740,8 +1776,10 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
             f"Caps, days, codes and the exact clause." if movie else f"Movie ticket offers checked against the official terms on {d}.")
     key = facts(movie + events) + json.dumps([x.id for x in spots] + [spot_total]) + json.dumps(changes[:4], sort_keys=True) 
     og = og_hub("home", "Movie ticket offers", movie)
+    kind, shown_at, note = read_stamp(offers, today, lambda o: site.bank_name(o.issuer) if o.is_bank else who(o)) \
+        if offers else ("Checked", stamp, "")
     return Page("/", title, desc, "Movie ticket offers, checked at the <em>source.</em>", answer, body,
-                [("Offers", "/")], "Checked", stamp, key, hero=hero, css=HOME_CSS + filter_css, og=og,
+                [("Offers", "/")], kind, shown_at, key, hero=hero, css=HOME_CSS + filter_css, og=og, stamp_note=note,
                 js=(SPOT_JS if spots else "") + (feed_js(movie, site.meta) if movie or spots else "") + (NEW_JS if movie else "")
                 + (home_js() if movie or spots else "") + ("\n" + PLAN.page_js(movie, site.plan_gone) if movie else ""))
 
@@ -1850,7 +1888,9 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
 {f'<section class="wrap block" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">More offers</h2></div><ul class="links">{related}</ul></section>' if related else ""}'''
     key = facts(offers) + json.dumps(hist, sort_keys=True) + related + "".join(key_condition(o, today) for o in offers)
     og = og_hub(f"bank-{slug}", f"{short} movie offers", movie)
-    p = Page(path, title, desc, h1, answer, body, [("Offers", "/"), (f"{name} offers", path)], "Checked", stamp, key, og=og)
+    kind, shown_at, note = read_stamp(offers, today)
+    p = Page(path, title, desc, h1, answer, body, [("Offers", "/"), (f"{name} offers", path)], kind, shown_at, key, og=og,
+             stamp_note=note)
     p.title_options = (dated, plain) if movie else None
     return p
 
