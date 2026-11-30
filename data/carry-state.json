@@ -1,1 +1,13 @@
-{}
+{
+ "axis-burgundy-debit-bms-bogo": 1,
+ "axis-burgundy-private-cc-bms-bogo": 1,
+ "axis-burgundy-private-debit-bms-bogo": 1,
+ "axis-indianoil-bms-10pct": 1,
+ "axis-myzone-district-bogo": 1,
+ "axis-neo-bms-10pct": 1,
+ "axis-olympus-bms-bogo": 1,
+ "axis-priority-debit-bms-25pct": 1,
+ "axis-privilege-district-bogo": 1,
+ "axis-reserve-bms-bogo": 1,
+ "axis-select-district-bogo": 1
+}
