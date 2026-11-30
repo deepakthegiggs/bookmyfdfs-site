@@ -307,7 +307,8 @@ function render(user) {
       ns = $('.ns', l) || l.appendChild(d.createElement('span'));
     ns.className = 'ns';
     $('.n', l).textContent = c[0];
-    ns.textContent = c[1] ? '+ ' + c[1] + ' spotted' : '';
+    $('.n', l).hidden = !c[0] && !!c[1];   /* decision 178: "4 spotted", not "0 + 4 spotted" */
+    ns.textContent = c[1] ? (c[0] ? '+ ' : '') + c[1] + ' spotted' : '';
     ns.hidden = !c[1];
     l.classList.toggle('z', !c[0] && !c[1]);
     var one = e[g].length === 1 && d.getElementById(g + '-' + e[g][0]);

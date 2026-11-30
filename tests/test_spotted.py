@@ -219,7 +219,7 @@ class Filters(Spot):
     def test_chips_filter_spots_with_a_separate_count(self):
         out, _ = self.spot_build()
         home = (out / "index.html").read_text()
-        self.assertRegex(home, r'for="type-upi">UPI &amp; wallets<span class="n">0</span><span class="ns">\+ 1 spotted</span>')
+        self.assertRegex(home, r'for="type-upi">UPI &amp; wallets<span class="n" hidden>0</span><span class="ns">1 spotted</span>')   # decision 178
         self.assertRegex(home, r'<article class="spot(?: sp-x)?" id="spot-upi-cashback-bms"[^>]*data-type="upi"[^>]*data-app="bms"')
         self.assertIn('body:has(#type-upi:checked) .spot:not([data-type="upi"])', home)
         self.assertNotIn("data-days", re.search(r'<article class="spot".*?</article>', home, re.S).group(0))

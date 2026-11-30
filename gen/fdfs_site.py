@@ -71,13 +71,14 @@ BANKS = (
     ("axis", "Axis Bank", "AX", r"\baxis", ("axis",)),
     ("kotak", "Kotak", "KO", r"\bkotak", ("kotak", "kotak mahindra")),
     ("hsbc", "HSBC", "HS", r"\bhsbc", ("hsbc",)),
-    ("indusind", "IndusInd", "IIB", r"\bindusind", ("indusind", "indus")),
-    ("idfc", "IDFC FIRST", "ID", r"\bidfc", ("idfc", "idfc first", "idfcfirst")),
+    ("indusind", "IndusInd Bank", "IIB", r"\bindusind", ("indusind", "indus")),
+    ("idfc", "IDFC FIRST Bank", "ID", r"\bidfc", ("idfc", "idfc first", "idfcfirst")),
     ("rbl", "RBL Bank", "RBL", r"\brbl\b", ("rbl",)),
     ("yes", "YES Bank", "YES", r"^yes\b", ("yes bank", "yesbank", "yes")),
     ("au", "AU Bank", "AU", r"^au\b|\bau small", ("au", "au bank", "au small finance")),
     ("bob", "BOBCARD", "BOB", r"bobcard|bank of baroda|\bbob\b", ("bob", "bobcard", "baroda", "bank of baroda")),
     ("sc", "Standard Chartered", "SC", r"standard chartered|stanchart", ("sc", "stanchart", "standard chartered")),
+    ("bandhan", "Bandhan Bank", "BB", r"\bbandhan", ("bandhan",)),   # decision 178
     ("dbs", "DBS Bank", "DBS", r"\bdbs\b", ("dbs",)),
     ("federal", "Federal Bank", "FB", r"\bfederal\b", ("federal",)),
     ("amex", "American Express", "AE", r"american express|\bamex\b", ("amex", "american express")),
@@ -660,7 +661,9 @@ class Site:
         self.offers: list = []        # the shown offers (alternatives on gone offer pages, decision 148)
 
     def bank_name(self, issuer: str) -> str:
-        return (self.cfg.get("issuer_names") or {}).get(issuer, issuer)
+        # decision 178: a bank is named as people search for it ("ICICI Bank", "AU Bank"): the site config first, then
+        # the label the bank filter already uses, then the issuer as the terms give it
+        return (self.cfg.get("issuer_names") or {}).get(issuer) or bank_label(bank_id(issuer), issuer)
 
     def mark(self, cls="mk", ref=False):
         # 26 Nov (publish gate): the header draws the mark once in <g id="fdfs-mk">; the footer reuses it with <use>
@@ -1222,6 +1225,9 @@ def facts(items) -> str:
                       sort_keys=True, default=str)
 
 
+ANSWER_TOP = 3   # decision 178: offers named in a bank page's answer before "and N more, listed below"
+
+
 def stamp_of(items) -> datetime:
     return min(o.checked_at for o in items)
 
@@ -1647,8 +1653,9 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
             if n == 0 and ns == 0 and v != "all":
                 continue
             chips += (f'<input class="sr" type="radio" name="{g}" id="{g}-{v}" value="{v}"{" checked" if v == "all" else ""}>'
-                      f'<label class="chip" for="{g}-{v}">{E(label)}<span class="n">{n}</span>'
-                      + (f'<span class="ns">+ {ns} spotted</span>' if ns else "") + '</label>')
+                      # decision 178: a chip with only Spotted leads behind it reads "4 spotted", not "0 + 4 spotted"
+                      f'<label class="chip" for="{g}-{v}">{E(label)}<span class="n"{" hidden" if not n and ns else ""}>{n}</span>'
+                      + (f'<span class="ns">{"+ " if n else ""}{ns} spotted</span>' if ns else "") + '</label>')
             if v != "all":
                 css.append(f'body:has(#{g}-{v}:checked) .offer:not([data-{g}="{v}"])')
                 if spots:
@@ -1769,8 +1776,11 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
             end = " No end date is stated."
         else:
             end = ""
+        # decision 178: a long list reads as a wall inside the ticket; the answer names the top 3 (by cap) and points
+        # to the table below for the rest, which lists every offer
+        shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
         answer = (f"<strong>Yes.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
-                  f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(parts))}.{E(end)}")
+                  f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(shown))}.{E(end)}")
         apps_t = " & ".join(apps_l) + (" offers" if len(apps_l) > 1 else " offer")
         dated = [f"{name} {apps_t}: {what(best)} {cap(best)} ({dm})"]
         # decision 172: name the card type people search for ("HDFC credit card BookMyShow offer") when every
@@ -1783,11 +1793,11 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         plain = ([f"{lead}{ctype} {apps_t}: {what(best)} {cap(best)}", f"{lead}{ctype} {apps_t}: {what(best)}"] if ctype else []) \
             + [f"{name} {apps_t}: {what(best)} {cap(best)}", f"{name} {apps_t}: {what(best)}", f"{name} {apps_t}"]
         title = fit_title(dated + plain)
-        h1 = f"Does {E(short)} have a {E(' or '.join(apps_l))} offer?"
+        h1 = f"Does {E(name)} have a {E(' or '.join(apps_l))} offer?"
     else:
         answer = f"<strong>No movie offer from {E(name)} passes our checks on {d}.</strong> It has {len(events)} offer for live events."
         title = fit_title([f"{name} BookMyShow offers: none for movies ({dm})", f"{name} movie offers"])
-        h1 = f"Does {E(short)} have a movie ticket offer?"
+        h1 = f"Does {E(name)} have a movie ticket offer?"
     # quotable description, platforms deduped
     def day_rule(o):
         g = gate_short(o, today)
@@ -2079,17 +2089,19 @@ def page_bank_app(site: "Site", slug: str, key: str, offers: list, today: date, 
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
     parts = [f"{who(o)}: {what(o)}, {cap(o)}" + (f" ({gate_short(o, today)})" if gate_short(o, today) else "") for o in movie]
     answer = (f"<strong>Yes. {len(movie)} {E(short)} offer{'s' if len(movie) != 1 else ''} on {E(app)} pass{'es' if len(movie) == 1 else ''} "
-              f"our checks on {d}:</strong> {E('; '.join(parts))}.")
+              f"our checks on {d}:</strong> "
+              + E('; '.join(parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, compared below"]))
+              + ".")   # decision 178
     body = (f'<section class="wrap block"><div class="sec-head"><h2>{E(short)} on {E(app)}, compared</h2></div>'
             + table([offer_row(o, today) for o in movie], ROW_HEAD, f"{E(name)} offers on {E(app)}, checked {fmt_stamp(stamp)}", movie)
             + f'</section><section class="wrap block"><div class="grid">{"".join(offer_card(site, o, today, warn, path, link_bank=False) for o in movie)}</div>'
             f'<p><a class="more" href="/bank/{slug}/">All {E(name)} offers {icon("arrow")}</a> · '
             f'<a class="more" href="{hub_path(key)}">All {E(app)} offers {icon("arrow")}</a></p></section>' + related_links(site, path))
     top = movie[0]
-    title = fit_title([f"{short} {app} offer: {what(top)} {cap(top)} ({dm})", f"{short} {app} offer: {what(top)} {cap(top)}",
-                       f"{short} {app} offer"])
+    title = fit_title([f"{name} {app} offer: {what(top)} {cap(top)} ({dm})", f"{name} {app} offer: {what(top)} {cap(top)}",
+                       f"{name} {app} offer"])
     desc = f"FDFS: {len(movie)} {name} offer{'s' if len(movie) != 1 else ''} on {app}, checked {d}. " + "; ".join(parts[:3]) + "."
-    return Page(path, title, desc, f"Does {E(short)} have a {E(app)} offer?", answer, body,
+    return Page(path, title, desc, f"Does {E(name)} have a {E(app)} offer?", answer, body,
                 [("Offers", "/"), (f"{name} offers", f"/bank/{slug}/"), (app, path)], "Checked", stamp,
                 facts(offers) + "".join(key_condition(o, today) for o in movie))
 
