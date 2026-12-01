@@ -2,6 +2,16 @@
  "attribution": "FDFS (bookmyfdfs.in)",
  "changes": [
   {
+   "at": "2026-12-01T14:30:58+05:30",
+   "date": "2026-12-01",
+   "id": "indusind-tiger-bms-complimentary",
+   "issuer": "IndusInd",
+   "label": "New",
+   "text": "IndusInd Tiger on BookMyShow: 2 free tickets a year, up to ₹500.",
+   "type": "added",
+   "who": "IndusInd Tiger"
+  },
+  {
    "at": "2026-11-28T07:22:23+05:30",
    "date": "2026-11-28",
    "id": "sbicard-aurum-bms-complimentary",
