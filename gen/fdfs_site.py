@@ -2053,6 +2053,12 @@ def spot_rows(spots: list) -> str:
 
 def related_links(site: "Site", skip: str = "") -> str:
     apps = "".join(f'<li><a href="{pth}">{E(n)} offers</a></li>' for pth, n in site.apps if pth != skip)
+    # decision 180: a bank x app page ("Axis District offer") is linked from its app hub and from its sibling app page,
+    # not only from its bank page
+    names = dict(site.banks)
+    apps += "".join(f'<li><a href="/bank/{s}/{APPS[k][0]}/">{E(site.bank_name(names[s]))} on {E(APPS[k][1])}</a></li>'
+                    for s, ks in site.bank_apps.items() if s in names for k in ks
+                    if f"/bank/{s}/{APPS[k][0]}/" != skip and (skip == hub_path(k) or skip.startswith(f"/bank/{s}/") and skip != f"/bank/{s}/"))
     banks = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if f"/bank/{s}/" != skip)
     more = (f'<li><a href="{site.week}">This week</a></li>' if site.week and site.week != skip else "") + \
         '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>'
