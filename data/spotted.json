@@ -1,5 +1,59 @@
 [
  {
+  "id": "hsbc-district-premier-hsbc750",
+  "issuer": "HSBC",
+  "kind": "code",
+  "platform": "district",
+  "headline": "HSBC Premier: Buy one get one on District movie tickets: up to ₹750 off the second ticket, once a month, Fridays and Saturdays",
+  "quote": "Buy one get one on District movie tickets: up to ₹750 off the second ticket, once a month, Fridays and Saturdays (code HSBC750)",
+  "source_url": "https://kaunsacard.com/offers/district",
+  "source_name": "kaunsacard.com",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": "HSBC750",
+  "confidence": "medium",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "hsbc-district-live-hsbc200",
+  "issuer": "HSBC",
+  "kind": "code",
+  "platform": "district",
+  "headline": "HSBC Live+: Buy one get one on District movie tickets: up to ₹200 off the second ticket, once a month, Fridays and Saturdays",
+  "quote": "Buy one get one on District movie tickets: up to ₹200 off the second ticket, once a month, Fridays and Saturdays (code HSBC200)",
+  "source_url": "https://kaunsacard.com/offers/district",
+  "source_name": "kaunsacard.com",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": "HSBC200",
+  "confidence": "medium",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "hsbc-district-travelone-hsbctomov",
+  "issuer": "HSBC",
+  "kind": "code",
+  "platform": "district",
+  "headline": "HSBC TravelOne: Buy one get one on District movie tickets: up to ₹200 off the second ticket, twice a month",
+  "quote": "Buy one get one on District movie tickets: up to ₹200 off the second ticket, twice a month (code HSBCTOMOV)",
+  "source_url": "https://kaunsacard.com/offers/district",
+  "source_name": "kaunsacard.com",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": "HSBCTOMOV",
+  "confidence": "medium",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "mobikwik-pvr-wallet",
   "issuer": "MobiKwik",
   "kind": "wallet",
@@ -85,7 +139,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -337,7 +391,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -355,7 +409,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -373,7 +427,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -468,24 +522,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "rupay-bookmyshow-credit-card-on-paytm-upi",
-  "issuer": "RuPay",
-  "kind": "upi",
-  "platform": "bookmyshow",
-  "headline": "RuPay Credit Card on Paytm UPI: Up to Rs 200 cashback",
-  "quote": "Book tickets using Rupay Credit Card on Paytm UPI and get cashback of up to Rs 200",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-01T14:31:17+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "mobikwik-bookmyshow-upi",
   "issuer": "MobiKwik",
   "kind": "upi",
@@ -500,24 +536,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-03T22:17:19+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "jupiter-bookmyshow-upi",
-  "issuer": "Jupiter",
-  "kind": "upi",
-  "platform": "bookmyshow",
-  "headline": "Jupiter UPI: Flat Rs 100 Cashback",
-  "quote": "Flat Rs 100 Cashback with Jupiter UPI",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-01T14:31:17+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -594,24 +612,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "yes-bank-bookmyshow-grandeur-debit-card",
-  "issuer": "YES Bank",
-  "kind": "card",
-  "platform": "bookmyshow",
-  "headline": "YES Bank Grandeur Debit Card: Buy One Get One Free up to Rs. 500 on movie tickets",
-  "quote": "YES Bank Grandeur Debit Card: Buy One Get One Free up to Rs. 500 on movie tickets, available once per calendar month per cardholder.",
-  "source_url": "https://www.bankbazaar.com/debit-card/debit-cards-for-movie-tickets.html",
-  "source_name": "bankbazaar.com",
-  "source_kind": "aggregator",
-  "source_date": "2026-11-26",
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-01T10:23:10+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "axis-bank-pvr-credit-card",
   "issuer": "Axis Bank",
   "kind": "card",
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -643,7 +643,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -661,7 +661,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -896,7 +896,7 @@
   "source_date": null,
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "INOX digital platforms only; min 2 tickets in one transaction. No dates on page."
  },
  {
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-04T01:44:14+05:30",
+  "spotted_at": "2026-12-05T03:27:29+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
