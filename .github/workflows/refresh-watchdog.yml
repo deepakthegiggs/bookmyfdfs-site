@@ -1,0 +1,31 @@
+# Decision 181: GitHub starts scheduled "Refresh offers" runs late (1 to 18 hours, 29 Nov to 3 Dec) or skips them
+# (2 Dec 00:05 IST), which left live offers over 48 hours old on 3 Dec. Every hour this checks whether the 00:05 or
+# 20:00 IST slot has published; if a slot is past its 90-minute grace and nothing covered it, it dispatches one refresh
+# (live read only if today's read hasn't happened; decision 090). Never while a refresh is queued or running, at most
+# 2 retries per slot, then it fails once so GitHub emails the owner. Logic and tests: scripts/refresh_watchdog.py,
+# tests/test_refresh_watchdog.py. Needs no secrets.
+name: Refresh watchdog
+
+on:
+  schedule:
+    - cron: "41 * * * *"   # hourly, off the top of the hour (GitHub drops more runs at :00)
+  workflow_dispatch: {}
+
+concurrency:
+  group: refresh-watchdog
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write   # read refresh runs, dispatch refresh.yml
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Has every due refresh slot published? If not, dispatch one refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh_watchdog.py

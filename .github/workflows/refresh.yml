@@ -11,6 +11,8 @@
 # re-saved on 26 Nov so GitHub registers the schedule there).
 # 28 Nov: re-saved in the fresh public repo so GitHub registers the schedule (a first push does not).
 name: Refresh offers
+# Decision 181: a run the watchdog dispatched says so in its name, so retries per slot can be counted.
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.reason != '' && format('Refresh offers ({0})', inputs.reason) || 'Refresh offers' }}
 
 on:
   schedule:
@@ -23,6 +25,10 @@ on:
         description: "Also read the official offer pages (uses the day's 2-reads-per-page budget; decision 090). Off: discovery + build + publish only, like the 20:00 run."
         type: boolean
         default: false
+      reason:
+        description: "Why this run was started (the refresh watchdog writes 'watchdog'; decision 181)"
+        type: string
+        default: ""
 
 concurrency:
   group: site-refresh
@@ -62,15 +68,22 @@ jobs:
           git config user.email "site-refresh@users.noreply.github.com"
           git fetch origin main:main
 
+      # Decision 181: a late scheduled run, a watchdog retry and a manual run can now land on the same IST day.
+      # One run already reads each page twice (decision 090's whole daily budget), so a second read that day is skipped
+      # and the run just publishes.
+      - name: Has today's (IST) official read already happened?
+        id: budget
+        run: echo "read_today=$(python3 scripts/refresh_watchdog.py --read-today)" >> "$GITHUB_OUTPUT"
+
       - name: Live read of the official offer pages (never District, never a ticketing app)
-        if: github.event.schedule != '30 14 * * *' && (github.event_name != 'workflow_dispatch' || inputs.live_read)
+        if: github.event.schedule != '30 14 * * *' && (github.event_name != 'workflow_dispatch' || inputs.live_read) && steps.budget.outputs.read_today != 'true'
         env:
           FDFS_OFFERS: "on"
           FDFS_HOSTS_OFF: "district"
         run: python3 scripts/refresh_offers.py
 
       - name: Can this runner read each official host's robots.txt? (diagnostic, one request per host)
-        if: always() && github.event.schedule != '30 14 * * *' && (github.event_name != 'workflow_dispatch' || inputs.live_read)
+        if: always() && github.event.schedule != '30 14 * * *' && (github.event_name != 'workflow_dispatch' || inputs.live_read) && steps.budget.outputs.read_today != 'true'
         continue-on-error: true
         timeout-minutes: 3
         run: python3 scripts/robots_probe.py
