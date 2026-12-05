@@ -1,5 +1,23 @@
 [
  {
+  "id": "select-bank-credit-debit-cards-bookmyshow",
+  "issuer": "Select Bank Credit/Debit Cards",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "Select Bank Credit/Debit Cards: Buy 1 Get 1 Free On All Movie Tickets",
+  "quote": "Buy 1 Get 1 Free on Latest Movie Tickets. Book tickets at BookMyShow and get buy 1 get 1 free on making a payment with selected bank credit/debit cards.",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": "2026-12-05",
+  "valid_to": null,
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "hsbc-district-premier-hsbc750",
   "issuer": "HSBC",
   "kind": "code",
@@ -355,7 +373,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-02T21:05:36+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -540,24 +558,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "mobikwik-bookmyshow-wallet-or-zip",
-  "issuer": "MobiKwik",
-  "kind": "wallet",
-  "platform": "bookmyshow",
-  "headline": "MobiKwik Wallet or ZIP: 10% cashback on first booking, up to 20% for existing users",
-  "quote": "First Time Users - Flat 10% cashback on a minimum transaction of Rs 349",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-01T14:31:17+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "airtel-district-axis-credit-card",
   "issuer": "Airtel",
   "kind": "card",
@@ -589,7 +589,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-06T03:28:37+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
