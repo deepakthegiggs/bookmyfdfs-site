@@ -2618,6 +2618,33 @@ def offer_ld(site: "Site", o: Offer, name: str, desc: str) -> dict:
     return x
 
 
+def short_who(o: Offer) -> str:
+    """A long multi-card name cut to its first 2 cards and a count, as the offer cards show it: "RBL Bank Platinum Max /
+    Platinum Prime + 1 more". Every other name is who(o) unchanged."""
+    if o.variants_scope == "listed" and len(o.variants) > 2:
+        return f"{o.issuer} {' / '.join(v.title() if v.islower() else v for v in o.variants[:2])} + {len(o.variants) - 2} more"
+    return who(o)
+
+
+def offer_title_cands(o: Offer, tail: str = "") -> list[str]:
+    """Decision 182: an offer page's title keeps the app, and the benefit where it fits, before falling back to the bare
+    card name ("HDFC Bank Diners Club Privilege offer" becomes "HDFC Bank Diners Club Privilege BookMyShow offer"), so it
+    carries the words people search for ("<card> BookMyShow offer"). A flat ₹ amount with no stated cap drops the
+    "cap: see terms" (as decision 174 does in running text), and a long multi-card name shortens to "+ N more" rather
+    than being cut mid-word. Every word comes from the offer's own fields."""
+    app, w, sw = app_name(o), what_full(o), short_who(o)
+    name = f"{who(o)} on {app}: {w}"
+    capped = [f"{name}, {cap(o)}{tail}"] if cap_tail(o) else []
+    cands = capped + [f"{name}{tail}"]
+    if sw != who(o):
+        cands += [f"{sw} on {app}: {w}{tail}"]
+    cands += [f"{who(o)} {app} offer{tail}", f"{sw} {app} offer{tail}"]
+    if sw != who(o):
+        v0 = o.variants[0].title() if o.variants[0].islower() else o.variants[0]
+        cands += [f"{o.issuer} {v0} + {len(o.variants) - 1} more {app} offer{tail}"]
+    return cands + [f"{who(o)} offer{tail}", f"{sw} offer{tail}", f"{who(o)} offer"]
+
+
 def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, status: str = "current",
                ended_on: str | None = None) -> Page:
     """status: current | needs_recheck (live, indexed) or expired | withdrawn (history: noindex, no Offer markup)."""
@@ -2682,7 +2709,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     # decision 176: "(ended)" only when the terms' own end date has passed; an offer whose terms couldn't be re-confirmed
     # (withdrawn: a moved or unreadable page) hasn't been shown to have ended, so its title says what we know
     tail = "" if live else " (ended)" if status == "expired" else " (no longer shown)"
-    title = fit_title([f"{name}, {cap(o)}{tail}", f"{name}{tail}", f"{who(o)} offer{tail}", f"{who(o)} offer"])
+    title = fit_title(offer_title_cands(o, tail))
     desc = (f"{name}, {cap(o)}. {cards_text(o)}. {validity_text(o)}. The exact terms, checked {fmt_day(o.checked_at.astimezone(IST).date())}."
             if live else f"Record of a {'movie' if o.is_movie else 'live event'} ticket offer that is no longer shown: {name}, {cap(o)}.")
     key = facts([o]) + json.dumps(hist, sort_keys=True) + status
