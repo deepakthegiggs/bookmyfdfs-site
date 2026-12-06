@@ -3036,6 +3036,29 @@ def day_path(k: str) -> str:
     return f"/offers-on/{DAY[k].lower()}/"
 
 
+def weekday_desc(site: "Site", day: str, d: str, total: int, named: list, nb: list, every: list) -> str:
+    """The weekday page's snippet (decision 183): short whole sentences, so the 160-character meta description keeps the
+    count and the offers whose terms name the day (by bank) instead of cutting one long list of card names mid-way.
+    "Named for Fridays", never "Friday only": a Fri-Sat-Sun offer is named for Friday without being exclusive to it.
+    Every name, benefit and cap comes from the rows on the page; the full card names stay in the table and JSON-LD."""
+    def name(o: Offer) -> str:
+        return site.bank_name(o.issuer) if o.is_bank else who(o)
+
+    def uniq(xs) -> list:
+        return list(dict.fromkeys(xs))
+
+    s1 = f"{total} movie ticket offer{'s' if total != 1 else ''} work on a {day}, checked {d}."
+    s2 = ""
+    if named:
+        long2 = (f"Named for {day}s in the terms: " + "; ".join(uniq(
+            f"{name(o)}, {what(o)}{cap_tail(o)}" + (f" (book on a {day})" if o in nb else "") for o in named)) + ".")
+        n = len(named)
+        short2 = f"{n} name {day} in {'their' if n != 1 else 'its'} terms: {join_and(uniq(name(o) for o in named))}."
+        s2 = long2 if len(f"{s1} {long2}") <= DESC_MAX else short2
+    s3 = (f"The other {len(every)} work every day." if named else f"All {len(every)} work every day.") if len(every) > 1 else ""
+    return " ".join(x for x in (s1, s2, s3, "Booking day and show day, said plainly.") if x)
+
+
 def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, warn: list) -> Page:
     day = DAY[k]
     path = day_path(k)
@@ -3080,10 +3103,7 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
                            for o in unstated) + "</ul></section>")
     body += related_links(site, path)
     title = fit_title([f"Movie ticket offers that work on {day}", f"Offers that work on {day}"])
-    desc = (f"{total} movie ticket offers that work on a {day}, checked {d}: "
-            + "; ".join(f"{who(o)}, {what(o)} {cap(o)}" + (" (book on a " + day + ")" if o in nb else "") for o in named)
-            + (f"; plus {len(every)} every-day offer{'s' if len(every) != 1 else ''}." if every else ".")
-            + " Booking day and show day, said plainly.")
+    desc = weekday_desc(site, day, d, total, named, nb, every)
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
               "url": site.base + offer_path(o.id)} for i, o in enumerate(named + every)]
     key = facts(named + every + unstated) + "".join(key_col(o, today) for o in named + every)
