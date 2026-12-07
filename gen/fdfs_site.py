@@ -11,7 +11,8 @@ Rules this file enforces (and tests/test_generator.py checks):
 - Defence in depth: an offer is shown as valid only if terms_verified, started, not expired and
   checked within STALE_DAYS of the build time, whatever the export says.
 - No page without data: bank pages only for banks with >= 1 shown offer; the comparison only with
-  >= 1 shown movie offer; no per-city pages (New this week is one noindex stub).
+  >= 1 shown movie offer; no per-city offer pages (New this week is one noindex stub). Decision 184 adds premium-screen
+  pages by city under /screens/ (gen/screens_pages.py): screens are about cinemas, which are local; offers aren't.
 - Every page: answer box first, a visible "Checked/Updated <date time> IST" that equals JSON-LD
   dateModified, Organization + WebSite + BreadcrumbList, canonical, branded title, the footer line.
 - sitemap lastmod moves only when a page's content (not its check stamp) changes.
@@ -36,9 +37,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prelaunch as PRELAUNCH  # noqa: E402  pre-launch ban list (encoded)
 import plan_pages as PLAN  # noqa: E402  P3: saved, sort, /calendar/, checklist (decisions 150-157)
 import v2_site as V2  # noqa: E402  decision 171: the site v2 preview under /v2/ (noindex, out of every feed)
+import screens_pages as SCREENS  # noqa: E402  decision 184: premium screens by city (data/screens.json)
 IST = timezone(timedelta(hours=5, minutes=30))
 PLAN.g = sys.modules[__name__]
 V2.g = sys.modules[__name__]
+SCREENS.g = sys.modules[__name__]
 STALE_DAYS = 7
 E = html.escape
 FOOTER_LINE = "Independent. Not affiliated with BookMyShow, District, any cinema or any bank."
@@ -746,6 +749,7 @@ class Site:
             ("/how-we-check/", "How we check"), ("/about/", "About"), ("/corrections/", "Corrections"),
             ("/disclosures/", "Disclosures"), ("/offers.json", "Open data"), ("/agents/", "For agents")))
         guide_links = (f'<a href="{self.guide}">How card offers work</a>' if self.guide else "") + \
+            ('<a href="/screens/">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.days)
         return f'''<!doctype html>
 <html lang="en-IN">
@@ -856,6 +860,7 @@ def search_index(site: "Site", offers: list, pages: list) -> dict:
                            ("/agents/", "Use FDFS from an assistant or agent", "MCP server and data feeds", "mcp ai agent assistant api json")):
         if pth and pth in live_paths:
             items.append({"t": t, "s": s_, "u": pth, "k": kw})
+    items += [x for x in SCREENS.search_items(getattr(site, "screens", None)) if x["u"] in live_paths]
     return {"v": 1, "items": items}
 
 
@@ -1877,7 +1882,8 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
                         for c in hist) or '<li class="log-i"><p>No changes recorded yet.</p></li>'
     related = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if s != slug) + \
         "".join(f'<li><a href="{pth}">{E(n)} offers</a></li>' for pth, n in site.apps) + \
-        "".join(f'<li><a href="/bank/{slug}/{APPS[k][0]}/">{E(short)} on {E(APPS[k][1])}</a></li>' for k in site.bank_apps.get(slug, []))
+        "".join(f'<li><a href="/bank/{slug}/{APPS[k][0]}/">{E(short)} on {E(APPS[k][1])}</a></li>' for k in site.bank_apps.get(slug, [])) + \
+        ('<li><a href="/screens/">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     share_t = (f"{name} movie offers: " + "; ".join(f"{who(o)} on {where(o).split(' · ')[0]}, {what(o)} {cap(o)}"
                                                     + day_rule(o).replace("when you book", "book") for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
@@ -2061,7 +2067,8 @@ def related_links(site: "Site", skip: str = "") -> str:
                     if f"/bank/{s}/{APPS[k][0]}/" != skip and (skip == hub_path(k) or skip.startswith(f"/bank/{s}/") and skip != f"/bank/{s}/"))
     banks = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if f"/bank/{s}/" != skip)
     more = (f'<li><a href="{site.week}">This week</a></li>' if site.week and site.week != skip else "") + \
-        '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>'
+        '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>' + \
+        ('<li><a href="/screens/">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     return ('<section class="wrap block" aria-labelledby="h-rel"><div class="sec-head"><h2 id="h-rel">More offers</h2></div>'
             f'<ul class="links">{apps}{banks}{more}</ul></section>')
 
@@ -3532,6 +3539,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     wsets = weekday_sets(offers)
     site.days = [(day_path(k), f"Offers on {DAY[k]}") for k in sorted(wsets, key=DAY_IDX.get)]
     site.guide = GUIDE_PATH if guide_sections(site, offers) else None
+    site.screens = SCREENS.load(root)   # decision 184: None when the file is absent (no screen pages, no links)
     weeks = weekly_pages(site, offers, changes, hist, now, spots)
     site.week = "/this-week/" if any(w.path == "/this-week/" for w in weeks) else None
     # decision 169: a lead "near" a checked offer (same issuer, same app) shows only on /spotted/, with its note; next
@@ -3568,6 +3576,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     pages += trust_pages(site, offers, now, bool(spots))
     if any(o.is_movie for o in offers):
         pages.append(PLAN.calendar_page(site, offers, today))   # P3, decision 153: real data only
+    pages += SCREENS.pages(site, site.screens, offers, today)   # decision 184
     if spots or spot_old:
         pages.append(page_spotted(spots, now, site.base, spot_old))
     pages.append(page_changes(changes, now))
@@ -3674,6 +3683,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
            f"why offers fail at checkout, with dated quotes\n" if site.guide else "")
         + "".join(f"- [{who(o)} on {app_name(o)}: {what_full(o)}]({base}{offer_path(o.id)}): every term, the exact quotes, change history\n"
                   for o in sorted(offers, key=lambda x: x.id))
+        + SCREENS.llms_lines(base, site.screens)
         + f"- [Changes]({base}/changes/): new, changed and ended offers, dated\n"
         + (f"- [Spotted, not yet verified]({base}/spotted/): offers seen on the web whose terms we haven't checked yet; "
            f"each links to its source. Not checked facts.\n" if spots else "") + "\n"

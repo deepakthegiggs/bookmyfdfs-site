@@ -210,7 +210,10 @@ class P2(Base):
     def test_no_today_in_static_html(self):
         out, _, _ = self.build()
         for p, t in pages(out):
-            m = re.search(r"(?i)\btoday\b", visible(t) + " ".join(re.findall(r'content="([^"]*)"', t)))
+            text = visible(t) + " ".join(re.findall(r'content="([^"]*)"', t))
+            # decision 184: a publication's name (Telangana Today, Business Today) is a source, not a relative date
+            text = re.sub(r"\b(?:Telangana|Business|India|USA) Today\b", "", text)
+            m = re.search(r"(?i)\btoday\b", text)
             self.assertIsNone(m, f"{p.relative_to(out)} says 'today'")
 
     def test_bank_tables_link_in_page(self):

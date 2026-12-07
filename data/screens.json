@@ -1,0 +1,1966 @@
+{
+ "_about": "Premium screens in India (decision 184). Each row names one cinema's premium screen format and the published report(s) that name it (src -> sources). checked_on is when FDFS last read those reports. We never read booking apps or cinema chains' sites. Quotes from the reports are kept outside the repo (agent notes); the pages link each report.",
+ "checked_on": "2026-12-07",
+ "checked_at": "2026-12-07T10:15:00+05:30",
+ "screens": [
+  {
+   "cinema": "pvr-palladium-ahmedabad",
+   "name": "PVR Palladium",
+   "area": "Phoenix Palladium (Thaltej)",
+   "chain": "PVR INOX",
+   "city": "Ahmedabad",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s13"
+   ]
+  },
+  {
+   "cinema": "pvr-bhartiya",
+   "name": "PVR Bhartiya Mall of Bengaluru",
+   "area": "Bhartiya City",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s28"
+   ]
+  },
+  {
+   "cinema": "pvr-global-mall",
+   "name": "PVR Global Mall",
+   "area": "Mysore Road",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s30"
+   ]
+  },
+  {
+   "cinema": "pvr-market-city-whitefield",
+   "name": "PVR Phoenix Market City",
+   "area": "Phoenix Market City, Whitefield",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s26"
+   ]
+  },
+  {
+   "cinema": "pvr-soul-space-spirit",
+   "name": "PVR Soul Space Spirit",
+   "area": "Bellandur",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s35"
+   ]
+  },
+  {
+   "cinema": "amb-kapali",
+   "name": "AMB Cinemas Kapali",
+   "area": "Kapali",
+   "chain": "AMB Cinemas",
+   "city": "Bengaluru",
+   "format": "dolby_cinema",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s20",
+    "s21"
+   ]
+  },
+  {
+   "cinema": "pvr-forum-south",
+   "name": "PVR Superplex Forum South",
+   "area": "Forum South, Kanakapura Road",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "ice",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s47"
+   ]
+  },
+  {
+   "cinema": "cinepolis-shantiniketan",
+   "name": "Cinepolis Nexus Shantiniketan",
+   "area": "Whitefield (Thigalarapalya)",
+   "chain": "Cinepolis",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s5"
+   ]
+  },
+  {
+   "cinema": "inox-mantri-square",
+   "name": "INOX Mantri Square",
+   "area": "Malleshwaram",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "inox-rmz-galleria",
+   "name": "INOX RMZ Galleria",
+   "area": "Yelahanka",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-nexus-koramangala",
+   "name": "PVR Nexus Koramangala",
+   "area": "Koramangala",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "cinema": "pvr-vr-whitefield",
+   "name": "PVR VR Bengaluru",
+   "area": "Whitefield",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-vega-city",
+   "name": "PVR Vega City",
+   "area": "Bannerghatta Road",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "cinepolis-lulu-bengaluru",
+   "name": "Cinepolis Lulu Mall",
+   "area": "Lulu Global Mall",
+   "chain": "Cinepolis",
+   "city": "Bengaluru",
+   "format": "macro_xe",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s48"
+   ]
+  },
+  {
+   "cinema": "pvr-mall-of-asia",
+   "name": "PVR Phoenix Mall of Asia",
+   "area": null,
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "mx4d",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s44"
+   ]
+  },
+  {
+   "cinema": "pvr-bhartiya",
+   "name": "PVR Bhartiya Mall of Bengaluru",
+   "area": "Bhartiya City",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s28"
+   ]
+  },
+  {
+   "cinema": "pvr-orion",
+   "name": "PVR Orion Mall",
+   "area": "Orion Mall",
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s37"
+   ]
+  },
+  {
+   "cinema": "pvr-mall-of-asia",
+   "name": "PVR Phoenix Mall of Asia",
+   "area": null,
+   "chain": "PVR INOX",
+   "city": "Bengaluru",
+   "format": "screenx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s44"
+   ]
+  },
+  {
+   "cinema": "inox-phoenix-velachery",
+   "name": "INOX Phoenix Marketcity",
+   "area": "Velachery",
+   "chain": "PVR INOX",
+   "city": "Chennai",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-palazzo",
+   "name": "PVR Palazzo, Nexus Vijaya Mall",
+   "area": "Vadapalani",
+   "chain": "PVR INOX",
+   "city": "Chennai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "cinema": "broadway-coimbatore",
+   "name": "Broadway Cinemas",
+   "area": null,
+   "chain": "Broadway Cinemas",
+   "city": "Coimbatore",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s51"
+   ]
+  },
+  {
+   "cinema": "broadway-coimbatore",
+   "name": "Broadway Cinemas",
+   "area": null,
+   "chain": "Broadway Cinemas",
+   "city": "Coimbatore",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s15"
+   ]
+  },
+  {
+   "cinema": "pvr-vegas",
+   "name": "PVR Vegas",
+   "area": "Vegas Mall, Dwarka",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s10"
+   ]
+  },
+  {
+   "cinema": "pvr-icon-promenade",
+   "name": "PVR ICON Promenade",
+   "area": "Vasant Kunj",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "ice",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s46"
+   ]
+  },
+  {
+   "cinema": "inox-paras",
+   "name": "INOX Paras",
+   "area": "Nehru Place",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s9"
+   ]
+  },
+  {
+   "cinema": "inox-vishal",
+   "name": "INOX Vishal",
+   "area": "Rajouri Garden",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s8"
+   ]
+  },
+  {
+   "cinema": "pvr-priya",
+   "name": "PVR Priya",
+   "area": "Vasant Vihar",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s6"
+   ]
+  },
+  {
+   "cinema": "pvr-select-citywalk",
+   "name": "PVR Select Citywalk",
+   "area": "Saket",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s7"
+   ]
+  },
+  {
+   "cinema": "pvr-vegas",
+   "name": "PVR Vegas",
+   "area": "Dwarka",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s10"
+   ]
+  },
+  {
+   "cinema": "pvr-pacific-jasola",
+   "name": "PVR Pacific Premium Outlets Mall",
+   "area": "Jasola",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "mx4d",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s43"
+   ]
+  },
+  {
+   "cinema": "pvr-priya",
+   "name": "PVR Priya",
+   "area": "Vasant Vihar",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s38"
+   ]
+  },
+  {
+   "cinema": "pvr-pacific-jasola",
+   "name": "PVR Pacific Premium Outlets Mall",
+   "area": "Jasola",
+   "chain": "PVR INOX",
+   "city": "Delhi",
+   "format": "screenx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s43"
+   ]
+  },
+  {
+   "cinema": "pvr-ambience",
+   "name": "PVR Ambience Mall",
+   "area": "Ambience Mall",
+   "chain": "PVR INOX",
+   "city": "Gurugram",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s31"
+   ]
+  },
+  {
+   "cinema": "pvr-ambience",
+   "name": "PVR Ambience Mall",
+   "area": "Ambience Mall",
+   "chain": "PVR INOX",
+   "city": "Gurugram",
+   "format": "ice",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s46"
+   ]
+  },
+  {
+   "cinema": "pvr-ambience",
+   "name": "PVR Ambience Mall",
+   "area": "Ambience Mall",
+   "chain": "PVR INOX",
+   "city": "Gurugram",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-inox-inorbit-hubballi",
+   "name": "PVR INOX Inorbit Mall",
+   "area": "Inorbit Mall",
+   "chain": "PVR INOX",
+   "city": "Hubballi",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s41"
+   ]
+  },
+  {
+   "cinema": "pvr-inorbit-cyberabad",
+   "name": "PVR Superplex Inorbit Mall",
+   "area": "Inorbit Mall, Cyberabad",
+   "chain": "PVR INOX",
+   "city": "Hyderabad",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s34"
+   ]
+  },
+  {
+   "cinema": "allu-cinemas-kokapet",
+   "name": "Allu Cinemas",
+   "area": "Kokapet",
+   "chain": "Allu Cinemas",
+   "city": "Hyderabad",
+   "format": "dolby_cinema",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s22"
+   ]
+  },
+  {
+   "cinema": "aaa-cinemas",
+   "name": "AAA Cinemas",
+   "area": null,
+   "chain": "AAA Cinemas",
+   "city": "Hyderabad",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s54"
+   ]
+  },
+  {
+   "cinema": "art-cinemas-vanasthalipuram",
+   "name": "ART Cinemas",
+   "area": "Vanasthalipuram",
+   "chain": "ART Cinemas",
+   "city": "Hyderabad",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s53"
+   ]
+  },
+  {
+   "cinema": "amb-victory",
+   "name": "AMB Victory Cinemas",
+   "area": "RTC Cross Roads",
+   "chain": "AMB Cinemas",
+   "city": "Hyderabad",
+   "format": "imax",
+   "laser": true,
+   "status": "upcoming",
+   "opens_on": "2026-12-18",
+   "note": null,
+   "src": [
+    "s18"
+   ]
+  },
+  {
+   "cinema": "prasads",
+   "name": "Prasads Multiplex",
+   "area": "NTR Gardens / Tank Bund",
+   "chain": "Prasads",
+   "city": "Hyderabad",
+   "format": "imax",
+   "laser": null,
+   "status": "closed",
+   "opens_on": null,
+   "note": "Stopped IMAX screenings in 2015.",
+   "src": [
+    "s18"
+   ]
+  },
+  {
+   "cinema": "cinepolis-tnr-north-city",
+   "name": "Cinepolis TNR North City",
+   "area": "TNR North City",
+   "chain": "Cinepolis",
+   "city": "Hyderabad",
+   "format": "macro_xe",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s49"
+   ]
+  },
+  {
+   "cinema": "prasads",
+   "name": "Prasads Multiplex",
+   "area": null,
+   "chain": "Prasads",
+   "city": "Hyderabad",
+   "format": "pcx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s56"
+   ]
+  },
+  {
+   "cinema": "pvr-lakeshore-kukatpally",
+   "name": "PVR Lakeshore Mall",
+   "area": "Kukatpally",
+   "chain": "PVR INOX",
+   "city": "Hyderabad",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s40"
+   ]
+  },
+  {
+   "cinema": "pvr-inorbit-cyberabad",
+   "name": "PVR Superplex Inorbit Mall",
+   "area": "Inorbit Mall, Cyberabad",
+   "chain": "PVR INOX",
+   "city": "Hyderabad",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s34"
+   ]
+  },
+  {
+   "cinema": "pvr-inox-pacific-jaipur",
+   "name": "PVR INOX Pacific Mall",
+   "area": "Mansarovar",
+   "chain": "PVR INOX",
+   "city": "Jaipur",
+   "format": "imax",
+   "laser": null,
+   "status": "reported",
+   "opens_on": null,
+   "note": "Reported in Nov 2026 as opening for the festive season; we haven't seen a later report.",
+   "src": [
+    "s17"
+   ]
+  },
+  {
+   "cinema": "pvr-lulu-kochi",
+   "name": "PVR Lulu Mall",
+   "area": "Lulu Mall, Edappally",
+   "chain": "PVR INOX",
+   "city": "Kochi",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s27"
+   ]
+  },
+  {
+   "cinema": "evm-cinemas",
+   "name": "EVM Cinemas",
+   "area": "Chullikkal, Fort Kochi",
+   "chain": "EVM Cinemas",
+   "city": "Kochi",
+   "format": "dolby_cinema",
+   "laser": null,
+   "status": "reported",
+   "opens_on": null,
+   "note": "Onmanorama (18 Oct 2026) says it opens to the public soon; we haven't seen a later report.",
+   "src": [
+    "s24"
+   ]
+  },
+  {
+   "cinema": "cinepolis-centre-square",
+   "name": "Cinepolis Centre Square",
+   "area": "Centre Square Mall, MG Road",
+   "chain": "Cinepolis",
+   "city": "Kochi",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s2"
+   ]
+  },
+  {
+   "cinema": "inox-south-city",
+   "name": "INOX South City",
+   "area": "South City Mall",
+   "chain": "PVR INOX",
+   "city": "Kolkata",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-mani-square",
+   "name": "PVR Mani Square",
+   "area": "Mani Square Mall",
+   "chain": "PVR INOX",
+   "city": "Kolkata",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s36"
+   ]
+  },
+  {
+   "cinema": "pvr-lulu-lucknow",
+   "name": "PVR Superplex Lulu Mall",
+   "area": "Lulu Mall",
+   "chain": "PVR INOX",
+   "city": "Lucknow",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s29"
+   ]
+  },
+  {
+   "cinema": "inox-phoenix-palassio",
+   "name": "INOX Phoenix Palassio",
+   "area": "Phoenix Palassio Mall",
+   "chain": "PVR INOX",
+   "city": "Lucknow",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "cinema": "pvr-lulu-lucknow",
+   "name": "PVR Superplex Lulu Mall",
+   "area": "Lulu Mall",
+   "chain": "PVR INOX",
+   "city": "Lucknow",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s29"
+   ]
+  },
+  {
+   "cinema": "radiance-madurai",
+   "name": "Radiance Cinema",
+   "area": null,
+   "chain": "Radiance",
+   "city": "Madurai",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s52"
+   ]
+  },
+  {
+   "cinema": "pvr-mohali-walk",
+   "name": "PVR Mohali Walk",
+   "area": "Sector 62",
+   "chain": "PVR INOX",
+   "city": "Mohali",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s32"
+   ]
+  },
+  {
+   "cinema": "sky-city-borivali",
+   "name": "PVR INOX Sky City Mall",
+   "area": "Borivali East",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s33"
+   ]
+  },
+  {
+   "cinema": "pvr-market-city-kurla",
+   "name": "PVR Phoenix Market City",
+   "area": "Kurla",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s26"
+   ]
+  },
+  {
+   "cinema": "inox-eros",
+   "name": "INOX Eros",
+   "area": "Churchgate",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "inox-inorbit-malad",
+   "name": "INOX Inorbit Mall",
+   "area": "Malad",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "inox-r-city",
+   "name": "INOX R-City",
+   "area": "Ghatkopar",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "maison-inox-jio-world-plaza",
+   "name": "Maison INOX, Jio World Plaza",
+   "area": "BKC",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "miraj-wadala",
+   "name": "Miraj Cinemas IMAX Wadala",
+   "area": "Wadala",
+   "chain": "Miraj Cinemas",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "pvr-icon-palladium",
+   "name": "PVR ICON Phoenix Palladium",
+   "area": "Lower Parel",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "sky-city-borivali",
+   "name": "PVR INOX Sky City Mall",
+   "area": "Borivali",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s1"
+   ]
+  },
+  {
+   "cinema": "inox-inorbit-malad",
+   "name": "INOX Inorbit Mall",
+   "area": "Malad",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "mx4d",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s45"
+   ]
+  },
+  {
+   "cinema": "pvr-market-city-kurla",
+   "name": "PVR Phoenix Market City",
+   "area": "Kurla",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s37"
+   ]
+  },
+  {
+   "cinema": "inox-inorbit-malad",
+   "name": "INOX Inorbit Mall",
+   "area": "Malad",
+   "chain": "PVR INOX",
+   "city": "Mumbai",
+   "format": "screenx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s42"
+   ]
+  },
+  {
+   "cinema": "cinepolis-seawoods",
+   "name": "Cinepolis Nexus Seawoods",
+   "area": "Seawoods",
+   "chain": "Cinepolis",
+   "city": "Navi Mumbai",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s2"
+   ]
+  },
+  {
+   "cinema": "pvr-mall-of-india",
+   "name": "PVR Superplex DLF Mall of India",
+   "area": "Sector 18",
+   "chain": "PVR INOX",
+   "city": "Noida",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s11"
+   ]
+  },
+  {
+   "cinema": "pvr-logix",
+   "name": "PVR Logix City Centre",
+   "area": "Sector 32 (Logix City Centre)",
+   "chain": "PVR INOX",
+   "city": "Noida",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s7"
+   ]
+  },
+  {
+   "cinema": "pvr-mall-of-india",
+   "name": "PVR Superplex DLF Mall of India",
+   "area": "Sector 18",
+   "chain": "PVR INOX",
+   "city": "Noida",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s11"
+   ]
+  },
+  {
+   "cinema": "pvr-mall-of-india",
+   "name": "PVR Superplex DLF Mall of India",
+   "area": "Sector 18",
+   "chain": "PVR INOX",
+   "city": "Noida",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s11"
+   ]
+  },
+  {
+   "cinema": "city-pride-kharadi",
+   "name": "City Pride",
+   "area": "Kharadi",
+   "chain": "City Pride",
+   "city": "Pune",
+   "format": "dolby_cinema",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s19"
+   ]
+  },
+  {
+   "cinema": "e-square-hinjawadi",
+   "name": "E-Square Cinemas",
+   "area": "Hinjawadi Phase 2",
+   "chain": "E-Square",
+   "city": "Pune",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s55"
+   ]
+  },
+  {
+   "cinema": "cinepolis-westend",
+   "name": "Cinepolis Westend Mall",
+   "area": "Aundh",
+   "chain": "Cinepolis",
+   "city": "Pune",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s2"
+   ]
+  },
+  {
+   "cinema": "inox-mall-of-the-millennium",
+   "name": "INOX Megaplex Phoenix Mall of the Millennium",
+   "area": "Wakad",
+   "chain": "PVR INOX",
+   "city": "Pune",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s12"
+   ]
+  },
+  {
+   "cinema": "pvr-grand-highstreet",
+   "name": "PVR Grand Highstreet",
+   "area": "Hinjewadi",
+   "chain": "PVR INOX",
+   "city": "Pune",
+   "format": "pxl",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s39"
+   ]
+  },
+  {
+   "cinema": "v-celluloid-sullurpeta",
+   "name": "V Celluloid",
+   "area": null,
+   "chain": "V Celluloid",
+   "city": "Sullurpeta",
+   "format": "epiq",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s50"
+   ]
+  },
+  {
+   "cinema": "rajhans-precia",
+   "name": "Rajhans Precia",
+   "area": null,
+   "chain": "Rajhans Cinemas",
+   "city": "Surat",
+   "format": "imax",
+   "laser": true,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s14"
+   ]
+  },
+  {
+   "cinema": "cinepolis-viviana",
+   "name": "Cinepolis Viviana Mall (Lake Shore)",
+   "area": "Viviana Mall",
+   "chain": "Cinepolis",
+   "city": "Thane",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": "India's first 4DX, reported in 2014.",
+   "src": [
+    "s25"
+   ]
+  },
+  {
+   "cinema": "cinepolis-viviana",
+   "name": "Cinepolis Viviana Mall (Lake Shore)",
+   "area": "Viviana / Lake Shore mall",
+   "chain": "Cinepolis",
+   "city": "Thane",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s2"
+   ]
+  },
+  {
+   "cinema": "pvr-lulu-thiruvananthapuram",
+   "name": "PVR Lulu Mall",
+   "area": "Lulu Mall",
+   "chain": "PVR INOX",
+   "city": "Thiruvananthapuram",
+   "format": "4dx",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s16"
+   ]
+  },
+  {
+   "cinema": "pvr-lulu-thiruvananthapuram",
+   "name": "PVR Lulu Mall",
+   "area": "Lulu Mall",
+   "chain": "PVR INOX",
+   "city": "Thiruvananthapuram",
+   "format": "imax",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s16"
+   ]
+  },
+  {
+   "cinema": "la-cinema-trichy",
+   "name": "LA Cinema",
+   "area": "Thiruverumbur",
+   "chain": "LA Cinema",
+   "city": "Trichy",
+   "format": "dolby_cinema",
+   "laser": null,
+   "status": "open",
+   "opens_on": null,
+   "note": null,
+   "src": [
+    "s23"
+   ]
+  }
+ ],
+ "films": [
+  {
+   "id": "doomsday",
+   "title": "Avengers: Doomsday",
+   "india_release": "2026-12-17",
+   "languages": [
+    "English",
+    "Hindi",
+    "Tamil",
+    "Telugu"
+   ],
+   "formats": [
+    "Infinity Vision",
+    "4DX",
+    "MX4D",
+    "ScreenX",
+    "ICE",
+    "Dolby Vision",
+    "HDR by Barco"
+   ],
+   "imax_in_india": false,
+   "src": {
+    "release": [
+     "s58",
+     "s59",
+     "s60"
+    ],
+    "formats": [
+     "s58"
+    ],
+    "no_imax": [
+     "s57",
+     "s61"
+    ],
+    "midnight": [
+     "s62"
+    ]
+   },
+   "conflict": {
+    "text": "An earlier report (The Week, 16 Nov) listed IMAX among its formats in India; later reports don't.",
+    "src": [
+     "s63"
+    ]
+   }
+  },
+  {
+   "id": "dune3",
+   "title": "Dune: Part Three",
+   "india_release": "2026-12-17",
+   "previews": "2026-12-16T17:00:00+05:30",
+   "imax_in_india": true,
+   "src": {
+    "release": [
+     "s62"
+    ],
+    "imax": [
+     "s62",
+     "s61"
+    ]
+   },
+   "conflict": {
+    "text": "Bollywood Hungama gave 17 Dec on 22 Nov and 18 Dec on 20 Nov; the global date is 18 Dec. Both reports give paid previews from 16 Dec.",
+    "src": [
+     "s64",
+     "s65"
+    ]
+   }
+  }
+ ],
+ "infinity_vision": {
+  "film": "doomsday",
+  "src": "s57",
+  "groups": {
+   "Delhi NCR": [
+    "Delhi",
+    "Noida",
+    "Gurugram"
+   ],
+   "Mumbai": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane"
+   ]
+  },
+  "cinemas": [
+   {
+    "city": "Delhi",
+    "name": "Vegas Mall, Dwarka"
+   },
+   {
+    "city": "Noida",
+    "name": "Logix City Centre, Noida"
+   },
+   {
+    "city": "Delhi",
+    "name": "DLF Avenue, Saket"
+   },
+   {
+    "city": "Gurugram",
+    "name": "Ambience Mall, Gurugram"
+   },
+   {
+    "city": "Delhi",
+    "name": "Pacific Mall, Subhash Nagar"
+   },
+   {
+    "city": "Gurugram",
+    "name": "MGF Metropolitan Mall, Gurugram"
+   },
+   {
+    "city": "Noida",
+    "name": "DLF Mall of India, Noida"
+   },
+   {
+    "city": "Navi Mumbai",
+    "name": "Nexus Seawoods, Nerul"
+   },
+   {
+    "city": "Thane",
+    "name": "Lake Shore, Thane (Viviana Mall)"
+   },
+   {
+    "city": "Mumbai",
+    "name": "Sky City Mall, Borivali"
+   },
+   {
+    "city": "Mumbai",
+    "name": "Market City, Kurla"
+   },
+   {
+    "city": "Mumbai",
+    "name": "Infiniti Mall, Malad"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Orion Mall, Rajkumar Road"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Superplex Forum Mall, Kanakapura Road"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Nexus Shantiniketan"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Nexus (Formerly Forum), Koramangala"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Vega City, Bannerghatta Road"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Bhartiya Mall"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Soul Spirit Central Mall, Bellandur"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Global Mall, Mysore Road"
+   },
+   {
+    "city": "Bengaluru",
+    "name": "Phoenix Marketcity, Whitefield Road"
+   },
+   {
+    "city": "Kolkata",
+    "name": "South City Mall"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Diamond Plaza"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Lake Mall"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Quest Mall"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Hiland Park (Metropolis Mall)"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Acropolis Mall"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Mani Square Mall"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Swabhumi"
+   },
+   {
+    "city": "Kolkata",
+    "name": "Metro Plaza"
+   }
+  ],
+  "hyderabad_partial": {
+   "count": 12,
+   "src": "s61"
+  },
+  "app_label": {
+   "text": "MS – Infinity Vision or Infinity Vision 3D",
+   "src": "s61"
+  },
+  "criteria": {
+   "width_ft": [
+    45,
+    50
+   ],
+   "fl_2d": 14,
+   "fl_3d": 6,
+   "sound": "Dolby Atmos or 7.1",
+   "src_45": [
+    "s57",
+    "s63"
+   ],
+   "src_50": [
+    "s59",
+    "s66"
+   ]
+  },
+  "pvr_inox": {
+   "screens": 302,
+   "cinemas": 165,
+   "src": "s59"
+  }
+ },
+ "seating": {
+  "thx_deg": 36,
+  "thx_src": "s67",
+  "smpte_deg": 30,
+  "smpte_side_deg": 15,
+  "smpte_src": "s68",
+  "imax_src": "s69",
+  "motion_src": "s70"
+ },
+ "sources": {
+  "s1": {
+   "name": "Esquire India",
+   "url": "https://www.esquireindia.co.in/entertainment/at-the-movies/imax-guide-for-christopher-nolans-the-odyssey-in-mumbai-top-theatres-screen-sizes-and-projection-quality",
+   "date": "2026-07-16",
+   "kind": "press"
+  },
+  "s2": {
+   "name": "Indian Television",
+   "url": "https://indiantelevision.com/news-headline/cinepolis-opens-first-imax-location-in-kochi-fifth-in-india/",
+   "date": null,
+   "kind": "press"
+  },
+  "s3": {
+   "name": "NewsBytes",
+   "url": "https://www.newsbytesapp.com/news/entertainment/avatar-fire-ash-brings-imax-xt-laser-3d-to-chennai-bengaluru/story",
+   "date": "2025-12-19",
+   "kind": "press"
+  },
+  "s4": {
+   "name": "M9 News",
+   "url": "https://www.m9.news/movienews/imax-screens-india-city-state-list-2025/",
+   "date": "2025-12-03",
+   "kind": "press"
+  },
+  "s5": {
+   "name": "Hospibuz",
+   "url": "https://hospibuz.com/cinepolis-brings-the-imax-experience-to-bengaluru",
+   "date": "2019-04-09",
+   "kind": "press"
+  },
+  "s6": {
+   "name": "ThePrint",
+   "url": "https://theprint.in/feature/pvr-inox-launches-standalone-imax-property-at-iconic-priya-cinema/1709425",
+   "date": "2023-08-10",
+   "kind": "press"
+  },
+  "s7": {
+   "name": "High On Cinemaa",
+   "url": "https://highoncinemaa.com/features/delhi-ncr-deserves-a-true-70mm-imax-theatre-not-liemax/53699",
+   "date": null,
+   "kind": "press"
+  },
+  "s8": {
+   "name": "Local Samosa",
+   "url": "https://www.localsamosa.com/2023/05/02/pvr-inox-makes-the-movie-experience-more-enthralling-with-its-3rd-imax-theatre-and-mx-4-d-cinema-in-delhi",
+   "date": "2023-05-02",
+   "kind": "press"
+  },
+  "s9": {
+   "name": "IMAX",
+   "url": "https://imax.com/theatres/inox-paras-imax",
+   "date": null,
+   "kind": "brand_official"
+  },
+  "s10": {
+   "name": "Zee Business",
+   "url": "https://zeebiz.com/companies/news-move-over-multiplex-delhis-get-its-1st-ever-12-screen-superplex-from-pvr-imax-4dx-playhouse-and-luxe-114155",
+   "date": null,
+   "kind": "press"
+  },
+  "s11": {
+   "name": "The Week",
+   "url": "https://www.theweek.in/news/entertainment/2023/05/04/cinema-for-all-pvr-inox-reopens-in-mall-of-india-introduces-experiential-cinema-concepts.html",
+   "date": "2023-05-04",
+   "kind": "press"
+  },
+  "s12": {
+   "name": "MarketScreener",
+   "url": "https://www.marketscreener.com/quote/stock/PVR-INOX-LIMITED-9059460/news/PVR-INOX-Broadens-Its-Presence-in-West-and-East-by-Unveiling-Two-Cinemas-Totalling-18-Screens-on-A-S-46133942/",
+   "date": "2024-03-01",
+   "kind": "chain_release"
+  },
+  "s13": {
+   "name": "India Retailing",
+   "url": "https://indiaretailing.com/2024/08/15/gujarats-first-pvr-imax-opens-at-palladium-ahmedabad",
+   "date": "2024-08-15",
+   "kind": "press"
+  },
+  "s14": {
+   "name": "MediaNews4U",
+   "url": "https://www.medianews4u.com/imax-expands-in-india-with-65-new-screens-surat-gets-first-imax-via-rajhans-cinemas",
+   "date": "2025-08-08",
+   "kind": "press"
+  },
+  "s15": {
+   "name": "DT Next",
+   "url": "https://www.dtnext.in/news/tamilnadu/south-indias-1st-imax-theatre-with-laser-tech-inaugurated-in-kovai",
+   "date": "2023-04-25",
+   "kind": "press"
+  },
+  "s16": {
+   "name": "Business Standard",
+   "url": "https://www.business-standard.com/article/companies/pvr-cinemas-opens-first-ever-imax-superplex-at-lulu-mall-in-kerala-122112500149_1.html",
+   "date": "2022-11-25",
+   "kind": "press"
+  },
+  "s17": {
+   "name": "Investywise",
+   "url": "https://www.investywise.com/pvr-inox-opens-new-5-screen-cinema-in-jaipur/",
+   "date": "2026-11-04",
+   "kind": "press"
+  },
+  "s18": {
+   "name": "Telangana Today",
+   "url": "https://telanganatoday.com/hyderabad-to-get-imax-screenings-again-after-a-decade-from-december-18",
+   "date": "2026-11-18",
+   "kind": "press"
+  },
+  "s19": {
+   "name": "Dolby Laboratories newsroom",
+   "url": "https://news.dolby.com/en-WW/251708-dolby-cinema-makes-its-debut-in-india-with-first-screen-opening-at-city-pride-pune/",
+   "date": "2025-07-03",
+   "kind": "brand_official"
+  },
+  "s20": {
+   "name": "Dolby Laboratories newsroom",
+   "url": "https://news.dolby.com/en-WW/259735-dolby-cinema-arrives-in-bengaluru-dolby-laboratories-and-amb-cinemas-bring-a-truly-unique-and-transformative-experience-to-the-tech-ca/",
+   "date": null,
+   "kind": "brand_official"
+  },
+  "s21": {
+   "name": "Film Information",
+   "url": "https://filminformation.com/?p=129446",
+   "date": "2026-01-23",
+   "kind": "press"
+  },
+  "s22": {
+   "name": "Telangana Today",
+   "url": "https://telanganatoday.com/hyderabad-gets-indias-largest-dolby-cinema-screen-with-launch-of-allu-cinemas",
+   "date": "2026-03-13",
+   "kind": "press"
+  },
+  "s23": {
+   "name": "Dolby Laboratories newsroom",
+   "url": "https://news.dolby.com/en-WW/264852-dolby-cinema-arrives-in-tamil-nadu-dolby-laboratories-and-la-cinema-launch-the-state-s-first-dolby-cinema-in-trichy/",
+   "date": "2026-04-21",
+   "kind": "brand_official"
+  },
+  "s24": {
+   "name": "Onmanorama",
+   "url": "https://www.onmanorama.com/entertainment/entertainment-news/2026/10/18/dolby-cinema-kerala-kochi-evm-cinemas-auditoriums.html",
+   "date": "2026-10-18",
+   "kind": "press"
+  },
+  "s25": {
+   "name": "Business Standard",
+   "url": "https://www.business-standard.com/article/companies/cinepolis-launches-india-s-first-4dx-movie-screen-114112000675_1.html",
+   "date": "2014-11-20",
+   "kind": "press"
+  },
+  "s26": {
+   "name": "DCinemaToday",
+   "url": "https://www.dcinematoday.com/dc/pr?newsID=4773",
+   "date": "2017-06-09",
+   "kind": "chain_release"
+  },
+  "s27": {
+   "name": "Onmanorama",
+   "url": "https://www.onmanorama.com/entertainment/entertainment-news/2021/12/20/pvr-kerala-first-4dx-screen-kochi.html",
+   "date": "2021-12-20",
+   "kind": "press"
+  },
+  "s28": {
+   "name": "The Hans India",
+   "url": "https://www.thehansindia.com/karnataka/pvr-cinemas-opens-its-7-screen-multiplex-in-bhartiya-mall-777037",
+   "date": "2023-01-10",
+   "kind": "press"
+  },
+  "s29": {
+   "name": "Film Information",
+   "url": "https://filminformation.com/?p=83520",
+   "date": "2023-03-01",
+   "kind": "press"
+  },
+  "s30": {
+   "name": "Free Press Journal",
+   "url": "https://www.freepressjournal.in/business/pvr-inox-launches-new-7-screen-multiplex-in-bengaluru-features-6th-4dx-format-in-the-city",
+   "date": "2023-06-04",
+   "kind": "press"
+  },
+  "s31": {
+   "name": "MarketScreener",
+   "url": "https://ca.marketscreener.com/quote/stock/PVR-INOX-LIMITED-9059460/news/PVR-INOX-Announces-Opening-of-New-Cinema-PVR-Cinemagic-at-Ambience-Mall-Gurugram-46682512/",
+   "date": "2024-05-09",
+   "kind": "press"
+  },
+  "s32": {
+   "name": "The Tribune",
+   "url": "https://www.tribuneindia.com/news/chandigarh/pvr-inox-launches-mohalis-first-4d-cinema",
+   "date": "2024-09-12",
+   "kind": "press"
+  },
+  "s33": {
+   "name": "Indian Television",
+   "url": "https://indiantelevision.com/news-headline/pvr-inox-marks-independence-day-with-18-new-screens-in-mumbai-and-bengaluru/",
+   "date": null,
+   "kind": "press"
+  },
+  "s34": {
+   "name": "The Hans India",
+   "url": "https://assets.thehansindia.com/business/pvr-inox-adds-five-new-screens-unveils-11-screen-superplex-at-inorbit-mall-hyderabad-1032091",
+   "date": "2025-12-18",
+   "kind": "press"
+  },
+  "s35": {
+   "name": "This Week India",
+   "url": "https://thisweekindia.news/pvr-inox-expands-bengaluru-presence-with-4dx-upgrade-at-soul-space-spirit/",
+   "date": "2026-09-24",
+   "kind": "press"
+  },
+  "s36": {
+   "name": "Indian Retailer",
+   "url": "https://www.indianretailer.com/interview/retail-people/profiles/We-plan-to-Open-10-P-XL-Screens-Worth-Around-Rs-5-2-Crores-Each-By-FY-2018-19-Gautam-Dutta.i1290",
+   "date": "2017-10-31",
+   "kind": "press"
+  },
+  "s37": {
+   "name": "Business Standard",
+   "url": "https://www.business-standard.com/article/news-ani/pvr-launches-p-xl-for-an-enhanced-movie-going-experience-117110400519_1.html",
+   "date": "2017-11-04",
+   "kind": "press"
+  },
+  "s38": {
+   "name": "PVR Limited Annual Report 2021-22",
+   "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/15a2e5e6-7c09-42af-a279-d130fbd02d72.pdf",
+   "date": null,
+   "kind": "chain_filing"
+  },
+  "s39": {
+   "name": "Business Standard",
+   "url": "https://www.business-standard.com/article/news-cm/pvr-unveils-pune-s-first-multiplex-with-p-xl-screen-122092600427_1.html",
+   "date": "2022-09-26",
+   "kind": "press"
+  },
+  "s40": {
+   "name": "Bizz Buzz",
+   "url": "https://www.bizzbuzz.news/entertainment/hyderabad-gets-indias-first-pvr-pxl-flat-screen-theater-1382111",
+   "date": "2025-12-18",
+   "kind": "press"
+  },
+  "s41": {
+   "name": "Investywise",
+   "url": "https://www.investywise.com/?p=56761",
+   "date": "2026-02-20",
+   "kind": "press"
+  },
+  "s42": {
+   "name": "MediaNews4U",
+   "url": "https://www.medianews4u.com/inox-offers-270-degree-panoramic-movie-watching-experience-with-screenx/",
+   "date": "2019-07-11",
+   "kind": "press"
+  },
+  "s43": {
+   "name": "Mediainfoline",
+   "url": "https://www.mediainfoline.com/entertainment/pvr-inox-expands-presence-15-new-screens-north-central-india",
+   "date": "2023-07-03",
+   "kind": "press"
+  },
+  "s44": {
+   "name": "Business Today",
+   "url": "https://www.businesstoday.in/amp/india/story/pvr-inox-unveils-south-indias-largest-cinema-in-bengaluru-check-details-here-425167-2024-04-11",
+   "date": "2024-04-11",
+   "kind": "press"
+  },
+  "s45": {
+   "name": "INOX Leisure via PR Newswire",
+   "url": "https://prnewswire.com/in/news-releases/inox-opens-india-s-first-mx4d-r-efx-theatre-855979196.html",
+   "date": "2019-04-02",
+   "kind": "chain_release"
+  },
+  "s46": {
+   "name": "Film Information",
+   "url": "https://filminformation.com/featured/pvr-launches-first-ice-theaters-format-in-india-16-december-2022/",
+   "date": "2022-12-16",
+   "kind": "press"
+  },
+  "s47": {
+   "name": "Indian Broadcasting World",
+   "url": "https://indianbroadcastingworld.com/?p=42747",
+   "date": "2023-09-05",
+   "kind": "press"
+  },
+  "s48": {
+   "name": "The Hans India",
+   "url": "https://www.thehansindia.com/news/cities/bengaluru/kabzaa-starcast-leaves-audience-spellbound-at-newly-opened-multiplex-787838",
+   "date": "2023-03-15",
+   "kind": "press"
+  },
+  "s49": {
+   "name": "The Tribune",
+   "url": "https://www.tribuneindia.com/news/business/cinepolis-launches-a-new-10-screen-multiplex-in-hyderabad",
+   "date": "2025-10-18",
+   "kind": "press"
+  },
+  "s50": {
+   "name": "The News Minute",
+   "url": "https://www.thenewsminute.com/article/qube-launches-south-asias-largest-theatre-screen-ap-saaho-first-film-screened-108142",
+   "date": "2019-08-31",
+   "kind": "press"
+  },
+  "s51": {
+   "name": "Business Minutes",
+   "url": "https://www.businessminutes.in/2023/07/qube-and-broadway-cinemas-launch-epiqpremium-large-format-cinema-in-coimbatore.html",
+   "date": "2023-07-03",
+   "kind": "press"
+  },
+  "s52": {
+   "name": "Business Minutes",
+   "url": "https://www.businessminutes.in/2024/09/qube-and-radiance-cinema-launches-epiq-premium-large-format-cinema-in-madurai.html",
+   "date": "2024-09-02",
+   "kind": "press"
+  },
+  "s53": {
+   "name": "Bizz Buzz",
+   "url": "https://www.bizzbuzz.news/entertainment/ravi-tejas-art-cinemas-opens-in-vanasthalipuram-hyderabad-with-57-foot-epiq-screen-dolby-atmos-1368769",
+   "date": "2025-08-01",
+   "kind": "press"
+  },
+  "s54": {
+   "name": "M9 News",
+   "url": "https://www.m9.news/movienews/complete-guide-to-hyderabads-premium-cinema-formats/",
+   "date": "2026-06-01",
+   "kind": "press"
+  },
+  "s55": {
+   "name": "Free Press Journal",
+   "url": "https://www.freepressjournal.in/pune/pune-gets-first-epiq-screen-as-qube-cinema-expands-into-west-india",
+   "date": "2026-03-21",
+   "kind": "press"
+  },
+  "s56": {
+   "name": "Telangana Today",
+   "url": "https://telanganatoday.com/prasads-multiplex-launches-pcx-hdr-by-barco-premium-screen-in-hyderabad",
+   "date": "2026-03-23",
+   "kind": "press"
+  },
+  "s57": {
+   "name": "Esquire India",
+   "url": "https://www.esquireindia.co.in/entertainment/at-the-movies/avengers-doomsday-in-infinity-vision-what-it-means-and-where-to-watch-film-in-delhi-mumbai-bengaluru-kolkata",
+   "date": "2026-12-01",
+   "kind": "press"
+  },
+  "s58": {
+   "name": "t2ONLINE",
+   "url": "https://t2online.in/screen/hollywood/indian-cinemas-open-avengers--doomsday-bookings-for-all-formats-starting-today/2009643",
+   "date": "2026-12-05",
+   "kind": "press"
+  },
+  "s59": {
+   "name": "Adgully",
+   "url": "https://www.adgully.com/post/24365/avengers-doomsday-gears-up-for-pvr-inox-infinity-vision-experience",
+   "date": "2026-11-27",
+   "kind": "press"
+  },
+  "s60": {
+   "name": "Khaleej Times",
+   "url": "https://www.khaleejtimes.com/entertainment/avengers-doomsday-india-release-date-before-us-premiere",
+   "date": "2026-10-29",
+   "kind": "press"
+  },
+  "s61": {
+   "name": "Siasat Daily",
+   "url": "https://www.siasat.com/how-to-watch-avengers-doomsday-as-dune-3-takes-over-imax-screens-3588694/",
+   "date": "2026-11-28",
+   "kind": "press"
+  },
+  "s62": {
+   "name": "Bollywood Hungama",
+   "url": "https://www.bollywoodhungama.com/news/box-office-special-features/dune-part-three-is-in-no-mood-to-surrender-to-avengers-doomsday-sells-15000-tickets-nearly-4-weeks-before-release-imax-emerges-as-its-biggest-trump-card/",
+   "date": "2026-11-22",
+   "kind": "press"
+  },
+  "s63": {
+   "name": "The Week",
+   "url": "https://www.theweek.in/news/entertainment/2026/11/16/avengers-doomsday-ticket-booking-india-release-date-screen-formats.html",
+   "date": "2026-11-16",
+   "kind": "press"
+  },
+  "s64": {
+   "name": "Bollywood Hungama",
+   "url": "https://www.bollywoodhungama.com/?p=2187285",
+   "date": "2026-11-20",
+   "kind": "press"
+  },
+  "s65": {
+   "name": "Variety India",
+   "url": "https://varietyindia.com/dune-part-three-vs-avengers-doomsday-will-imax-screen-crunch-impact-shah-rukh-khans-king/",
+   "date": "2026-03-24",
+   "kind": "press"
+  },
+  "s66": {
+   "name": "The Daily Pioneer",
+   "url": "https://dailypioneer.com/entertainment/avengers-doomsday-sells-over-five-lakh-tickets-for-opening-weekend-at-pvr-inox",
+   "date": "2026-11-27",
+   "kind": "press"
+  },
+  "s67": {
+   "name": "THX",
+   "url": "https://www.thx.com/questions/thx-certified-screen-placement/",
+   "date": null,
+   "kind": "press"
+  },
+  "s68": {
+   "name": "SMPTE EG 18-1994, Design of Effective Cine Theaters",
+   "url": "https://pub.smpte.org/doc/eg18/19940325-pub/eg0018-1994_withdrawn2003.pdf",
+   "date": "1994-03-25",
+   "kind": "press"
+  },
+  "s69": {
+   "name": "Cinemark",
+   "url": "https://www.cinemark.com/movie-news/articles/best-seating-in-imax",
+   "date": null,
+   "kind": "press"
+  },
+  "s70": {
+   "name": "Cineworld Help",
+   "url": "https://help.cineworld.co.uk/support/solutions/articles/103000314223/",
+   "date": null,
+   "kind": "press"
+  }
+ }
+}

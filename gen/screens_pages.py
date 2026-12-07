@@ -1,0 +1,439 @@
+"""Decision 184 (7 Dec 2026, owner: "Lets build it ourselves & be on top of the page ranks in both seo and aeo"):
+premium screens by city for the release week of Avengers: Doomsday and Dune: Part Three.
+
+Rules, same as the offers:
+- Real data only, from data/screens.json. Every screen names the published report(s) that say the cinema has that
+  format, with the report's date; we never read booking apps or cinema chains' own sites, and never guess showtimes.
+- A cinema's format is a fact about the cinema, not a promise that a film plays there: pages say "screens", and a film
+  is tied to a cinema only where a report lists it (Esquire India's Infinity Vision list).
+- Ten city pages, one hub. Cities with fewer reports are listed on the hub, not given a thin page of their own.
+- No FAQPage markup (the site's rule): questions are visible text; the structured data is MovieTheater items.
+"""
+from __future__ import annotations
+
+import json
+from collections import OrderedDict
+from datetime import date, datetime
+from pathlib import Path
+
+g = None  # fdfs_site, set by it on import
+
+HUB = "/screens/"
+# slug, page name, cities in the data, how the city reads in a sentence
+CITIES = [
+    ("mumbai", "Mumbai", ["Mumbai", "Navi Mumbai", "Thane"], "Mumbai, Thane and Navi Mumbai"),
+    ("delhi-ncr", "Delhi NCR", ["Delhi", "Noida", "Gurugram"], "Delhi, Noida and Gurugram"),
+    ("bengaluru", "Bengaluru", ["Bengaluru"], "Bengaluru"),
+    ("hyderabad", "Hyderabad", ["Hyderabad"], "Hyderabad"),
+    ("chennai", "Chennai", ["Chennai"], "Chennai"),
+    ("kolkata", "Kolkata", ["Kolkata"], "Kolkata"),
+    ("pune", "Pune", ["Pune"], "Pune"),
+    ("kochi", "Kochi", ["Kochi"], "Kochi"),
+    ("lucknow", "Lucknow", ["Lucknow"], "Lucknow"),
+    ("ahmedabad", "Ahmedabad", ["Ahmedabad"], "Ahmedabad"),
+]
+# format key: (name, one line on what it is). Plain descriptions; the facts that matter carry sources on the page.
+FMT = OrderedDict([
+    ("imax", ("IMAX", "IMAX's own projection, sound and screen shape. Dune: Part Three is the IMAX film in India in release week.")),
+    ("dolby_cinema", ("Dolby Cinema", "Dolby's own hall: Dolby Vision projection and Dolby Atmos sound, certified by Dolby.")),
+    ("4dx", ("4DX", "Motion seats and effects such as wind, water and scent, timed to the film.")),
+    ("screenx", ("ScreenX", "The picture continues onto the side walls in some scenes.")),
+    ("mx4d", ("MX4D", "Motion seats and effects, like 4DX, from another maker (MediaMation).")),
+    ("ice", ("ICE", "A large screen with light panels on the side walls that follow the picture.")),
+    ("pxl", ("P[XL]", "PVR INOX's own large-format hall.")),
+    ("macro_xe", ("Macro XE", "Cinépolis's own large-format hall.")),
+    ("epiq", ("EPIQ", "Qube Cinema's premium large-format hall.")),
+    ("pcx", ("PCX", "Prasads' own large-format hall in Hyderabad.")),
+])
+
+CSS = (".scr-cities{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
+       ".scr-cities a{display:block;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;"
+       "color:var(--text);text-decoration:none;background:var(--surface)}.scr-cities a:hover{background:var(--surface-2)}"
+       ".scr-cities b{display:block}.scr-cities span{font-size:var(--t-xs);color:var(--text-2)}"
+       ".scr-src{font-size:var(--t-xs);color:var(--text-2)}.scr-iv{columns:2 220px;padding-left:1.2em}"
+       ".scr-seat{max-width:340px;width:100%;height:auto;color:var(--text)}"
+       ".scr-calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scr-calc input{min-height:44px;width:8em;"
+       "padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}"
+       ".scr-pay{font-weight:600}")
+
+SEAT_SVG = ('<svg class="scr-seat" viewBox="0 0 320 210" role="img" aria-labelledby="seat-t">'
+            '<title id="seat-t">A general guide: the middle rows, near the centre line, are shaded. Rows near the screen '
+            'and the far sides are not.</title>'
+            '<path d="M40 14 Q160 2 280 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'
+            '<text x="160" y="32" text-anchor="middle" font-size="11" fill="currentColor">SCREEN</text>'
+            '<defs><pattern id="seat-p" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="14" '
+            'height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/></pattern></defs>'
+            '<rect x="88" y="86" width="144" height="62" rx="10" fill="currentColor" opacity=".16"/>'
+            '<rect x="37" y="44" width="240" height="160" fill="url(#seat-p)"/>'
+            '<path d="M160 40V206" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/></svg>')
+
+CALC_JS = ("(function(){var f=document.getElementById('scr-p');if(!f)return;function run(){var p=parseInt(f.value,10);"
+           "document.querySelectorAll('[data-cap]').forEach(function(e){var c=+e.getAttribute('data-cap'),o=e.querySelector('.scr-pay');"
+           "if(!(p>0)){o.textContent='';return}var cov=Math.min(p,c);o.textContent=' You pay ₹'+(2*p-cov).toLocaleString('en-IN')+"
+           "' for two (the offer covers ₹'+cov.toLocaleString('en-IN')+').'})}f.addEventListener('input',run);run()})();")
+
+
+def load(root: Path) -> dict | None:
+    f = Path(root) / "data/screens.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    for r in d["screens"]:
+        for k in r["src"]:
+            if k not in d["sources"]:
+                raise SystemExit(f"screens.json: {r['cinema']} cites unknown source {k}")
+    for k, s in d["sources"].items():
+        host = (g.urlparse(s["url"]).hostname or "").lower()
+        if s["url"].split(":")[0] != "https" and s["url"].split(":")[0] != "http" or not host:
+            raise SystemExit(f"screens.json: source {k} has no web address")
+        if any(b in host for b in BLOCKED_HOSTS):
+            raise SystemExit(f"screens.json: source {k} is a site we never read ({host})")
+    return d
+
+
+BLOCKED_HOSTS = ("bookmyshow", "district.in", "pvrcinemas", "pvrinox", "inoxmovies", "paytm", "infinityvisiontickets")
+
+
+def path(slug: str) -> str:
+    return f"{HUB}{slug}/"
+
+
+def sdate(s: dict) -> str:
+    if not s.get("date"):
+        return "undated"
+    d = date.fromisoformat(s["date"])
+    return f"{d.day} {d:%b %Y}"
+
+
+def cite(d: dict, keys) -> str:
+    """'Esquire India, 16 Jul 2026' linked to the report; several reports joined."""
+    E, ext = g.E, g.ext
+    keys = [keys] if isinstance(keys, str) else keys
+    return "; ".join(ext(d["sources"][k]["url"], f'{E(d["sources"][k]["name"])}, {sdate(d["sources"][k])}',
+                         sr="source") for k in keys)
+
+
+def rows_for(d: dict, cities: list) -> list:
+    return [r for r in d["screens"] if r["city"] in cities]
+
+
+def imax_open(rows: list) -> list:
+    return [r for r in rows if r["format"] == "imax" and r["status"] in ("open", "reported")]
+
+
+def where(r: dict, multi: bool) -> str:
+    bits = [r["area"]] if r.get("area") else []
+    if multi:
+        bits.append(r["city"])
+    return g.E(", ".join(dict.fromkeys(bits)))
+
+
+def iv_cinemas(d: dict, cities: list) -> list:
+    return [c for c in d["infinity_vision"]["cinemas"] if c["city"] in cities]
+
+
+def film(d: dict, fid: str) -> dict:
+    return next(f for f in d["films"] if f["id"] == fid)
+
+
+def dm(iso_: str) -> str:
+    x = date.fromisoformat(iso_[:10])
+    return f"{x.day} {x:%b}"
+
+
+def release_line(d: dict) -> str:
+    """Both films' dates, each with its reports, and the Dune date conflict said plainly."""
+    dd, du = film(d, "doomsday"), film(d, "dune3")
+    return (f'<p><strong>Avengers: Doomsday</strong> opens in India on {dm(dd["india_release"])} in '
+            f'{", ".join(dd["languages"][:-1])} and {dd["languages"][-1]} ({cite(d, dd["src"]["release"][:2])}). '
+            f'<strong>Dune: Part Three</strong> opens on {dm(du["india_release"])}, with paid previews from 5 pm on '
+            f'{dm(du["previews"])} ({cite(d, du["src"]["release"])}). {g.E(du["conflict"]["text"])} '
+            f'({cite(d, du["conflict"]["src"])})</p>')
+
+
+def no_imax_line(d: dict) -> str:
+    dd = film(d, "doomsday")
+    return (f'<p>Avengers: Doomsday is not in IMAX in India: Dune: Part Three has the IMAX screens '
+            f'({cite(d, dd["src"]["no_imax"])}). Doomsday plays in {", ".join(g.E(x) for x in dd["formats"][:-1])} '
+            f'and {g.E(dd["formats"][-1])} ({cite(d, dd["src"]["formats"])}).</p>')
+
+
+def iv_block(d: dict, slug: str, cities: list, cname: str) -> str:
+    E = g.E
+    iv = d["infinity_vision"]
+    cs = iv_cinemas(d, cities)
+    crit = iv["criteria"]
+    lab = iv["app_label"]
+    what_ = (f'<p>Infinity Vision is a Marvel Studios certification for large screens, not a projector: a screen at least '
+             f'{crit["width_ft"][0]} ft wide ({cite(d, crit["src_45"][:1])}; PVR INOX says {crit["width_ft"][1]} ft, '
+             f'{cite(d, crit["src_50"][:1])}), {crit["fl_2d"]} foot-lamberts of brightness for 2D and {crit["fl_3d"]} for 3D, '
+             f'and {E(crit["sound"])} sound. On the booking apps these shows are listed as {E(lab["text"])} ({cite(d, lab["src"])}).</p>')
+    if cs:
+        multi = len({c["city"] for c in cs}) > 1
+        lis = "".join(f'<li>{E(c["name"])}{" (" + E(c["city"]) + ")" if multi and c["city"] not in c["name"] else ""}</li>' for c in cs)
+        lst = (f'<p>Esquire India lists {len(cs)} {E(cname)} cinemas showing Avengers: Doomsday in Infinity Vision '
+               f'({cite(d, iv["src"])}):</p><ul class="scr-iv">{lis}</ul>'
+               f'<p class="scr-src">The list names the mall, not the chain. Check the show on your app: a list from a magazine '
+               f'can miss a cinema or go out of date.</p>')
+    elif slug == "hyderabad":
+        hp = iv["hyderabad_partial"]
+        lst = (f'<p>Siasat names {hp["count"]} Hyderabad cinemas showing it in Infinity Vision and says these are only some of '
+               f'them ({cite(d, hp["src"])}). We haven\'t found a full list.</p>')
+    else:
+        pi = iv["pvr_inox"]
+        lst = (f'<p>We haven\'t found a published list of {E(cname)} cinemas showing it in Infinity Vision. PVR INOX says it has '
+               f'{pi["screens"]} Infinity Vision screens across {pi["cinemas"]} cinemas in India ({cite(d, pi["src"])}).</p>')
+    return (f'<section class="wrap block" aria-labelledby="h-iv"><div class="sec-head"><h2 id="h-iv">Avengers: Doomsday in '
+            f'Infinity Vision</h2></div><div class="prose">{lst}{what_}</div></section>')
+
+
+def imax_table(d: dict, rows: list, multi: bool) -> str:
+    E = g.E
+    out = []
+    for r in sorted(rows, key=lambda r: (r["status"] != "open", r["city"], r["name"])):
+        kind = "IMAX with Laser" if r["laser"] else "IMAX"
+        if r["status"] == "upcoming":
+            kind += f', opens {dm(r["opens_on"])}' if r.get("opens_on") else ", opening"
+        note = f'<br><span class="scr-src">{E(r["note"])}</span>' if r.get("note") else ""
+        out.append([E(r["name"]), where(r, multi), kind + note, cite(d, r["src"])])
+    return g.table(out, ["Cinema", "Area", "Screen", "Reported by"], "IMAX screens and the reports that name them")
+
+
+def other_table(d: dict, rows: list, multi: bool) -> str:
+    E = g.E
+    order = list(FMT)
+    out = []
+    for r in sorted(rows, key=lambda r: (order.index(r["format"]), r["name"])):
+        note = f'<br><span class="scr-src">{E(r["note"])}</span>' if r.get("note") else ""
+        out.append([f'<a href="{HUB}#f-{r["format"]}">{E(FMT[r["format"]][0])}</a>', E(r["name"]), where(r, multi) + note,
+                    cite(d, r["src"])])
+    return g.table(out, ["Format", "Cinema", "Area", "Reported by"], "Other premium screens and the reports that name them")
+
+
+def seat_block(d: dict, full: bool) -> str:
+    s = d["seating"]
+    more = ""
+    if full:
+        more = (f'<li>THX designs halls so the screen fills a {s["thx_deg"]}° view even from the farthest seat '
+                f'({cite(d, s["thx_src"])}). In a hall built that way, the back rows still get a big picture.</li>'
+                f'<li>An old SMPTE guideline (EG 18, withdrawn in 2003) aims for a picture filling about {s["smpte_deg"]}° '
+                f'of your view and seats you don\'t have to look more than {s["smpte_side_deg"]}° sideways from '
+                f'({cite(d, s["smpte_src"])}). That\'s why the far ends of the front rows feel worst.</li>')
+    head = ('<div class="sec-head"><h2 id="h-seat">Where to sit</h2>'
+            + ("" if full else f'<a class="more" href="{HUB}#h-seat">The full guide</a>') + "</div>")
+    return (f'<section class="wrap block" aria-labelledby="h-seat">{head}<div class="prose">{SEAT_SVG if full else ""}<ul>'
+            f'<li>IMAX: the best seats are usually near the centre, around the middle rows ({cite(d, s["imax_src"])}).</li>'
+            f'{more}<li>4DX and MX4D: every seat moves. Cineworld warns motion seats can cause dizziness '
+            f'({cite(d, s["motion_src"])}); we found no official advice on which row to pick.</li></ul>'
+            + ('<p class="scr-src">This is a general guide, not a seat map of any one hall. Hall shapes differ.</p>' if full else "")
+            + '</div></section>')
+
+
+def offers_block(site, offers: list, today: date) -> str:
+    """The checked buy-one-get-one offers with the biggest caps on each app, and what two tickets cost after the cap."""
+    E = g.E
+    lines = []
+    for k, app in (("bms", "BookMyShow"), ("district", "District")):
+        b = sorted([o for o in offers if o.is_movie and o.kind == "bogo" and o.platform == k and g.cap_num(o) > 0],
+                   key=lambda o: (-g.cap_num(o), o.id))[:3]
+        for o in b:
+            gt = g.gate_short(o, today)
+            lines.append(f'<li data-cap="{g.cap_num(o)}"><a href="{g.offer_path(o.id)}">{E(g.who(o))} on {app}</a>: '
+                         f'{E(g.what(o))}, {E(g.cap(o))}' + (f" ({E(gt)})" if gt else "") + '.<span class="scr-pay"></span></li>')
+    if not lines:
+        return ""
+    return (f'<section class="wrap block" aria-labelledby="h-two"><div class="sec-head"><h2 id="h-two">Two tickets with a '
+            f'card offer</h2><a class="more" href="/best-card-for-movie-tickets/">Best card for movie tickets</a></div>'
+            f'<div class="prose"><p>Buy-one-get-one card offers cap the free ticket. If a ticket costs more than the cap, you '
+            f'pay the difference. Type your ticket price to see what two cost with each offer.</p>'
+            f'<p class="scr-calc"><label for="scr-p">Price of one ticket, ₹</label><input id="scr-p" type="number" '
+            f'inputmode="numeric" min="1" max="5000" step="1"></p><ul>{"".join(lines)}</ul>'
+            f'<p class="scr-src">The offers with the biggest caps on each app, from our checked list. Read the terms on the '
+            f'offer\'s page: days, monthly limits and minimums apply, and the app shows the final price.</p></div></section>')
+
+
+def method_block(d: dict, stamp: datetime) -> str:
+    return (f'<section class="wrap block" aria-labelledby="h-how"><div class="sec-head"><h2 id="h-how">How we built this list'
+            f'</h2></div><div class="prose"><p>Each screen links the published report that says the cinema has that format: '
+            f'news reports, company filings and the format makers\' own announcements. We read them on {g.fmt_day(stamp.date())}. '
+            f'We don\'t read booking apps or cinema chains\' own sites, and we don\'t list showtimes. Some reports are years old, '
+            f'so a hall may have changed since: the report\'s date is next to every screen. Seen something wrong? '
+            f'<a href="/corrections/">Tell us</a>.</p></div></section>')
+
+
+def other_cities(cur: str) -> str:
+    return "".join(f'<li><a href="{path(s)}">{g.E(n)}</a></li>' for s, n, _, _ in CITIES if s != cur)
+
+
+def theatre_ld(site, rows: list, name: str) -> dict:
+    seen = OrderedDict()
+    for r in rows:
+        if r["status"] == "closed":
+            continue
+        t = seen.setdefault(r["cinema"], {"@type": "MovieTheater", "name": r["name"],
+                                          "address": {"@type": "PostalAddress", "addressLocality": r["city"], "addressCountry": "IN"},
+                                          "amenityFeature": []})
+        t["amenityFeature"].append({"@type": "LocationFeatureSpecification", "name": FMT[r["format"]][0], "value": True})
+    return {"@type": "ItemList", "name": name,
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": t} for i, t in enumerate(seen.values())]}
+
+
+def stamp_of(d: dict) -> datetime:
+    return datetime.fromisoformat(d["checked_at"])
+
+
+def city_page(site, d: dict, spec, offers: list, today: date):
+    slug, cname, cities, phrase = spec
+    E = g.E
+    rows = rows_for(d, cities)
+    multi = len(cities) > 1
+    im = imax_open(rows)
+    up = [r for r in rows if r["format"] == "imax" and r["status"] == "upcoming"]
+    closed = [r for r in rows if r["format"] == "imax" and r["status"] == "closed"]
+    other = [r for r in rows if r["format"] != "imax" and r["status"] in ("open", "reported")]
+    ivc = iv_cinemas(d, cities)
+    laser = [r for r in im if r["laser"]]
+    stamp = stamp_of(d)
+    # the answer: which screens for which film, in one breath
+    if im:
+        a1 = (f'<strong>For Dune: Part Three, {E(phrase)} {"has" if len(im) == 1 else "have"} {len(im)} IMAX '
+              f'screen{"s" if len(im) != 1 else ""}</strong>' + (f', {len(laser)} with laser' if laser and len(im) > 1 else
+                                                                 ", with laser" if laser else "") + ".")
+    elif up:
+        a1 = (f'<strong>{E(cname)} gets IMAX again on {dm(up[0]["opens_on"])}</strong>: {E(up[0]["name"])} opens with Dune: '
+              f'Part Three.')
+    else:
+        a1 = f'<strong>We found no IMAX screen in {E(cname)}.</strong>'
+    if up and im:
+        a1 += f' {E(up[0]["name"])} adds one on {dm(up[0]["opens_on"])}.'
+    if ivc:
+        a2 = f' Avengers: Doomsday isn\'t in IMAX in India; Esquire India lists {len(ivc)} cinemas here showing it in Infinity Vision.'
+    else:
+        a2 = " Avengers: Doomsday isn't in IMAX in India; it plays in Infinity Vision, 4DX, ScreenX and other formats."
+    answer = a1 + a2
+    n_other = len(other)
+    kinds = [FMT[k][0] for k in FMT if k != "imax" and any(r["format"] == k for r in other)]
+    kinds_s = (", ".join(kinds[:2]) + (" and more" if len(kinds) > 2 else "")) if len(kinds) != 2 else " and ".join(kinds)
+    lead = (f"{cname}: {len(im)} IMAX screen{'s' if len(im) != 1 else ''} for Dune: Part Three" if im or not up else
+            f"{cname}: IMAX opens {dm(up[0]['opens_on'])} at {up[0]['name']} for Dune: Part Three")
+    desc = (lead
+            + (f", {len(ivc)} Infinity Vision cinemas for Avengers: Doomsday" if ivc else "")
+            + (f", {n_other} more premium screen{'s' if n_other != 1 else ''} ({kinds_s})" if n_other else "")
+            + ". Every screen with the report that names it, plus where to sit.")
+    title = g.fit_title([f"{cname} IMAX, 4DX and Infinity Vision screens: Dune 3, Doomsday",
+                         f"{cname} IMAX and premium screens: Dune 3, Doomsday", f"{cname} IMAX and premium screens"])
+    body = (f'<section class="wrap block" aria-labelledby="h-imax"><div class="sec-head"><h2 id="h-imax">Dune: Part Three in IMAX'
+            f'</h2></div>' + (imax_table(d, im + up, multi) if im or up else
+                              f'<div class="prose"><p>We found no report of an IMAX screen in {E(phrase)}.</p></div>')
+            + ('<div class="prose">' + "".join(f'<p>{E(r["name"])}: {E(r["note"] or "")} ({cite(d, r["src"])})</p>' for r in closed)
+               + release_line(d) + "</div></section>"))
+    body += iv_block(d, slug, cities, cname)
+    if other:
+        body += (f'<section class="wrap block" aria-labelledby="h-oth"><div class="sec-head"><h2 id="h-oth">Other premium screens'
+                 f'</h2><a class="more" href="{HUB}#formats">What each format is</a></div>{other_table(d, other, multi)}'
+                 f'<div class="prose"><p class="scr-src">These cinemas have the format. Whether a film plays in it is up to the '
+                 f'cinema: check the show on your app.</p></div></section>')
+    body += seat_block(d, full=False)
+    body += offers_block(site, offers, today)
+    body += method_block(d, stamp)
+    body += (f'<section class="wrap block" aria-labelledby="h-more"><div class="sec-head"><h2 id="h-more">Other cities</h2>'
+             f'<a class="more" href="{HUB}">All of India</a></div><ul class="links">{other_cities(slug)}</ul></section>')
+    ld = [theatre_ld(site, rows, f"Premium screens in {cname}")]
+    key = json.dumps([rows, ivc, d["films"]], sort_keys=True)
+    return g.Page(path(slug), title, desc, f"IMAX and premium screens in {E(cname)}", answer, body,
+                  [("Offers", "/"), ("Premium screens", HUB), (cname, path(slug))], "Checked", stamp, key,
+                  hero='<p class="eyebrow">Doomsday and Dune: Part Three · release week</p>', css=CSS, extra_ld=ld,
+                  js=CALC_JS)
+
+
+def hub_page(site, d: dict, offers: list, today: date):
+    E = g.E
+    stamp = stamp_of(d)
+    im = imax_open(d["screens"])
+    up = [r for r in d["screens"] if r["format"] == "imax" and r["status"] == "upcoming"]
+    icities = sorted({r["city"] for r in im})
+    grid = []
+    for slug, cname, cities, _ in CITIES:
+        rows = rows_for(d, cities)
+        a = len(imax_open(rows))
+        b = len([r for r in rows if r["format"] != "imax" and r["status"] in ("open", "reported")])
+        c = len(iv_cinemas(d, cities))
+        u = [r for r in rows if r["format"] == "imax" and r["status"] == "upcoming"]
+        lead = f"{a} IMAX" if a or not u else f"IMAX from {dm(u[0]['opens_on'])}"
+        bits = [lead] + ([f"{c} Infinity Vision"] if c else []) + ([f"{b} other"] if b else [])
+        grid.append(f'<li><a href="{path(slug)}"><b>{E(cname)}</b><span>{", ".join(bits)}</span></a></li>')
+    covered = {c for _, _, cs, _ in CITIES for c in cs}
+    rest = [r for r in d["screens"] if r["city"] not in covered and r["status"] in ("open", "reported", "upcoming")]
+    dd = film(d, "doomsday")
+    answer = (f'<strong>Avengers: Doomsday isn\'t in IMAX in India; Dune: Part Three is.</strong> We found reports of '
+              f'{len(im)} IMAX screens in {len(icities)} cities' + (f', plus {E(up[0]["name"])} in {E(up[0]["city"])} from '
+                                                                    f'{dm(up[0]["opens_on"])}' if up else "")
+              + '. Doomsday\'s biggest screens are Infinity Vision, plus 4DX, MX4D, ScreenX and ICE. Pick your city for '
+                'the halls and the report behind each one.')
+    fm = "".join(f'<dt id="f-{k}">{E(n)}</dt><dd>{E(t)}</dd>' for k, (n, t) in FMT.items())
+    body = (f'<section class="wrap block" aria-labelledby="h-city"><div class="sec-head"><h2 id="h-city">Pick your city</h2></div>'
+            f'<ul class="scr-cities">{"".join(grid)}</ul></section>'
+            f'<section class="wrap block" aria-labelledby="h-film"><div class="sec-head"><h2 id="h-film">Which screen for which film'
+            f'</h2></div><div class="prose">{no_imax_line(d)}{release_line(d)}'
+            f'<p>{E(dd["conflict"]["text"])} ({cite(d, dd["conflict"]["src"])})</p></div></section>')
+    body += iv_block(d, "india", [], "Indian").replace(
+        "We haven't found a published list of Indian cinemas showing it in Infinity Vision. ",
+        "Esquire India lists the Infinity Vision cinemas in Delhi NCR, Mumbai, Bengaluru and Kolkata; they're on those city "
+        "pages. ")
+    if rest:
+        lis = "".join(f'<li><strong>{E(r["city"])}</strong>: {E(r["name"])}, '
+                      f'{E("IMAX with Laser" if r["laser"] else FMT[r["format"]][0])}'
+                      + (f' ({E(r["note"])})' if r.get("note") else "") + f'. {cite(d, r["src"])}</li>'
+                      for r in sorted(rest, key=lambda r: (r["city"], list(FMT).index(r["format"]))))
+        body += (f'<section class="wrap block" aria-labelledby="h-rest"><div class="sec-head"><h2 id="h-rest">Other cities</h2>'
+                 f'</div><div class="prose"><ul>{lis}</ul></div></section>')
+    body += (f'<section class="wrap block" aria-labelledby="formats"><div class="sec-head"><h2 id="formats">What each format is'
+             f'</h2></div><div class="prose"><dl>{fm}</dl></div></section>')
+    body += seat_block(d, full=True)
+    body += method_block(d, stamp).replace("</p></div></section>", " What two tickets cost with a card offer is on each city "
+                                           "page.</p></div></section>")
+    ld = [{"@type": "ItemList", "name": "Premium screens by city", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": f"{c[1]} IMAX and premium screens", "url": site.base + path(c[0])}
+        for i, c in enumerate(CITIES)]}]
+    title = g.fit_title(["IMAX, 4DX and Infinity Vision screens in India: Dune 3, Doomsday",
+                         "IMAX and premium screens in India: Dune 3, Doomsday"])
+    desc = (f"Avengers: Doomsday isn't in IMAX in India; Dune: Part Three is. {len(im)} IMAX screens in {len(icities)} cities, "
+            f"plus Infinity Vision, 4DX and Dolby Cinema, with sources.")
+    return g.Page(HUB, title, desc, "Premium screens for Doomsday and Dune: Part Three", answer, body,
+                  [("Offers", "/"), ("Premium screens", HUB)], "Checked", stamp,
+                  json.dumps([d["screens"], d["films"], d["infinity_vision"]], sort_keys=True),
+                  hero='<p class="eyebrow">Release week · India</p>', css=CSS, extra_ld=ld)
+
+
+def pages(site, d: dict | None, offers: list, today: date) -> list:
+    if not d:
+        return []
+    return [hub_page(site, d, offers, today)] + [city_page(site, d, c, offers, today) for c in CITIES
+                                                  if rows_for(d, c[2]) or iv_cinemas(d, c[2])]
+
+
+def llms_lines(base: str, d: dict | None) -> str:
+    if not d:
+        return ""
+    im = imax_open(d["screens"])
+    out = (f"- [Premium screens for Avengers: Doomsday and Dune: Part Three]({base}{HUB}): Doomsday isn't in IMAX in India; "
+           f"Dune: Part Three is. {len(im)} IMAX screens, Infinity Vision cinemas, 4DX, Dolby Cinema and more, each with the "
+           f"report that names it\n")
+    for slug, cname, cities, _ in CITIES:
+        rows = rows_for(d, cities)
+        n = len(imax_open(rows))
+        iv = len(iv_cinemas(d, cities))
+        out += (f"- [{cname} IMAX and premium screens]({base}{path(slug)}): {n} IMAX screen{'s' if n != 1 else ''}"
+                + (f", {iv} Infinity Vision cinemas for Doomsday" if iv else "") + ", where to sit, card offers for two tickets\n")
+    return out
+
+
+def search_items(d: dict | None) -> list:
+    if not d:
+        return []
+    items = [{"t": "Premium screens: IMAX, 4DX, Infinity Vision", "s": "Doomsday and Dune: Part Three, by city", "u": HUB,
+              "k": "imax 4dx screenx dolby cinema infinity vision doomsday dune screens seats where to sit"}]
+    for slug, cname, cities, _ in CITIES:
+        items.append({"t": f"{cname} IMAX and premium screens", "s": "Which hall for which film", "u": path(slug),
+                      "k": f"{cname} {' '.join(cities)} imax 4dx infinity vision screens".lower()})
+    return items
