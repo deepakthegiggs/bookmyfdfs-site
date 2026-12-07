@@ -82,7 +82,10 @@ class Hubs(Plan):
             self.assertTrue(title.startswith(f"{app} offers: "), title)
             self.assertLessEqual(len(title), 65)
             desc = re.search(r'<meta name="description" content="([^"]+)"', t).group(1)
-            self.assertTrue(desc.startswith("FDFS (Film · Deals · Friends · Seats)"), desc)
+            # decision 184: short sentences that open with the count and the app (the brand gloss moved out of the
+            # snippet; "FDFS" stays in the title)
+            self.assertRegex(desc, rf"^\d+ {app} movie ticket offers?, terms checked ")
+            self.assertNotIn("first day first show", desc.lower())
             types = [x["@type"] for x in ld(t)]
             self.assertIn("BreadcrumbList", types)
             crumbs = [x for x in ld(t) if x["@type"] == "BreadcrumbList"][0]["itemListElement"]

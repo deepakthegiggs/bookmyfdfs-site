@@ -2066,6 +2066,34 @@ def related_links(site: "Site", skip: str = "") -> str:
             f'<ul class="links">{apps}{banks}{more}</ul></section>')
 
 
+def app_desc(site: "Site", app: str, d: str, movie: list) -> str:
+    """The app hub's snippet (decision 184): short whole sentences, so the 160-character meta description keeps the count,
+    the top cap and the banks instead of a brand gloss and a list of card names cut after the first sentence (the
+    weekday pages got the same move in decision 183). Every name, benefit and cap comes from the rows on the page."""
+    if not movie:
+        return f"No {app} movie ticket offer passes our checks on {d}."
+    def name(o: Offer) -> str:
+        return site.bank_name(o.issuer) if o.is_bank else who(o)
+
+    n = len(movie)
+    s1 = f"{n} {app} movie ticket offer{'s' if n != 1 else ''}, terms checked {d}."
+    top = movie[0]
+    s2 = ""
+    if cap_num(top):
+        tied = list(dict.fromkeys(name(o) for o in movie if cap_num(o) == cap_num(top) and what(o) == what(top)))
+        s2 = f"Top cap: {what(top)}{cap_tail(top)} ({join_and(tied)})."
+    names = list(dict.fromkeys(name(o) for o in movie))
+    s3 = ""
+    if len(names) > 1:
+        head = " ".join(x for x in (s1, s2) if x)
+        for c in (f"From {join_and(names)}.",
+                  f"{len(names)} banks, compared by cap and days." if all(o.is_bank for o in movie) else ""):
+            if c and len(f"{head} {c}") <= DESC_MAX:
+                s3 = c
+                break
+    return " ".join(x for x in (s1, s2, s3) if x)
+
+
 def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, today: date, warn: list) -> Page:
     slug, app = APPS[key]
     path = hub_path(key)
@@ -2079,8 +2107,11 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
         g_ = gate_short(o, today)
         parts.append(f"{who(o)}: {what(o)}, {cap(o)}" + (f" ({g_})" if g_ else ""))
     top = movie[0] if movie else None
+    # decision 184: as on bank pages (decision 178), the ticket names the top 3 by cap and points to the table, which
+    # lists every offer; 9 (District) or 45 (BookMyShow) offers in one paragraph was a wall on a phone
+    shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
     answer = (f"<strong>{n} movie offer{'s' if n != 1 else ''} on {E(app)} pass{'es' if n == 1 else ''} our checks on {d}.</strong> "
-              f"{E('; '.join(parts))}." if movie else
+              f"{E('; '.join(shown))}." if movie else
               f"<strong>No movie offer on {E(app)} passes our checks on {d}.</strong>")
     if top and cap_num(top):
         answer += f" Highest cap: ₹{cap_num(top):,} ({E(who(top))})."
@@ -2110,9 +2141,7 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
     kinds = sorted({what(o) for o in movie})
     title = fit_title([f"{app} offers: {what(top)} {cap(top)} ({dm})" if top else f"{app} offers ({dm})",
                        f"{app} offers: {what(top)} {cap(top)}" if top else f"{app} offers", f"{app} offers"])
-    desc = (f"FDFS (Film · Deals · Friends · Seats): {n} {app} movie offer{'s' if n != 1 else ''} checked against the "
-            f"official terms on {d}. " + "; ".join(f"{who(o)}: {what(o)} {cap(o)}" for o in movie[:3]) + "."
-            if movie else f"FDFS: no {app} movie offer passes our checks on {d}.")
+    desc = app_desc(site, app, d, movie)
     key_ = facts(offers) + json.dumps([x.id for x in spots]) + json.dumps(hist, sort_keys=True) + "".join(key_condition(o, today) for o in movie)
     banks = len({o.issuer for o in movie})
     og = og_hub(f"app-{slug}", f"{app} offers", movie,
