@@ -126,7 +126,7 @@ class NeverShownAsValid(Base):
         self.assertEqual(held, {o["id"] for o in bad})
         for p, t in text_files(out):
             for o in bad:
-                # as a whole id: a source address such as ".../inorbit-mall-hyderabad-1032091" (decision 185) isn't a leak
+                # as a whole id: a source address such as ".../inorbit-mall-hyderabad-1032091" (decision 187) isn't a leak
                 self.assertIsNone(re.search(rf"(?<![A-Za-z0-9]){re.escape(o['id'])}(?![0-9])", t), f"{o['id']} leaked into {p.name}")
 
 

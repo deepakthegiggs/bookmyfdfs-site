@@ -1,5 +1,5 @@
 {
- "_about": "Premium screens in India (decision 185). Each row names one cinema's premium screen format and the published report(s) that name it (src -> sources). checked_on is when FDFS last read those reports. We never read booking apps or cinema chains' sites. Quotes from the reports are kept outside the repo (agent notes); the pages link each report.",
+ "_about": "Premium screens in India (decision 187). Each row names one cinema's premium screen format and the published report(s) that name it (src -> sources). checked_on is when FDFS last read those reports. We never read booking apps or cinema chains' sites. Quotes from the reports are kept outside the repo (agent notes); the pages link each report.",
  "checked_on": "2026-12-07",
  "checked_at": "2026-12-07T10:15:00+05:30",
  "screens": [

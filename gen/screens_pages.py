@@ -1,4 +1,4 @@
-"""Decision 185 (7 Dec 2026, owner: "Lets build it ourselves & be on top of the page ranks in both seo and aeo"):
+"""Decision 187 (7 Dec 2026, owner: "Lets build it ourselves & be on top of the page ranks in both seo and aeo"):
 premium screens by city for the release week of Avengers: Doomsday and Dune: Part Three.
 
 Rules, same as the offers:
