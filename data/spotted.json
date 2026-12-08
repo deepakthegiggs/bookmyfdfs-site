@@ -1,5 +1,23 @@
 [
  {
+  "id": "selected-bank-credit-debit-cards-bookmyshow",
+  "issuer": "Selected Bank Credit/Debit Cards",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "Selected Bank Credit/Debit Cards: Buy 1 Get 1 Free On All Movie Tickets",
+  "quote": "Buy 1 Get 1 Free on Latest Movie Tickets",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": "2026-12-05",
+  "valid_to": "2026-12-31",
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "select-bank-credit-debit-cards-bookmyshow",
   "issuer": "Select Bank Credit/Debit Cards",
   "kind": "card",
@@ -157,7 +175,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -175,7 +193,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-03T22:17:19+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -342,24 +360,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "payzapp-bookmyshow",
-  "issuer": "Payzapp",
-  "kind": "wallet",
-  "platform": "bookmyshow",
-  "headline": "Payzapp: 25% cashback (up to Rs 250) on Stree Movie ticket",
-  "quote": "Get 25% cashback (Up to Rs 250) on Stree Movie ticket using Payzapp",
-  "source_url": "https://www.coupondekho.co.in/category/movie-tickets-offers/",
-  "source_name": "coupondekho.co.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-02T18:06:15+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "au-laksya-district-credit-card",
   "issuer": "AU Laksya",
   "kind": "card",
@@ -409,7 +409,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -427,7 +427,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -445,7 +445,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-07T02:45:30+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -661,7 +661,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-07T03:30:25+05:30",
+  "spotted_at": "2026-12-08T09:12:22+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
