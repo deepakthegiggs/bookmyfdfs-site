@@ -393,10 +393,10 @@ def effective_from(note: str | None) -> date | None:
 def spend_gate(note: str | None, today: date | None = None) -> str | None:
     """'Needs ₹25,000 card spend in the past 3 months' from a quoted spend-gate note.
     Years are never amounts: a bare 4-digit 1900-2100 without ₹ or a comma is skipped.
-    Decision 185: when the terms say the rule starts on a date after `today`, say so ('(rule starts 10 Dec)')."""
+    Decision 185: when the terms say the rule starts on a date after `today`, say so ('; rule starts 10 Dec')."""
     g = _spend_gate(note)
     eff = effective_from(note) if g and today else None
-    return f"{g} (rule starts {fmt_dm(eff)})" if eff and eff > today else g
+    return f"{g}; rule starts {fmt_dm(eff)}" if eff and eff > today else g
 
 
 def _spend_gate(note: str | None) -> str | None:
