@@ -1,7 +1,7 @@
 {
  "_about": "Premium screens in India (decision 187). Each row names one cinema's premium screen format and the published report(s) that name it (src -> sources). checked_on is when FDFS last read those reports. We never read booking apps or cinema chains' sites. Quotes from the reports are kept outside the repo (agent notes); the pages link each report.",
- "checked_on": "2026-12-07",
- "checked_at": "2026-12-07T10:15:00+05:30",
+ "checked_on": "2026-12-08",
+ "checked_at": "2026-12-08T09:15:00+05:30",
  "screens": [
   {
    "cinema": "pvr-palladium-ahmedabad",
@@ -1343,11 +1343,12 @@
   {
    "id": "dune3",
    "title": "Dune: Part Three",
-   "india_release": "2026-12-17",
+   "india_release": "2026-12-18",
    "previews": "2026-12-16T17:00:00+05:30",
    "imax_in_india": true,
    "src": {
     "release": [
+     "s71",
      "s62"
     ],
     "imax": [
@@ -1356,10 +1357,10 @@
     ]
    },
    "conflict": {
-    "text": "Bollywood Hungama gave 17 Dec on 22 Nov and 18 Dec on 20 Nov; the global date is 18 Dec. Both reports give paid previews from 16 Dec.",
+    "text": "Warner Bros. India announced 18 Dec, in English and Hindi, as reported by 9to5Marvel on 27 Nov; Bollywood Hungama gave 17 Dec on 22 Nov. Both give paid previews from 16 Dec.",
     "src": [
-     "s64",
-     "s65"
+     "s71",
+     "s62"
     ]
    }
   }
@@ -1960,6 +1961,12 @@
    "name": "Cineworld Help",
    "url": "https://help.cineworld.co.uk/support/solutions/articles/103000314223/",
    "date": null,
+   "kind": "press"
+  },
+  "s71": {
+   "name": "9to5Marvel",
+   "url": "https://www.9to5marvel.com/dune-part-three-india-booking-previews-16-december/",
+   "date": "2026-11-27",
    "kind": "press"
   }
  }
