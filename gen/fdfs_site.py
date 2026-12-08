@@ -189,13 +189,13 @@ def norm(r: dict) -> Offer:
                  instrument=g("instrument"), variants=[clean_variant(g("issuer") or "", v) for v in (g("card_variants") or [])],
                  variants_scope=g("variants_scope"), value=dict(g("value") or {}), cap_text=g("cap_text") or "",
                  days=list(g("days") or []), day_basis=g("day_basis"), show_days=list(g("show_days") or []),
-                 min_tickets=g("min_tickets"), monthly_limit=g("monthly_limit"), quota_note=g("quota_note"),
+                 min_tickets=g("min_tickets"), monthly_limit=g("monthly_limit"), quota_note=tidy_pdf_text(g("quota_note")),
                  requires_purchase=g("requires_purchase"), cities=list(g("cities") or []), code=g("code"),
                  conditions=list(g("conditions") or []), excludes=list(g("excludes") or []),
                  valid_from=_d(g("valid_from")), valid_to=_d(g("valid_to")), checked_at=_dt(g("checked_at")),
                  state=g("state") or "", source_url=g("source_url") or "",
                  terms_urls=list(g("terms_urls") or ([g("source_url")] if g("source_url") else [])),
-                 quotes=dict(g("quotes") or {}))
+                 quotes={k: tidy_pdf_text(v) for k, v in (g("quotes") or {}).items()})
 
 
 def shown(o: Offer, now: datetime) -> tuple[bool, str]:
@@ -368,9 +368,38 @@ def ends_text(valid_to: date | None, today: date) -> str:
     return f"Ends {d}"
 
 
-def spend_gate(note: str | None) -> str | None:
+_MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+_EFFECTIVE = re.compile(r"(?:with effect from|effective(?:\s+from)?)\s+(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})", re.I)
+
+
+def tidy_pdf_text(s):
+    """PDF extraction splits a superscript day: '1 0 th Dec' -> '10th Dec'. Only digit, space, digit before an ordinal."""
+    if isinstance(s, list):
+        return [tidy_pdf_text(x) for x in s]
+    return re.sub(r"\b(\d) (\d) ?(st|nd|rd|th)\b", r"\1\2\3", s) if isinstance(s, str) else s
+
+
+def effective_from(note: str | None) -> date | None:
+    """The date a quoted rule starts ('With effect from 10th Dec 2026', 'Effective 1st Nov 2026'), if it names one."""
+    m = _EFFECTIVE.search(tidy_pdf_text(note or ""))
+    if not m or m.group(2)[:3].lower() not in _MON:
+        return None
+    try:
+        return date(int(m.group(3)), _MON[m.group(2)[:3].lower()], int(m.group(1)))
+    except ValueError:
+        return None
+
+
+def spend_gate(note: str | None, today: date | None = None) -> str | None:
     """'Needs ₹25,000 card spend in the past 3 months' from a quoted spend-gate note.
-    Years are never amounts: a bare 4-digit 1900-2100 without ₹ or a comma is skipped."""
+    Years are never amounts: a bare 4-digit 1900-2100 without ₹ or a comma is skipped.
+    Decision 185: when the terms say the rule starts on a date after `today`, say so ('(rule starts 10 Dec)')."""
+    g = _spend_gate(note)
+    eff = effective_from(note) if g and today else None
+    return f"{g} (rule starts {fmt_dm(eff)})" if eff and eff > today else g
+
+
+def _spend_gate(note: str | None) -> str | None:
     if not note or "spend" not in note.lower():
         return None
     amount = None
@@ -402,7 +431,7 @@ def gate(o: Offer, today: date) -> str | None:
     if o.requires_purchase:
         m = re.search(r"\((\d+)\)\s+discounted tickets", o.quota_note or "")
         return f"Paid pass · {m.group(1)} tickets off per pass" if m else "Paid pass needed (see terms for limits)"
-    g = spend_gate(o.quota_note)
+    g = spend_gate(o.quota_note, today)
     if g:
         return g
     if o.min_tickets and o.min_tickets >= 2:
@@ -417,7 +446,7 @@ def gate_short(o: Offer, today: date) -> str | None:
         return f"when you book on a {DAY[keys[0]]}"
     if o.requires_purchase:
         return "with a paid pass"
-    g = spend_gate(o.quota_note)
+    g = spend_gate(o.quota_note, today)
     if g:
         return g[0].lower() + g[1:]
     if o.min_tickets and o.min_tickets >= 2:
@@ -444,7 +473,7 @@ def cond_chips(o: Offer, today: date) -> list:
         m = re.search(r"\((\d+)\)\s+discounted tickets", o.quota_note or "")
         out.append(("c-key", f"Paid pass · {m.group(1)} tickets off per pass" if m else "Paid pass needed", ""))
     else:
-        g = spend_gate(o.quota_note)
+        g = spend_gate(o.quota_note, today)
         if g:
             out.append(("c-key", g, ""))
     out.append((end_cls(o.valid_to, today), ends_text(o.valid_to, today), f' data-end="{o.valid_to.isoformat()}"' if o.valid_to else ""))
@@ -2587,7 +2616,7 @@ def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
     tl = tickets_line(o)
     if tl:
         rows.append(("Tickets", tl))
-    g = spend_gate(o.quota_note)
+    g = spend_gate(o.quota_note, today)
     if g:
         rows.append(("Spend rule", g))
     rows.append(("Code", o.code if o.code else "None stated in the terms"))
@@ -2951,7 +2980,7 @@ def mini_receipt(site: "Site", o: Offer, today: date, card_link: str = "") -> st
     """One offer on a card or weekday page: the benefit, the facts that decide it, the quoted clause, the dated check."""
     rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o)), ("Days", days_plain(o)),
             ("Booking or show day", basis_text(o)), ("Minimum tickets", min_text(o)), ("Monthly limit", limit_text(o))]
-    g = spend_gate(o.quota_note)
+    g = spend_gate(o.quota_note, today)
     if g:
         rows.append(("Spend rule", g))
     rows.append(("Valid", validity_text(o)))

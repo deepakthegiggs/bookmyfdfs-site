@@ -186,6 +186,19 @@ class Copy(Base):
                          "Needs ₹25,000 card spend in the previous 3 calendar months")
         self.assertEqual(g.spend_gate("Valid from 2026 on spends"), "Needs a minimum card spend first (see terms)")
 
+    def test_spend_gate_names_a_rule_that_starts_later(self):
+        # decision 185: a spend rule the terms date in the future says when it starts; once it starts, no suffix
+        from datetime import date
+        n = ("With effect from 1 0 th Dec 2026, BookMyShow access benefits will be based on Debit Card spends. "
+             "To access complimentary offers minimum spends required will be Rs. 10,000 over the previous 3 calendar months")
+        self.assertEqual(g.spend_gate(n, date(2026, 12, 8)),
+                         "Needs ₹10,000 card spend in the previous 3 calendar months (rule starts 10 Dec)")
+        self.assertEqual(g.spend_gate(n, date(2026, 12, 10)), "Needs ₹10,000 card spend in the previous 3 calendar months")
+        self.assertEqual(g.spend_gate("Effective 1st Nov 2026, minimum eligible spend of 25,000 in the preceding 3 calendar months",
+                                      date(2026, 12, 8)), "Needs ₹25,000 card spend in the previous 3 calendar months")
+        self.assertEqual(g.tidy_pdf_text("With effect from 1 0 th Dec 2026"), "With effect from 10th Dec 2026")
+        self.assertEqual(g.tidy_pdf_text("2 0 of 3 1 tickets"), "2 0 of 3 1 tickets")
+
 
 class Budget(Base):
     def test_page_weight(self):
