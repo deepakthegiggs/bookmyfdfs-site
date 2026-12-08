@@ -1529,7 +1529,11 @@ def spot_section(spots: list, home: bool, total: int | None = None) -> str:
     fold = home and len(spots) > SPOT_HOME
     more = ""
     if home:
-        more = f'<p><a class="more" href="/spotted/">See all {max(total or 0, len(spots))} spotted {icon("arrow")}</a></p>'
+        n = max(total or 0, len(spots))
+        # decision 186: when /spotted/ holds leads the home leaves out (decision 169's leads next to a checked offer), the
+        # link says how many, so "47 spotted" above and "See all 48" here explain each other
+        near = f", with {n - len(spots)} next to a checked offer" if n > len(spots) else ""
+        more = f'<p><a class="more" href="/spotted/">See all {n} spotted{near} {icon("arrow")}</a></p>'
     if home:
         return (f'<section class="wrap block spotted" id="spotted" data-spot-section aria-labelledby="h-spotted">'
                 f'<div class="sec-head"><h2 id="h-spotted"><span aria-hidden="true">👀 </span>Spotted elsewhere: not yet verified</h2>'

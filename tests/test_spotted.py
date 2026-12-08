@@ -104,6 +104,9 @@ class Expiry(Spot):
         self.assertNotIn("spot-axis-district-again", (out / "district-offers/index.html").read_text())
         n = (out / "spotted/index.html").read_text().count('<article class="spot')
         self.assertIn(f"See all {n} spotted", home)
+        shown = len(re.findall(r'<article class="spot', home))      # decision 186: the link explains the gap
+        self.assertGreater(n, shown)
+        self.assertIn(f"See all {n} spotted, with {n - shown} next to a checked offer", home)
         arch = re.search(r'<h2 id="h-old">.*?</section>', (out / "spotted/index.html").read_text(), re.S).group(0)
         self.assertNotIn('class="spot', arch)                          # never counted, filtered or shared
         self.assertNotIn("data-copy", arch)
@@ -254,7 +257,7 @@ class SpottedPage(Spot):
         out, _ = self.spot_build(p, name="nine")
         home = (out / "index.html").read_text()
         self.assertEqual(len(re.findall(r'<article class="spot sp-x"', home)), 6)            # 3 rows in view (decision 149)
-        self.assertIn('href="/spotted/">See all 9 spotted', home)
+        self.assertIn('href="/spotted/">See all 9 spotted <', home)      # nothing left out, no note (decision 186)
         self.assertNotIn("sp-code", re.search(r'<div class="sp-list sp-home">.*?</div>', home, re.S).group(0))   # rows, not cards
         self.assertNotIn("sp-x", (out / "spotted/index.html").read_text())      # the page lists every lead
         css = (out / "assets/site.css").read_text()
