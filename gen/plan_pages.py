@@ -252,6 +252,30 @@ def _day_cell(x: dict, n_every: int, spare: bool = False) -> str:
             f'<span class="cl-today" hidden></span></h3>{parts}</li>')
 
 
+def calendar_desc(site, rng: str, stamp, tied: list, every: list) -> str:
+    """The calendar's snippet (decision 188): short whole sentences with the week's facts, as the weekday pages
+    (decision 183) and app hubs (decision 184) have, instead of a description of what the page does.
+    Every count and bank comes from the rows on the page; names use site.bank_name (decision 178)."""
+    def name(o) -> str:
+        return site.bank_name(o.issuer) if o.is_bank else g.who(o)
+    s1 = f"Movie ticket offers for {rng}, checked {g.fmt_day(stamp.astimezone(g.IST).date())}."
+    if tied:
+        n = len(tied)
+        s2 = (f"{n} depend{'s' if n == 1 else ''} on the day: "
+              f"{g.join_and(list(dict.fromkeys(name(o) for o in tied)))}.")
+    else:
+        s2 = "No offer is tied to a day this week."
+    s3 = f"{len(every)} work every day." if len(every) > 1 else ""
+    out = ""
+    for x in (s1, s2, s3, "Booking day vs show day, day by day."):
+        if not x:
+            continue
+        if len(f"{out} {x}".strip()) > g.DESC_MAX:
+            break
+        out = f"{out} {x}".strip()
+    return out
+
+
 def calendar_page(site, offers: list, today: date):
     c = calendar_data(offers, today, 7 + SPARE_DAYS)
     movie, all_days = c["movie"], c["days"]
@@ -312,8 +336,9 @@ def calendar_page(site, offers: list, today: date):
             f'<li><a href="/how-we-check/">How we check</a></li></ul></section>')
     key = g.facts(movie) + first.isoformat()
     stamp = g.stamp_of(movie) if movie else site.now
-    desc = (f"Movie ticket offers for {rng}, day by day: which to book on which day, booking day vs show day, "
-            f"and when monthly limits restart. From the official terms.")
+    desc = calendar_desc(site, rng, stamp, tied, c["every"]) if movie else (
+        f"Movie ticket offers for {rng}, day by day: which to book on which day, booking day vs show day, "
+        f"and when monthly limits restart. From the official terms.")
     return g.Page("/calendar/", "Movie ticket offers this week: plan by day · FDFS", desc,
                   "Movie ticket offers this week, <em>day by day.</em>", answer, body,
                   [("Offers", "/"), ("Calendar", "/calendar/")], "Checked" if movie else "Updated", stamp, key,
