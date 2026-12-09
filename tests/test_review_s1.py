@@ -211,7 +211,7 @@ class P2(Base):
         out, _, _ = self.build()
         for p, t in pages(out):
             text = visible(t) + " ".join(re.findall(r'content="([^"]*)"', t))
-            # decision 187: a publication's name (Telangana Today, Business Today) is a source, not a relative date
+            # decision 189: a publication's name (Telangana Today, Business Today) is a source, not a relative date
             text = re.sub(r"\b(?:Telangana|Business|India|USA) Today\b", "", text)
             m = re.search(r"(?i)\btoday\b", text)
             self.assertIsNone(m, f"{p.relative_to(out)} says 'today'")
