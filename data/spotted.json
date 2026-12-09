@@ -175,7 +175,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -247,7 +247,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-04T18:19:40+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -409,7 +409,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -427,7 +427,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -445,7 +445,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -643,7 +643,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -661,7 +661,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -896,7 +896,7 @@
   "source_date": null,
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "INOX digital platforms only; min 2 tickets in one transaction. No dates on page."
  },
  {
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-08T09:36:14+05:30",
+  "spotted_at": "2026-12-09T06:24:09+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
