@@ -289,8 +289,8 @@ def calendar_page(site, offers: list, today: date):
                    for o in c["rolling"])
     body = (f'<section class="wrap block" aria-labelledby="h-cal"><div class="sec-head"><h2 id="h-cal">The next 7 days</h2>'
             f'<p class="meta">Dates in IST, from our check on {g.E(g.fmt_day(site.now.astimezone(g.IST).date()))}</p></div>'
-            f'<p class="cl-key-l"><span class="cl-sw cl-sw-b" aria-hidden="true"></span>Book this day: the day you book counts. '
-            f'<span class="cl-sw cl-sw-s" aria-hidden="true"></span>Show on this day: the day of the show counts.</p>'
+            f'<p class="cl-key-l"><span class="cl-k"><span class="cl-sw cl-sw-b" aria-hidden="true"></span>Book this day: the day you book counts.</span> '
+            f'<span class="cl-k"><span class="cl-sw cl-sw-s" aria-hidden="true"></span>Show on this day: the day of the show counts.</span></p>'
             f'<ol class="cal" aria-label="Offers by day, {g.E(rng)}">{grid}</ol>'
             f'<p class="cl-stale" data-cl-stale hidden>These 7 days have passed. The plan updates after our next check. '
             f'<a href="/">See the current offers</a>.</p></section>'

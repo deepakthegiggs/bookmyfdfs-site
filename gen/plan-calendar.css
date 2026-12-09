@@ -2,6 +2,7 @@
    Colours are theme tokens only; lime stays a fill. tests/test_plan_p3.py runs the site.css colour and motion checks on it. */
 /* /calendar/: a vertical agenda on phones, 7 columns from 1024 px */
 .cl-key-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:var(--s-4);font-size:var(--t-xs);color:var(--text-2)}
+.cl-k{display:inline-flex;align-items:center;gap:6px}
 .cl-sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--accent-line);vertical-align:-2px}
 .cl-sw-s{border-style:dashed;border-color:var(--text-3)}
 .cal{list-style:none;padding:0;display:grid;gap:8px}
