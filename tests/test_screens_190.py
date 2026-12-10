@@ -1,4 +1,4 @@
-"""Decision 189 (7 Dec 2026): premium screens by city under /screens/, from data/screens.json. Every screen names the
+"""Decision 190 (7 Dec 2026): premium screens by city under /screens/, from data/screens.json. Every screen names the
 report that says the cinema has the format; no booking app or chain site is ever a source; the pages are in the
 sitemap, llms.txt and search, and linked from the footer and the bank/app pages."""
 import json
