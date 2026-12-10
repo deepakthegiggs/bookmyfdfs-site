@@ -1297,6 +1297,15 @@ def read_stamp(items, today: date, group=None) -> tuple[str, datetime, str]:
     return f"{len(fresh)} of {len(items)} re-read", stamp_of(fresh), note
 
 
+def list_stamp(site: "Site", items, today: date, by_bank: bool = True) -> tuple[str, datetime, str]:
+    """Decision 189: every page that lists several rows uses decision 179's hero stamp, as the home and bank pages do.
+    A hub that held one carried issuer said 'Checked 9 Dec' (its oldest row) above 'from our check on 10 Dec', though
+    50 of 55 rows were re-read on 10 Dec. Pages across banks name the carried bank; a one-bank page counts its rows."""
+    if not items:
+        return "Checked", site.now, ""
+    return read_stamp(items, today, (lambda o: site.bank_name(o.issuer) if o.is_bank else who(o)) if by_bank else None)
+
+
 # ---------------------------------------------------------------- spotted (decision 135)
 # Leads seen on the web (news, the bank's posts, aggregators) whose terms we haven't checked. They live in their own
 # labelled section and page, and never reach a verified surface: hero, day counts, Best card, bank pages, OG cards,
@@ -2022,9 +2031,10 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
     desc = (f"Of {len(movie)} movie ticket offers confirmed from official terms on {d}: caps, days, spend gates and the exact "
             f"terms, by benefit type. Not yet listed: {', '.join(missing)}." if missing else
             f"Of {len(movie)} movie ticket offers confirmed from official terms on {d}: caps, days and the exact terms, by benefit type.")
+    kind, shown_at, note = list_stamp(site, movie, today)
     return Page("/best-card-for-movie-tickets/", title, desc, "Which credit card is best for movie tickets?", answer, body,
-                [("Offers", "/"), ("Best credit card for movie tickets", "/best-card-for-movie-tickets/")], "Checked", stamp,
-                key, og=og)
+                [("Offers", "/"), ("Best credit card for movie tickets", "/best-card-for-movie-tickets/")], kind, shown_at,
+                key, og=og, stamp_note=note)
 
 
 # ---------------------------------------------------------------- SEO page plan (redesign r1, section C)
@@ -2181,8 +2191,9 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
                 f"{og_count(movie)} · {banks} bank{'s' if banks != 1 else ''}" if movie and all(o.is_bank for o in movie) else "")
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)}: {what(o)}, {cap(o)}",
               "url": f"{site.base}{path}#{o.id}"} for i, o in enumerate(movie)]
+    kind, shown_at, note = list_stamp(site, offers, today)
     return Page(path, title, desc, f"{E(app)} movie ticket offers, <em>checked.</em>", answer, body,
-                [("Offers", "/"), (f"{app} offers", path)], "Checked", stamp, key_ + "|".join(kinds), og=og,
+                [("Offers", "/"), (f"{app} offers", path)], kind, shown_at, key_ + "|".join(kinds), og=og, stamp_note=note,
                 extra_ld=[{"@type": "ItemList", "name": f"{app} movie ticket offers", "itemListElement": items}] if items else [],
                 js=SPOT_JS if spots else "")
 
@@ -2209,9 +2220,10 @@ def page_bank_app(site: "Site", slug: str, key: str, offers: list, today: date, 
     title = fit_title([f"{name} {app} offer: {what(top)} {cap(top)} ({dm})", f"{name} {app} offer: {what(top)} {cap(top)}",
                        f"{name} {app} offer"])
     desc = f"FDFS: {len(movie)} {name} offer{'s' if len(movie) != 1 else ''} on {app}, checked {d}. " + "; ".join(parts[:3]) + "."
+    kind, shown_at, note = list_stamp(site, offers, today, by_bank=False)
     return Page(path, title, desc, f"Does {E(name)} have a {E(app)} offer?", answer, body,
-                [("Offers", "/"), (f"{name} offers", f"/bank/{slug}/"), (app, path)], "Checked", stamp,
-                facts(offers) + "".join(key_condition(o, today) for o in movie))
+                [("Offers", "/"), (f"{name} offers", f"/bank/{slug}/"), (app, path)], kind, shown_at,
+                facts(offers) + "".join(key_condition(o, today) for o in movie), stamp_note=note)
 
 
 def week_of(d: date) -> tuple:
@@ -3082,9 +3094,10 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
     og = og_hub(f"card-{slug}", name, mine,
                 " · ".join(og_benefit(mine[0]) + [app_name(mine[0])]) if n == 1 else "")
     h1 = f"{E(short)} movie ticket offers, <em>by app.</em>"
+    kind, shown_at, note = list_stamp(site, mine, today, by_bank=False)
     return Page(path, title, desc, h1, answer, secs,
                 [("Offers", "/"), (f"{site.bank_name(issuer)} offers", f"/bank/{c['bank_slug']}/"), (name, path)],
-                "Checked", stamp, key, og=og, css=OFFER_CSS + P2_CSS,
+                kind, shown_at, key, og=og, css=OFFER_CSS + P2_CSS, stamp_note=note,
                 extra_ld=[{"@type": "ItemList", "name": f"{name} movie ticket offers", "itemListElement": items}])
 
 
@@ -3169,8 +3182,9 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
               "url": site.base + offer_path(o.id)} for i, o in enumerate(named + every)]
     key = facts(named + every + unstated) + "".join(key_col(o, today) for o in named + every)
+    kind, shown_at, note = list_stamp(site, named + every, today)
     return Page(path, title, desc, f"Movie ticket offers that work on <em>{day}.</em>", answer, body,
-                [("Offers", "/"), (f"Offers on {day}", path)], "Checked", stamp, key,
+                [("Offers", "/"), (f"Offers on {day}", path)], kind, shown_at, key, stamp_note=note,
                 og=og_hub(f"day-{day.lower()}", f"{day} movie offers", named + every),
                 extra_ld=[{"@type": "ItemList", "name": f"Movie ticket offers that work on {day}", "itemListElement": items}])
 

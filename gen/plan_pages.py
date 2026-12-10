@@ -339,7 +339,8 @@ def calendar_page(site, offers: list, today: date):
     desc = calendar_desc(site, rng, stamp, tied, c["every"]) if movie else (
         f"Movie ticket offers for {rng}, day by day: which to book on which day, booking day vs show day, "
         f"and when monthly limits restart. From the official terms.")
+    kind, shown_at, note = g.list_stamp(site, movie, today) if movie else ("Updated", stamp, "")   # decision 189
     return g.Page("/calendar/", "Movie ticket offers this week: plan by day · FDFS", desc,
                   "Movie ticket offers this week, <em>day by day.</em>", answer, body,
-                  [("Offers", "/"), ("Calendar", "/calendar/")], "Checked" if movie else "Updated", stamp, key,
+                  [("Offers", "/"), ("Calendar", "/calendar/")], kind, shown_at, key, stamp_note=note,
                   css=CAL_CSS + BP_CSS, js=plan_js())
