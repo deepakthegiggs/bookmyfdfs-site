@@ -11,7 +11,7 @@ Rules this file enforces (and tests/test_generator.py checks):
 - Defence in depth: an offer is shown as valid only if terms_verified, started, not expired and
   checked within STALE_DAYS of the build time, whatever the export says.
 - No page without data: bank pages only for banks with >= 1 shown offer; the comparison only with
-  >= 1 shown movie offer; no per-city offer pages (New this week is one noindex stub). Decision 190 adds premium-screen
+  >= 1 shown movie offer; no per-city offer pages (New this week is one noindex stub). Decision 191 adds premium-screen
   pages by city under /screens/ (gen/screens_pages.py): screens are about cinemas, which are local; offers aren't.
 - Every page: answer box first, a visible "Checked/Updated <date time> IST" that equals JSON-LD
   dateModified, Organization + WebSite + BreadcrumbList, canonical, branded title, the footer line.
@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prelaunch as PRELAUNCH  # noqa: E402  pre-launch ban list (encoded)
 import plan_pages as PLAN  # noqa: E402  P3: saved, sort, /calendar/, checklist (decisions 150-157)
 import v2_site as V2  # noqa: E402  decision 171: the site v2 preview under /v2/ (noindex, out of every feed)
-import screens_pages as SCREENS  # noqa: E402  decision 190: premium screens by city (data/screens.json)
+import screens_pages as SCREENS  # noqa: E402  decision 191: premium screens by city (data/screens.json)
 IST = timezone(timedelta(hours=5, minutes=30))
 PLAN.g = sys.modules[__name__]
 V2.g = sys.modules[__name__]
@@ -3539,7 +3539,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     wsets = weekday_sets(offers)
     site.days = [(day_path(k), f"Offers on {DAY[k]}") for k in sorted(wsets, key=DAY_IDX.get)]
     site.guide = GUIDE_PATH if guide_sections(site, offers) else None
-    site.screens = SCREENS.load(root)   # decision 190: None when the file is absent (no screen pages, no links)
+    site.screens = SCREENS.load(root)   # decision 191: None when the file is absent (no screen pages, no links)
     weeks = weekly_pages(site, offers, changes, hist, now, spots)
     site.week = "/this-week/" if any(w.path == "/this-week/" for w in weeks) else None
     # decision 169: a lead "near" a checked offer (same issuer, same app) shows only on /spotted/, with its note; next
@@ -3576,7 +3576,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     pages += trust_pages(site, offers, now, bool(spots))
     if any(o.is_movie for o in offers):
         pages.append(PLAN.calendar_page(site, offers, today))   # P3, decision 153: real data only
-    pages += SCREENS.pages(site, site.screens, offers, today)   # decision 190
+    pages += SCREENS.pages(site, site.screens, offers, today)   # decision 191
     if spots or spot_old:
         pages.append(page_spotted(spots, now, site.base, spot_old))
     pages.append(page_changes(changes, now))
