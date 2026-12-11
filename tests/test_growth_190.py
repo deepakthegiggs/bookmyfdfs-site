@@ -35,6 +35,8 @@ class Static(R1):
 
 class Layout(Browser):
     W = (320, 360, 390, 768, 1080, 1280)
+    # Details' chevron is a rotated square, so the summary's scroll width is 2 px over its box at every width; a
+    # squeezed item (the bug this guards) is tens of pixels short, so 4 px of slack keeps the test on the real failure.
 
     def test_no_action_overlaps_another_or_breaks_over_lines(self):
         out = self.site()
@@ -44,7 +46,7 @@ function one(){if(k==J.length)return done({r:r});var j=J[k++];load(j[0]+'?fdfs_n
 var bad=[],n=0;[].forEach.call(d.querySelectorAll('.offer .o-act'),function(a){if(a.offsetParent===null)return;n++;
 var kids=[a.querySelector('.o-terms summary'),a.querySelector('.o-page'),a.querySelector('.o-shr')].filter(function(e){return e&&e.offsetParent!==null});
 var R=kids.map(function(e){return e.getBoundingClientRect()});
-kids.forEach(function(e,i){if(e.scrollWidth>e.clientWidth+1)bad.push(['overflow',e.className||e.tagName,e.scrollWidth,e.clientWidth]);
+kids.forEach(function(e,i){if(e.scrollWidth>e.clientWidth+4)bad.push(['overflow',e.className||e.tagName,e.scrollWidth,e.clientWidth]);
 if(R[i].height>50)bad.push(['lines',e.className||e.tagName,Math.round(R[i].height)]);
 for(var m=i+1;m<R.length;m++){var A=R[i],B=R[m];if(A.left<B.right-1&&B.left<A.right-1&&A.top<B.bottom-1&&B.top<A.bottom-1)bad.push(['overlap',i,m])}});
 var ab=a.getBoundingClientRect();R.forEach(function(b){if(b.right>ab.right+1)bad.push(['past card',Math.round(b.right),Math.round(ab.right)])})});
