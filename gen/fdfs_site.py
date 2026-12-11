@@ -1200,7 +1200,7 @@ def offer_card(site: Site, o: Offer, today: date, warn: list, page_path: str, li
 <div class="o-act"><details class="o-terms"><summary>Details</summary><ul class="o-more">{lines}{extra}</ul>{quote}
 <button class="cite" type="button" data-copy="{E(cite)}"><span class="cite-t">Cite this: {E(cite)}</span><span class="cl">Copy</span></button></details>
 <a class="o-page" href="{offer_path(o.id)}">Terms &amp; history</a>
-{ext(wa, icon("share") + WA_LABEL, cls="share")}{share_button(share.rsplit(" → ", 1)[0], url)}</div>
+<span class="o-shr">{ext(wa, icon("share") + WA_LABEL, cls="share")}{share_button(share.rsplit(" → ", 1)[0], url)}</span></div>
 </article>'''
 
 

@@ -552,8 +552,11 @@ input:checked+.chip .ns{color:inherit;opacity:.8}
 @media (max-width:719px){.block{padding-block:var(--s-8)}}
 /* one action row at every width: "on WhatsApp" is read aloud, not drawn */
 .o-act .wa-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.offer .o-act{flex-wrap:nowrap;justify-content:space-between}
-.offer .o-act:has(.o-terms[open]){flex-wrap:wrap}
+/* decision 190: the row never squeezes. Details and Terms & history sit left, the two share controls stay together on
+   the right; on a narrow card (phones, the 3-column grid) the share pair moves to its own line instead of overlapping */
+.offer .o-act{flex-wrap:wrap;justify-content:flex-start;column-gap:14px}
+.offer .o-act>*{flex:none}
+.o-shr{display:inline-flex;align-items:center;gap:14px;margin-left:auto;max-width:100%}
 
 /* decision 170: the countdown (from the checked end date, never ticking), and search in the header */
 .o-chips li.cd,.cd-pill{background:var(--accent);color:var(--ink);font-weight:700}
