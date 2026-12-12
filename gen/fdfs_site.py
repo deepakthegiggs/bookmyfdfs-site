@@ -1131,6 +1131,11 @@ def ics_button(o: "Offer", url: str) -> str:
             f'{icon("cal")}<span class="sl">Add to calendar</span></button>')
 
 
+def full_stop(s: str) -> str:
+    """Decision 191: end a clause with exactly one full stop ('The show can be any day.' already has one)."""
+    return s if s.endswith((".", "!", "?")) else s + "."
+
+
 def until_text(o: "Offer", today: date) -> str:
     """Decision 170: ' Valid until 31 Dec.' for shared text, from the checked end date; '' when the terms give none."""
     if not o.valid_to:
@@ -1186,7 +1191,7 @@ def offer_card(site: Site, o: Offer, today: date, warn: list, page_path: str, li
     url = f"{base}{page_path}#{o.id}"
     line = f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}"
     cite = f"{line}, per {domain(o.source_url)}, checked by {by} {date_s} ({url.replace('https://', '')})"
-    share = f"{line}. {key_condition(o, today)}.{until_text(o, today)} Checked by {by} {date_s} from {domain(o.source_url)} → {url}"
+    share = f"{line}. {full_stop(key_condition(o, today))}{until_text(o, today)} Checked by {by} {date_s} from {domain(o.source_url)} → {url}"
     wa = "https://wa.me/?text=" + quote_url(share)
     days_attr = "any" if "any" in o.days else " ".join(day_keys(o))
     mono = monogram(bank, o.issuer) if o.is_bank else f'<span class="mono mt9" aria-hidden="true">{icon("pass" if o.category == "membership" else "card")}</span>'
@@ -2768,7 +2773,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     more.append('<li><a href="/">Every offer that passes our checks</a></li>')
     alt = alternatives_section(site, o) if not live else ""
     ou = site.base + path
-    plan_row = share_row(f"{who(o)} on {where(o).split(' · ')[0]}: {what(o)}, {cap(o)}. {key_condition(o, today)}."
+    plan_row = share_row(f"{who(o)} on {where(o).split(' · ')[0]}: {what(o)}, {cap(o)}. {full_stop(key_condition(o, today))}"
                          f"{until_text(o, today)} Checked {fmt_day(o.checked_at.astimezone(IST).date())} from {domain(o.source_url)}.", ou,
                          ics_button(o, ou)) if live else ""
     body = plan_row + alt + (f'<section class="wrap block" aria-labelledby="h-rc"><div class="sec-head"><h2 id="h-rc">'
