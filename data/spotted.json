@@ -1,5 +1,23 @@
 [
  {
+  "id": "multiple-banks-bookmyshow-selected-credit-debit-cards",
+  "issuer": "Multiple Banks",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "Multiple Banks Selected Credit/Debit Cards: Buy 1 Get 1 Free on All Movie Tickets, minimum booking of 2 tickets",
+  "quote": "Book tickets at BookMyShow and get buy 1 get 1 free on making a payment with selected bank credit/debit cards.",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": null,
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "selected-bank-credit-debit-cards-bookmyshow",
   "issuer": "Selected Bank Credit/Debit Cards",
   "kind": "card",
@@ -247,7 +265,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-11T05:21:08+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -320,24 +338,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-03T22:17:19+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "mobiwik-wallet-bookmyshow",
-  "issuer": "Mobiwik Wallet",
-  "kind": "card",
-  "platform": "bookmyshow",
-  "headline": "Mobiwik Wallet: Flat 50% Supercash (up to Rs 50)",
-  "quote": "Movie Offer: Flat 50% Supercash(Up to 300) via Mobikwik Wallet (Checked on 2 Dec, 2026) Movie offer: Get 50% supercash when you will payment through Mobikwik wallets on Total Ticket Cost at Bookmyshow.com. (Max. cashback Rs.50). Book Now!!!",
-  "source_url": "https://www.coupondekho.co.in/category/movie-tickets-offers/",
-  "source_name": "coupondekho.co.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-02T21:05:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -481,7 +481,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-10T11:43:49+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -643,7 +643,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -896,7 +896,7 @@
   "source_date": null,
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "INOX digital platforms only; min 2 tickets in one transaction. No dates on page."
  },
  {
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T11:56:29+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
