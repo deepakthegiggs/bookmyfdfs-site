@@ -651,8 +651,9 @@ input:checked+.chip .ns{color:inherit;opacity:.8}
 .foot-legal{margin-top:var(--s-2);font-size:var(--t-xs)}
 @media (max-width:719px){.block{padding-block:var(--s-8)}}
 .o-act .wa-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.offer .o-act{flex-wrap:nowrap;justify-content:space-between}
-.offer .o-act:has(.o-terms[open]){flex-wrap:wrap}
+.offer .o-act{flex-wrap:wrap;justify-content:flex-start;column-gap:14px}
+.offer .o-act>*{flex:none}
+.o-shr{display:inline-flex;align-items:center;gap:14px;margin-left:auto;max-width:100%}
 .o-chips li.cd,.cd-pill{background:var(--accent);color:var(--ink);font-weight:700}
 .o-chips li.cd::before,.cd-pill::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:middle}
 .cd-pill{display:inline-block;margin:0 0 var(--s-2);padding:4px 12px;border-radius:var(--r-pill);font-size:var(--t-xs)}
