@@ -1,5 +1,41 @@
 [
  {
+  "id": "icici-bank-pvr-debit-and-credit-card",
+  "issuer": "ICICI Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "ICICI Bank Debit and Credit Card: Buy 1 Get 1 Free movie ticket",
+  "quote": "Use icici bank debit and credit card for movie ticket booking in Inox movies cinemas and get Buy 1 get 1 free offer.",
+  "source_url": "https://www.coupondekho.co.in/category/movie-tickets-offers/",
+  "source_name": "coupondekho.co.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": null,
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "federal-bank-pvr-selected-bank-cards",
+  "issuer": "Federal Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Federal Bank Selected Bank Cards: Buy 1 Get 1 FREE On Movie Tickets",
+  "quote": "Valid On: Axis Bank, Federal Bank & More Valid For: All Users",
+  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": null,
+  "confidence": "low",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "multiple-banks-bookmyshow-selected-credit-debit-cards",
   "issuer": "Multiple Banks",
   "kind": "card",
@@ -342,24 +378,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "payzapp-wallet-cinepolis",
-  "issuer": "Payzapp Wallet",
-  "kind": "wallet",
-  "platform": "cinepolis",
-  "headline": "Payzapp Wallet: 25% cashback (up to Rs 250)",
-  "quote": "25% cashback (up to Rs 250) using Payzapp wallet",
-  "source_url": "https://www.coupondekho.co.in/category/movie-tickets-offers/",
-  "source_name": "coupondekho.co.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-02T21:05:36+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "au-laksya-district-credit-card",
   "issuer": "AU Laksya",
   "kind": "card",
@@ -409,7 +427,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -427,7 +445,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-11T05:21:08+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -445,7 +463,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-11T12:44:38+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -589,7 +607,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-06T03:28:37+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -607,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-06T02:44:04+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +643,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-12T11:56:29+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -720,24 +738,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "pnb-bookmyshow",
-  "issuer": "PNB",
-  "kind": "card",
-  "platform": "bookmyshow",
-  "headline": "PNB: Flat ₹ 250 off quarterly",
-  "quote": "PNB | Flat ₹ 250 off quarterly | ₹ 250",
-  "source_url": "https://www.livemint.com/money/personal-finance/set-to-watch-ramayana-movie-on-diwali-weekend-check-bookmyshow-movie-ticket-offers-on-credit-debit-cards-pay-later-11794034293512.html",
-  "source_name": "livemint.com",
-  "source_kind": "news",
-  "source_date": "2026-11-07",
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-02T21:05:36+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "yes-bank-bookmyshow-elite-credit-card",
   "issuer": "Yes Bank",
   "kind": "card",
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-12T11:56:29+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-12T11:56:29+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-12T11:56:29+05:30",
+  "spotted_at": "2026-12-12T12:41:00+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
