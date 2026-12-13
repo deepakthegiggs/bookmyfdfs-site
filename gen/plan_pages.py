@@ -165,7 +165,9 @@ def checklist(offers: list, this=None, open_: bool = False, head: str = "Before 
 
 # ---------------------------------------------------------------- the deal calendar (/calendar/)
 def _short(o) -> str:
-    return f"{g.who(o)} · {g.app_name(o)}"
+    # Decision 192: a no-break space before the dot keeps "·" with the card name, so a narrow day column
+    # never starts a line with "·" (seen on the 1280 px calendar, design.md items 5 and 12).
+    return f"{g.who(o)}\u00a0· {g.app_name(o)}"
 
 
 def _pill(o, tag: str = "", cls: str = "") -> str:
