@@ -221,6 +221,13 @@ if (cells.length) {
   });
   var st = $('[data-cl-stale]');
   if (st) st.hidden = past < 7;
+  /* Decision 194: the summary above says the same 7 days as the list. The server wrote one answer per later start day. */
+  var on1 = $('.cal .cl-d:not(.cl-x)'), alt = on1 && $('template[data-cl-ans="' + on1.dataset.date + '"]'),
+    sa = $('#answer .s-a'), ol = $('.cal');
+  if (alt && sa) {
+    sa.innerHTML = alt.innerHTML;
+    if (ol) ol.setAttribute('aria-label', 'Offers by day, ' + alt.getAttribute('data-rng'));
+  }
 }
 paint();
 })();

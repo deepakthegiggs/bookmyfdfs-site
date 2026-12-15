@@ -278,10 +278,8 @@ def calendar_desc(site, rng: str, stamp, tied: list, every: list) -> str:
     return out
 
 
-def calendar_page(site, offers: list, today: date):
-    c = calendar_data(offers, today, 7 + SPARE_DAYS)
-    movie, all_days = c["movie"], c["days"]
-    days = all_days[:7]
+def _cal_answer(days: list, c: dict, movie: list):
+    """(range, answer html, tied offers) for one 7-day window of the calendar (decision 194)."""
     first, last = days[0]["date"], days[-1]["date"]
     rng = f"{g.fmt_dm(first)} to {g.fmt_dm(last)}"
     tied = sorted({o.id: o for x in days for o in x["book"] + x["show"]}.values(), key=g.home_order)
@@ -306,6 +304,20 @@ def calendar_page(site, offers: list, today: date):
                   + (f"{len(ends)} end{'s' if len(ends) == 1 else ''} in these 7 days." if ends else "No offer ends in these 7 days."))
     else:
         answer = f"<strong>{g.E(rng)}:</strong> no movie offer passes our checks right now."
+    return rng, answer, tied
+
+
+def calendar_page(site, offers: list, today: date):
+    c = calendar_data(offers, today, 7 + SPARE_DAYS)
+    movie, all_days = c["movie"], c["days"]
+    days = all_days[:7]
+    rng, answer, tied = _cal_answer(days, c, movie)
+    # Decision 194: the browser starts the 7 days on the visitor's today (decision 162), so a page built from an
+    # earlier check showed "14 Dec to 20 Dec" over a list of 15 to 21 Dec. The answer for each later start day is
+    # written into an inert <template>; plan.js swaps it in with the list, so the summary always matches the days shown.
+    alts = "".join(f'<template data-cl-ans="{w[0]["date"].isoformat()}" data-rng="{g.E(r)}">{a}</template>'
+                   for w in (all_days[i:i + 7] for i in range(1, len(all_days) - 6))
+                   for r, a, _ in [_cal_answer(w, c, movie)])
     grid = "".join(_day_cell(x, len(c["every"]), i >= 7) for i, x in enumerate(all_days))
     every = _list([(o, "", "") for o in c["every"]], 6, "cl-ul cl-list") if c["every"] else ""
     nod = _list([(o, "", "") for o in c["nodays"]], 6, "cl-ul cl-list") if c["nodays"] else ""
@@ -319,7 +331,7 @@ def calendar_page(site, offers: list, today: date):
             f'<span class="cl-k"><span class="cl-sw cl-sw-s" aria-hidden="true"></span>Show on this day: the day of the show counts.</span></p>'
             f'<ol class="cal" aria-label="Offers by day, {g.E(rng)}">{grid}</ol>'
             f'<p class="cl-stale" data-cl-stale hidden>These 7 days have passed. The plan updates after our next check. '
-            f'<a href="/">See the current offers</a>.</p></section>'
+            f'<a href="/">See the current offers</a>.</p>{alts}</section>'
             + (f'<section class="wrap block" id="every-day" aria-labelledby="h-ev"><div class="sec-head"><h2 id="h-ev">Every day</h2></div>'
                f'<p class="cl-p">Their terms say any day of the week, so the date doesn\'t matter.</p>{every}</section>'
                if every else "")
@@ -336,7 +348,7 @@ def calendar_page(site, offers: list, today: date):
             f'{checklist(offers, open_=True, head="Five checks for this weekend")}</section>'
             f'<section class="wrap block"><ul class="links"><li><a href="/">Every offer that passes our checks</a></li>'
             f'<li><a href="/how-we-check/">How we check</a></li></ul></section>')
-    key = g.facts(movie) + first.isoformat()
+    key = g.facts(movie) + days[0]["date"].isoformat()
     stamp = g.stamp_of(movie) if movie else site.now
     desc = calendar_desc(site, rng, stamp, tied, c["every"]) if movie else (
         f"Movie ticket offers for {rng}, day by day: which to book on which day, booking day vs show day, "
