@@ -2724,6 +2724,38 @@ def offer_title_cands(o: Offer, tail: str = "") -> list[str]:
     return cands + [f"{who(o)} offer{tail}", f"{sw} offer{tail}", f"{who(o)} offer"]
 
 
+def offer_desc(o: Offer, name: str, today: date) -> str:
+    """The offer page's snippet (decision 195): short whole sentences in the order a searcher decides by, so the
+    160-character meta description keeps what the title doesn't say: the condition that trips people up, how often,
+    which days, the end date and the check date. Before, it repeated the title and spent its room on "<card> only".
+    The cards' scope stays when the terms don't list the cards or cover all of them (never wider than the terms).
+    Every word comes from the offer's own fields, as on the page's answer and receipt."""
+    ct = cap_tail(o).strip()
+    out = [f"{name}, {ct}." if ct else f"{name}."]
+    if o.category != "membership" and o.variants_scope == "unstated":
+        out.append("The terms don't list which cards.")   # the name already says "Select …"
+    elif o.category != "membership" and o.variants_scope == "all":
+        out.append(full_stop(cards_text(o)))
+    keys = sorted(day_keys(o), key=DAY_IDX.get)
+    if o.day_basis == "booking" and len(keys) == 1:
+        g, days = f"Book on a {DAY[keys[0]]}", ""
+    else:
+        g = (gate(o, today) or "").rstrip(".")
+        days = "any day" if "any" in o.days else (join_and([f"{DAY[k]}s" for k in keys]) if keys else "")
+    bits = [b for b in (g, times(o.monthly_limit).lower() if o.monthly_limit else "", days) if b]
+    if bits:
+        s = ", ".join(bits)
+        out.append(s[0].upper() + s[1:] + ".")
+    if o.valid_to:
+        out.append(f"Valid until {fmt_day(o.valid_to)}.")
+    elif o.valid_from and o.valid_from > today:
+        out.append(f"From {fmt_day(o.valid_from)}.")
+    out.append(f"Checked against the official terms on {fmt_day(o.checked_at.astimezone(IST).date())}.")
+    if not o.valid_to:
+        out.append("No end date stated in the terms.")
+    return " ".join(out)
+
+
 def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, status: str = "current",
                ended_on: str | None = None) -> Page:
     """status: current | needs_recheck (live, indexed) or expired | withdrawn (history: noindex, no Offer markup)."""
@@ -2789,7 +2821,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     # (withdrawn: a moved or unreadable page) hasn't been shown to have ended, so its title says what we know
     tail = "" if live else " (ended)" if status == "expired" else " (no longer shown)"
     title = fit_title(offer_title_cands(o, tail))
-    desc = (f"{name}, {cap(o)}. {cards_text(o)}. {validity_text(o)}. The exact terms, checked {fmt_day(o.checked_at.astimezone(IST).date())}."
+    desc = (offer_desc(o, name, today)
             if live else f"Record of a {'movie' if o.is_movie else 'live event'} ticket offer that is no longer shown: {name}, {cap(o)}.")
     key = facts([o]) + json.dumps(hist, sort_keys=True) + status
     og = og_offer(o) if live else None
