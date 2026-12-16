@@ -1,5 +1,23 @@
 [
  {
+  "id": "kotak-bank-pvr-eligible-pvr-credit-cards",
+  "issuer": "Kotak Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Kotak Bank Eligible PVR credit cards: Buy 2 eligible Luxe or Insignia movie tickets and save up to Rs 750",
+  "quote": "Buy 2 eligible Luxe or Insignia movie tickets and save up to Rs 750 using eligible Kotak PVR credit cards at PVR INOX",
+  "source_url": "https://offerraja.com/pvr/pvr-deals-buy-1-get-1-free-with-kotak-cards/",
+  "source_name": "offerraja.com",
+  "source_kind": "aggregator",
+  "source_date": "2026-12-12",
+  "valid_to": null,
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-12-16T12:36:39+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "phonepe-pvr",
   "issuer": "PhonePe",
   "kind": "upi",
@@ -558,24 +576,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "hdfc-bank-cinepolis-times-card-cinepolis25",
-  "issuer": "HDFC Bank",
-  "kind": "card",
-  "platform": "cinepolis",
-  "headline": "HDFC Bank Times Card: Flat 25% OFF on movie tickets",
-  "quote": "Flat 25% OFF CINEPOLIS25",
-  "source_url": "https://www.grabon.in/cinepolis-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": "CINEPOLIS25",
-  "confidence": "medium",
-  "spotted_at": "2026-12-04T18:19:40+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "slice-cinepolis-upi",
   "issuer": "Slice",
   "kind": "upi",
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-14T10:44:55+05:30",
+  "spotted_at": "2026-12-16T12:36:39+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-14T10:44:55+05:30",
+  "spotted_at": "2026-12-16T12:36:39+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-14T10:44:55+05:30",
+  "spotted_at": "2026-12-16T12:36:39+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
