@@ -18,7 +18,7 @@
   "noindex": false
  },
  "/bank/au/": {
-  "hash": "6d58a7415a47a429",
+  "hash": "3f272be2d4bccbe6",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:26:04+05:30",
   "noindex": false
@@ -36,7 +36,7 @@
   "noindex": false
  },
  "/bank/axis/": {
-  "hash": "c082d04ff3b3a454",
+  "hash": "06ca78f30b8f2f2f",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:21:46+05:30",
   "noindex": false
@@ -54,55 +54,55 @@
   "noindex": false
  },
  "/bank/bandhan/": {
-  "hash": "b617ff4dc0953790",
+  "hash": "fa7cc4858889baae",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:24:12+05:30",
   "noindex": false
  },
  "/bank/dbs/": {
-  "hash": "4f292e86652e3434",
+  "hash": "e30d86058775a848",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:23:33+05:30",
   "noindex": false
  },
  "/bank/hdfc-bank/": {
-  "hash": "afb3945edbb8b79d",
+  "hash": "42f277b37760ac6e",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:26:37+05:30",
   "noindex": false
  },
  "/bank/hsbc/": {
-  "hash": "da766cd2a205a869",
+  "hash": "5472c8a10dc853cd",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:20:48+05:30",
   "noindex": false
  },
  "/bank/icici/": {
-  "hash": "44d2c46144e16ace",
+  "hash": "3726cae05f622bf5",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:26:47+05:30",
   "noindex": false
  },
  "/bank/idfc-first/": {
-  "hash": "345cf40c9afef245",
+  "hash": "137754324383dc5f",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:23:13+05:30",
   "noindex": false
  },
  "/bank/indusind/": {
-  "hash": "7d508876f52e7d5d",
+  "hash": "ebb492563672a7f5",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:21:36+05:30",
   "noindex": false
  },
  "/bank/rbl-bank/": {
-  "hash": "e12824c0e92a63a5",
+  "hash": "b8b10384623bc9ce",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:25:43+05:30",
   "noindex": false
  },
  "/bank/sbi-card/": {
-  "hash": "1d42d8f5478fc202",
+  "hash": "d75f93acfcdf0c7b",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:34:11+05:30",
   "noindex": false
@@ -783,6 +783,72 @@
   "hash": "ce026ac3a93ec02f",
   "lastmod": "2026-12-16",
   "modified": "2026-12-16T14:20:48+05:30",
+  "noindex": false
+ },
+ "/screens/": {
+  "hash": "174263be63f21401",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/ahmedabad/": {
+  "hash": "e78f43bf054e592d",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/bengaluru/": {
+  "hash": "ae3805d1112810cb",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/chennai/": {
+  "hash": "bb6b3797b33c157e",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/delhi-ncr/": {
+  "hash": "653beb6d93183ddb",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/hyderabad/": {
+  "hash": "e563ddba5cf827cd",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/kochi/": {
+  "hash": "fa2b0dc191f3fef1",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/kolkata/": {
+  "hash": "9564dfd208d409f3",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/lucknow/": {
+  "hash": "a7347651a5aec1e6",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/mumbai/": {
+  "hash": "f5aab1bdf325c0af",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
+  "noindex": false
+ },
+ "/screens/pune/": {
+  "hash": "06315f9fb4f19373",
+  "lastmod": "2026-12-16",
+  "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/spotted/": {
