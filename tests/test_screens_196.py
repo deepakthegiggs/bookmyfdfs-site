@@ -1,9 +1,11 @@
 """Decision 196 (7 Dec 2026): premium screens by city under /screens/, from data/screens.json. Every screen names the
 report that says the cinema has the format; no booking app or chain site is ever a source; the pages are in the
 sitemap, llms.txt and search, and linked from the footer and the bank/app pages."""
+import gzip
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -134,6 +136,59 @@ class Pages(Base):
         self.assertIn('href="/screens/"', (self.out / "index.html").read_text())
         bank = next(p for p in self.r["pages"] if p.startswith("/bank/") and p.count("/") == 3)
         self.assertIn("IMAX and premium screens by city", self.page(bank))
+
+    # India first, made personal (16 Dec 2026)
+    def test_city_page_remembers_the_city(self):
+        t = self.page(S.path("pune"))
+        self.assertIn("fdfs.city.v1", t)
+        self.assertIn('data-mycity="pune"', t)
+        hub = self.page(S.HUB)
+        self.assertIn('data-city="pune"', hub)
+        self.assertIn("fdfs.city.v1", hub)
+
+    def test_offers_follow_saved_cards(self):
+        t = self.page(S.path("mumbai"))
+        self.assertIn("data-offers", t)
+        self.assertIn("fdfs.cards.v1", t)
+        self.assertIn(S.CARDS_JSON, t)
+        self.assertLessEqual(t.count("<li data-cap="), 6)   # the page itself lists the three biggest caps per app
+        rows = json.loads((self.out / S.CARDS_JSON.strip("/")).read_text())
+        self.assertGreaterEqual(len(rows), t.count("<li data-cap="))
+        for r in rows:
+            self.assertGreater(r["c"], 0)
+            self.assertTrue(r["u"].startswith("/offer/") and r["w"] and r["t"].startswith(": "))
+            self.assertTrue(all(p.startswith(r["b"] + ":") for p in r["p"]), r)
+            self.assertNotRegex(r["w"] + r["t"], g.BANNED)
+
+    def test_page_script_budget_and_privacy(self):
+        js = S.page_js()
+        self.assertLessEqual(len(gzip.compress(js.encode())), 1024)
+        self.assertNotRegex(js, r"XMLHttpRequest|sendBeacon|WebSocket|document\.cookie|location\.(href|search)\s*=")
+        self.assertEqual(re.findall(r"fetch\('([^']+)'", js), [S.CARDS_JSON])   # its own file, same site, nothing sent
+        for m in re.finditer(r"localStorage\.\w+", js):
+            self.assertGreater(js[:m.start()].rfind("try{"), js[:m.start()].rfind("}catch"))
+        if shutil.which("node"):
+            f = self._tmp / "screens.js"
+            f.write_text(js + "\n" + S.HUB_JS)
+            r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_language_line_per_city(self):
+        self.assertIn("In Tamil, only Avengers: Doomsday is out", self.page(S.path("chennai")))
+        self.assertIn("In Telugu, only Avengers: Doomsday is out", self.page(S.path("hyderabad")))
+        self.assertIn("Both films have Hindi shows.", self.page(S.path("delhi-ncr")))
+        self.assertIn("We found no report of a Bengali version", self.page(S.path("kolkata")))
+
+    def test_footer_link_follows_the_saved_city(self):
+        t = (self.out / "index.html").read_text()
+        self.assertIn('data-scr="IMAX and premium screens in "', t)
+        self.assertIn("a[data-scr]", t)
+
+    def test_regional_sources_back_their_screens(self):
+        names = {k: DATA["sources"][k]["name"] for k in ("s72", "s73", "s74", "s75")}
+        self.assertEqual(set(names.values()) >= {"Telangana Today", "Deccan Herald"}, True)
+        used = {k for r in DATA["screens"] for k in r["src"]}
+        self.assertTrue(set(names) <= used)
 
 
 if __name__ == "__main__":

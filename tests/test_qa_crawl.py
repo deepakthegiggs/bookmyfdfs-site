@@ -206,7 +206,7 @@ class QACrawl(unittest.TestCase):
             if rel.startswith("v2/"):
                 continue   # decision 171: v2 pages load v2.css, not site.css; test_v2_171 caps them with their own CSS
             # P3 (decision 156): plan.js has its own cap in test_plan_p3, like home.js
-            total = len(gzip.compress(t.replace(js, "").replace(g.PLAN.plan_js(), "").encode("utf-8"))) + css
+            total = len(gzip.compress(t.replace(js, "").replace(g.PLAN.plan_js(), "").replace(g.SCREENS.page_js(), "").encode("utf-8"))) + css
             cap = 26 * 1024 if rel == "index.html" else KNOWN_OVER_20KB.get(rel, 20 * 1024)
             # 26 Nov (lead): list pages grow with the offers they list (a 26-offer live run put the BookMyShow hub at
             # ~24.7 KB). Home, the app hubs and bank pages get their flat cap plus 512 B per listed offer beyond 4 (8 until 27 Nov); every other page keeps
@@ -219,6 +219,11 @@ class QACrawl(unittest.TestCase):
                 # 27 Nov (00:35 IST run, 34 offers): Axis went from 2 to 6 checked offers and its page reached 21.3 KB,
                 # so the publish stopped. The allowance now starts after 4 listed offers, not 8; still ~one card each.
                 cap += 512 * max(0, listed - 4) + 256 * spotted
+            # 16 Dec 2026 (decision 196, India-first rework): a /screens/ city page lists cinemas (a table row each, plus the
+            # Infinity Vision list), and Bengaluru and Delhi NCR list 24-26. Like the list pages above, it gets 64 B gzip per cinema
+            # beyond 12, about one row; the page's own script has its own cap in test_screens_196.
+            if rel.startswith("screens/") and rel.count("/") == 2:
+                cap += 64 * max(0, len(re.findall(r"<tr><td", t)) + t.count("</li>", t.find('class="scr-iv"'), t.find("</ul>", t.find('class="scr-iv"'))) - 12)
             if rel == "calendar/index.html":
                 # 27 Nov (34 offers): the calendar names every offer once in its month grid (one short line each), and
                 # reached 20.3 KB. It gets 64 B gzip per listed offer beyond 8, a line's worth, not a card's.

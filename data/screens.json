@@ -1,7 +1,7 @@
 {
  "_about": "Premium screens in India (decision 196). Each row names one cinema's premium screen format and the published report(s) that name it (src -> sources). checked_on is when FDFS last read those reports. We never read booking apps or cinema chains' sites. Quotes from the reports are kept outside the repo (agent notes); the pages link each report.",
- "checked_on": "2026-12-08",
- "checked_at": "2026-12-08T09:15:00+05:30",
+ "checked_on": "2026-12-16",
+ "checked_at": "2026-12-16T22:45:00+05:30",
  "screens": [
   {
    "cinema": "pvr-palladium-ahmedabad",
@@ -166,7 +166,8 @@
    "opens_on": null,
    "note": null,
    "src": [
-    "s3"
+    "s3",
+    "s75"
    ]
   },
   {
@@ -571,7 +572,9 @@
    "opens_on": null,
    "note": null,
    "src": [
-    "s22"
+    "s22",
+    "s72",
+    "s73"
    ]
   },
   {
@@ -1126,7 +1129,8 @@
    "opens_on": null,
    "note": null,
    "src": [
-    "s19"
+    "s19",
+    "s74"
    ]
   },
   {
@@ -1331,6 +1335,10 @@
     ],
     "midnight": [
      "s62"
+    ],
+    "languages": [
+     "s58",
+     "s59"
     ]
    },
    "conflict": {
@@ -1354,15 +1362,22 @@
     "imax": [
      "s62",
      "s61"
+    ],
+    "languages": [
+     "s71"
     ]
    },
    "conflict": {
-    "text": "Warner Bros. India announced 18 Dec, in English and Hindi, as reported by 9to5Marvel on 27 Nov; Bollywood Hungama gave 17 Dec on 22 Nov. Both give paid previews from 16 Dec.",
+    "text": "The 18 Dec date is Warner Bros. India's, as reported by 9to5Marvel; Bollywood Hungama gave 17 Dec on 22 Nov.",
     "src": [
      "s71",
      "s62"
     ]
-   }
+   },
+   "languages": [
+    "English",
+    "Hindi"
+   ]
   }
  ],
  "infinity_vision": {
@@ -1967,6 +1982,30 @@
    "name": "9to5Marvel",
    "url": "https://www.9to5marvel.com/dune-part-three-india-booking-previews-16-december/",
    "date": "2026-11-27",
+   "kind": "press"
+  },
+  "s72": {
+   "name": "Telangana Today",
+   "url": "https://telanganatoday.com/hyderabad-gets-indias-largest-dolby-cinema-screen-with-launch-of-allu-cinemas",
+   "date": "2026-03-13",
+   "kind": "press"
+  },
+  "s73": {
+   "name": "Siasat Daily",
+   "url": "https://www.siasat.com/indias-largest-dolby-cinema-arrives-in-hyderabad-4-key-updates-3433678/",
+   "date": "2026-03-12",
+   "kind": "press"
+  },
+  "s74": {
+   "name": "The Bridge Chronicle",
+   "url": "https://www.thebridgechronicle.com/amp/story/pune/pune-india-first-dolby-cinema-launch",
+   "date": "2025-07-07",
+   "kind": "press"
+  },
+  "s75": {
+   "name": "Deccan Herald",
+   "url": "https://www.deccanherald.com/content/289672/an-ultimate-cinematic-experience.html",
+   "date": "2012-11-02",
    "kind": "press"
   }
  }

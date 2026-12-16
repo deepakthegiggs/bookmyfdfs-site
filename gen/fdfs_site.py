@@ -778,7 +778,7 @@ class Site:
             ("/how-we-check/", "How we check"), ("/about/", "About"), ("/corrections/", "Corrections"),
             ("/disclosures/", "Disclosures"), ("/offers.json", "Open data"), ("/agents/", "For agents")))
         guide_links = (f'<a href="{self.guide}">How card offers work</a>' if self.guide else "") + \
-            ('<a href="/screens/">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
+            ('<a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.days)
         return f'''<!doctype html>
 <html lang="en-IN">
@@ -933,7 +933,7 @@ TAIL_JS = ("(function(){var d=document.documentElement,b=document.querySelector(
            "M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');"
            "document.querySelectorAll('[data-end]').forEach(function(e){var x=new Date(e.dataset.end),n=Math.round(x/864e5)-T,"
            "y=new Date(T*864e5).getUTCFullYear(),s=x.getUTCDate()+' '+M[x.getUTCMonth()]+(x.getUTCFullYear()!=y?' '+x.getUTCFullYear():'');"
-           "e.classList.toggle('cd',n>=0&&n<8);e.classList.toggle('cd0',n==0);e.textContent=n<0?'Ended '+s:n==0?'Last day \u00b7 '+s:n<8?'Ends in '+n+' day'+(n>1?'s':'')+' \u00b7 '+s:'Ends '+s})})();")
+           "e.classList.toggle('cd',n>=0&&n<8);e.classList.toggle('cd0',n==0);e.textContent=n<0?'Ended '+s:n==0?'Last day \u00b7 '+s:n<8?'Ends in '+n+' day'+(n>1?'s':'')+' \u00b7 '+s:'Ends '+s});try{var c=JSON.parse(localStorage.getItem('fdfs.city.v1'));if(/^[a-z-]{2,20}$/.test(c.s))document.querySelectorAll('a[data-scr]').forEach(function(a){a.href='/screens/'+c.s+'/';a.textContent=a.dataset.scr+c.n})}catch(e){}})();")
 
 
 # decision 164: offer pages only. Add to calendar: an all-day .ics made in the browser (nothing is sent anywhere)
@@ -1930,7 +1930,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     related = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if s != slug) + \
         "".join(f'<li><a href="{pth}">{E(n)} offers</a></li>' for pth, n in site.apps) + \
         "".join(f'<li><a href="/bank/{slug}/{APPS[k][0]}/">{E(short)} on {E(APPS[k][1])}</a></li>' for k in site.bank_apps.get(slug, [])) + \
-        ('<li><a href="/screens/">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
+        ('<li><a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     share_t = (f"{name} movie offers: " + "; ".join(f"{who(o)} on {where(o).split(' · ')[0]}, {what(o)} {cap(o)}"
                                                     + day_rule(o).replace("when you book", "book") for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
@@ -2116,7 +2116,7 @@ def related_links(site: "Site", skip: str = "") -> str:
     banks = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if f"/bank/{s}/" != skip)
     more = (f'<li><a href="{site.week}">This week</a></li>' if site.week and site.week != skip else "") + \
         '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>' + \
-        ('<li><a href="/screens/">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
+        ('<li><a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     return ('<section class="wrap block" aria-labelledby="h-rel"><div class="sec-head"><h2 id="h-rel">More offers</h2></div>'
             f'<ul class="links">{apps}{banks}{more}</ul></section>')
 
@@ -3821,6 +3821,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
         encoding="utf-8")
     (out / "llms-full.txt").write_text(llms_full(base, offers, now), encoding="utf-8")
     # decision 170: the header search index and the MCP server agents download
+    if getattr(site, "screens", None) and (out / "screens").is_dir():   # 16 Dec: the screen pages' card offers (My cards)
+        (out / "screens/cards.json").write_text(SCREENS.cards_json(offers, today), encoding="utf-8")
     (out / "search.json").write_text(json.dumps(search_index(site, offers, pages), ensure_ascii=False, separators=(",", ":")) + "\n",
                                      encoding="utf-8")
     (out / MCP_PATH.strip("/")).parent.mkdir(parents=True, exist_ok=True)

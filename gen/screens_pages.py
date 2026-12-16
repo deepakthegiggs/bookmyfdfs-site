@@ -12,6 +12,8 @@ Rules, same as the offers:
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from collections import OrderedDict
 from datetime import date, datetime
 from pathlib import Path
@@ -54,7 +56,8 @@ CSS = (".scr-cities{list-style:none;padding:0;display:grid;gap:8px;grid-template
        ".scr-seat{max-width:340px;width:100%;height:auto;color:var(--text)}"
        ".scr-calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scr-calc input{min-height:44px;width:8em;"
        "padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}"
-       ".scr-pay{font-weight:600}")
+       ".scr-pay{font-weight:600}.scr-cities .mine a{border-color:var(--accent-line)}.scr-cities em{display:block;"
+       "font-style:normal;font-size:var(--t-xs);color:var(--accent-text)}.scr-mine{font-weight:600}")
 
 SEAT_SVG = ('<svg class="scr-seat" viewBox="0 0 320 210" role="img" aria-labelledby="seat-t">'
             '<title id="seat-t">A general guide: the middle rows, near the centre line, are shaded. Rows near the screen '
@@ -67,10 +70,54 @@ SEAT_SVG = ('<svg class="scr-seat" viewBox="0 0 320 210" role="img" aria-labelle
             '<rect x="37" y="44" width="240" height="160" fill="url(#seat-p)"/>'
             '<path d="M160 40V206" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/></svg>')
 
+# The city's own language (its state's official language), for the "which version" line. India-first (decision 196,
+# owner 16 Dec: "personalised and deeply embedded into our experience").
+CITY_LANG = {"mumbai": "Marathi", "delhi-ncr": "Hindi", "bengaluru": "Kannada", "hyderabad": "Telugu", "chennai": "Tamil",
+             "kolkata": "Bengali", "pune": "Marathi", "kochi": "Malayalam", "lucknow": "Hindi", "ahmedabad": "Gujarati"}
+
 CALC_JS = ("(function(){var f=document.getElementById('scr-p');if(!f)return;function run(){var p=parseInt(f.value,10);"
            "document.querySelectorAll('[data-cap]').forEach(function(e){var c=+e.getAttribute('data-cap'),o=e.querySelector('.scr-pay');"
            "if(!(p>0)){o.textContent='';return}var cov=Math.min(p,c);o.textContent=' You pay ₹'+(2*p-cov).toLocaleString('en-IN')+"
            "' for two (the offer covers ₹'+cov.toLocaleString('en-IN')+').'})}f.addEventListener('input',run);run()})();")
+
+
+# Personal, on this device only (decision 196): the city page remembers the visitor's city (fdfs.city.v1) so the hub and
+# every page's footer lead with it; and the card offers follow "My cards" (fdfs.cards.v1, the home page's own list of
+# card IDs). Nothing is sent anywhere, nothing goes in a URL.
+def personal_js() -> str:
+    """One script for every city page (so, like plan.js, it has its own budget): the page names its city on the offers
+    section's data-mycity / data-mycname."""
+    keep = ("var x=document.querySelector('[data-offers]');if(!x)return;"
+            "try{if(x.dataset.mycity)localStorage.setItem('fdfs.city.v1',JSON.stringify({s:x.dataset.mycity,n:x.dataset.mycname}))}catch(e){}")
+    # With cards saved, it reads /screens/cards.json (one small file for every city: offers are national) and lists the
+    # offers those cards can use, matched like the home page's My cards: a product on the offer's list, the bank alone
+    # ("not sure which card"), or any card of that bank when the terms don't list products.
+    return ("(function(){" + keep +
+            "var W=[],m=x.querySelector('.scr-mine');if(!m)return;"
+            "try{W=JSON.parse(localStorage.getItem('fdfs.cards.v1')||'[]')}catch(e){}"
+            "W=(Array.isArray(W)?W:[]).filter(function(w){return typeof w==='string'});if(!W.length){m.hidden=false;return}"
+            "fetch('" + CARDS_JSON + "').then(function(r){return r.json()}).then(function(R){"
+            "var M=R.filter(function(o){var P=W.filter(function(w){return w===o.b||w.indexOf(o.b+':')===0});"
+            "return P.length&&(!o.p.length||P.some(function(w){return w===o.b||o.p.indexOf(w)>=0}))});"
+            "if(!M.length){m.textContent='None of your saved cards has a buy-one-get-one offer we have checked right now. "
+            "These have the biggest caps.';m.hidden=false;return}"
+            "var u=x.querySelector('ul');u.textContent='';M.forEach(function(o){var l=document.createElement('li'),a=document.createElement('a'),"
+            "y=document.createElement('span');l.setAttribute('data-cap',o.c);a.href=o.u;a.textContent=o.w;y.className='scr-pay';"
+            "l.appendChild(a);l.appendChild(document.createTextNode(o.t));l.appendChild(y);u.appendChild(l)});"
+            "m.textContent='Showing the offers for your saved cards on this device. Check yours is the card the offer names.';"
+            "m.hidden=false;var f=document.getElementById('scr-p');if(f)f.dispatchEvent(new Event('input'))}).catch(function(){})})();")
+
+
+def page_js() -> str:
+    """The city pages' script (the two-ticket sum, the saved city, the saved cards' offers): excluded from the page-weight
+    tests like plan.js, and capped on its own in test_screens_196."""
+    return CALC_JS + personal_js()
+
+
+HUB_JS = ("(function(){var c;try{c=JSON.parse(localStorage.getItem('fdfs.city.v1')||'null')}catch(e){}"
+          "if(!c||!/^[a-z-]{2,20}$/.test(c.s))return;var a=document.querySelector('[data-city=\"'+c.s+'\"]');if(!a)return;"
+          "var u=a.parentNode;u.insertBefore(a,u.firstChild);a.classList.add('mine');var t=document.createElement('em');"
+          "t.textContent='Your city';a.querySelector('a').appendChild(t)})();")
 
 
 def load(root: Path) -> dict | None:
@@ -146,9 +193,28 @@ def release_line(d: dict) -> str:
     dd, du = film(d, "doomsday"), film(d, "dune3")
     return (f'<p><strong>Avengers: Doomsday</strong> opens in India on {dm(dd["india_release"])} in '
             f'{", ".join(dd["languages"][:-1])} and {dd["languages"][-1]} ({cite(d, dd["src"]["release"][:2])}). '
-            f'<strong>Dune: Part Three</strong> opens on {dm(du["india_release"])}, with paid previews from 5 pm on '
+            f'<strong>Dune: Part Three</strong> opens on {dm(du["india_release"])}'
+            + (f' in {", ".join(du["languages"][:-1])} and {du["languages"][-1]}' if len(du.get("languages") or []) > 1 else "")
+            + f', with paid previews from 5 pm on '
             f'{dm(du["previews"])} ({cite(d, du["src"]["release"])}). {g.E(du["conflict"]["text"])} '
             f'({cite(d, du["conflict"]["src"])})</p>')
+
+
+def lang_line(d: dict, slug: str) -> str:
+    """Which version to look for in this city: the city's own language against each film's reported languages (the
+    release line just above names every language, with its reports)."""
+    lang = CITY_LANG.get(slug)
+    dd, du = film(d, "doomsday"), film(d, "dune3")
+    if not lang or not du.get("languages"):
+        return ""
+    has = [f["title"] for f in (dd, du) if lang in f["languages"]]
+    if len(has) == 2:
+        t = f"Both films have {lang} shows."
+    elif has:
+        t = f"In {lang}, only {has[0]} is out: look for the {lang} show on your app."
+    else:
+        t = f"We found no report of a {lang} version of either film."
+    return f'<p>{g.E(t)}</p>'
 
 
 def no_imax_line(d: dict) -> str:
@@ -229,27 +295,58 @@ def seat_block(d: dict, full: bool) -> str:
             + '</div></section>')
 
 
-def offers_block(site, offers: list, today: date) -> str:
-    """The checked buy-one-get-one offers with the biggest caps on each app, and what two tickets cost after the cap."""
-    E = g.E
-    lines = []
+CARDS_JSON = "/screens/cards.json"
+
+
+def _slug(v: str) -> str:
+    """home.js slug(): a card product's ID part, so IDs saved by My cards match."""
+    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", str(v).lower())).strip("-")
+
+
+def bogo_rows(offers: list, today: date) -> list:
+    """Every checked movie buy-one-get-one offer with a cap, per app, biggest cap first: the rows behind the
+    'Two tickets' list (cards.json). b is the bank key, p the exact card products when the terms list them."""
+    out = []
     for k, app in (("bms", "BookMyShow"), ("district", "District")):
         b = sorted([o for o in offers if o.is_movie and o.kind == "bogo" and o.platform == k and g.cap_num(o) > 0],
-                   key=lambda o: (-g.cap_num(o), o.id))[:3]
-        for o in b:
+                   key=lambda o: (-g.cap_num(o), o.id))
+        for i, o in enumerate(b):
             gt = g.gate_short(o, today)
-            lines.append(f'<li data-cap="{g.cap_num(o)}"><a href="{g.offer_path(o.id)}">{E(g.who(o))} on {app}</a>: '
-                         f'{E(g.what(o))}, {E(g.cap(o))}' + (f" ({E(gt)})" if gt else "") + '.<span class="scr-pay"></span></li>')
+            bank = g.bank_id(o.issuer) if o.is_bank else "none"
+            prods = []
+            if o.raw.get("card_products"):
+                for pr in o.raw["card_products"]:
+                    prods += [pr.get("id")] + list(pr.get("aliases") or [])
+            elif o.variants_scope == "listed":
+                prods = [f"{bank}:{_slug(g.clean_variant(o.issuer, v))}" for v in (o.raw.get("card_variants") or [])]
+            out.append({"u": g.offer_path(o.id), "b": bank, "p": [x for x in prods if x], "c": g.cap_num(o), "top": i < 3,
+                        "w": f"{g.who(o)} on {app}",
+                        "t": f": {g.what(o)}, {g.cap(o)}" + (f" ({gt})" if gt else "") + "."})
+    return out
+
+
+def cards_json(offers: list, today: date) -> str:
+    rows = [{k: v for k, v in r.items() if k != "top"} for r in bogo_rows(offers, today)]
+    return json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def offers_block(site, offers: list, today: date) -> str:
+    """The checked buy-one-get-one offers and what two tickets cost after the cap. The page shows the three biggest caps
+    on each app; with "My cards" saved on this device the script swaps in the offers those cards can use."""
+    E = g.E
+    lines = [f'<li data-cap="{r["c"]}"><a href="{r["u"]}">{E(r["w"])}</a>{E(r["t"])}<span class="scr-pay"></span></li>'
+             for r in bogo_rows(offers, today) if r["top"]]
     if not lines:
         return ""
-    return (f'<section class="wrap block" aria-labelledby="h-two"><div class="sec-head"><h2 id="h-two">Two tickets with a '
+    return (f'<section class="wrap block" aria-labelledby="h-two" data-offers><div class="sec-head"><h2 id="h-two">Two tickets with a '
             f'card offer</h2><a class="more" href="/best-card-for-movie-tickets/">Best card for movie tickets</a></div>'
             f'<div class="prose"><p>Buy-one-get-one card offers cap the free ticket. If a ticket costs more than the cap, you '
             f'pay the difference. Type your ticket price to see what two cost with each offer.</p>'
             f'<p class="scr-calc"><label for="scr-p">Price of one ticket, ₹</label><input id="scr-p" type="number" '
-            f'inputmode="numeric" min="1" max="5000" step="1"></p><ul>{"".join(lines)}</ul>'
-            f'<p class="scr-src">The offers with the biggest caps on each app, from our checked list. Read the terms on the '
-            f'offer\'s page: days, monthly limits and minimums apply, and the app shows the final price.</p></div></section>')
+            f'inputmode="numeric" min="1" max="5000" step="1"></p>'
+            f'<p class="scr-mine" hidden>Save your cards in <a href="/">My cards</a> to see the offers you can use.</p><ul>{"".join(lines)}</ul>'
+            f'<p class="scr-src">From our checked list. Read the terms on the offer\'s page: days, monthly limits and minimums '
+            f'apply, and the app shows the final price.</p></div></section>')
 
 
 def method_block(d: dict, stamp: datetime) -> str:
@@ -296,7 +393,7 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     stamp = stamp_of(d)
     # the answer: which screens for which film, in one breath
     if im:
-        a1 = (f'<strong>For Dune: Part Three, {E(phrase)} {"has" if len(im) == 1 else "have"} {len(im)} IMAX '
+        a1 = (f'<strong>For Dune: Part Three, {E(phrase)} {"have" if " and " in phrase else "has"} {len(im)} IMAX '
               f'screen{"s" if len(im) != 1 else ""}</strong>' + (f', {len(laser)} with laser' if laser and len(im) > 1 else
                                                                  ", with laser" if laser else "") + ".")
     elif up:
@@ -326,7 +423,7 @@ def city_page(site, d: dict, spec, offers: list, today: date):
             f'</h2></div>' + (imax_table(d, im + up, multi) if im or up else
                               f'<div class="prose"><p>We found no report of an IMAX screen in {E(phrase)}.</p></div>')
             + ('<div class="prose">' + "".join(f'<p>{E(r["name"])}: {E(r["note"] or "")} ({cite(d, r["src"])})</p>' for r in closed)
-               + release_line(d) + "</div></section>"))
+               + release_line(d) + lang_line(d, slug) + "</div></section>"))
     body += iv_block(d, slug, cities, cname)
     if other:
         body += (f'<section class="wrap block" aria-labelledby="h-oth"><div class="sec-head"><h2 id="h-oth">Other premium screens'
@@ -334,7 +431,9 @@ def city_page(site, d: dict, spec, offers: list, today: date):
                  f'<div class="prose"><p class="scr-src">These cinemas have the format. Whether a film plays in it is up to the '
                  f'cinema: check the show on your app.</p></div></section>')
     body += seat_block(d, full=False)
-    body += offers_block(site, offers, today)
+    ob = offers_block(site, offers, today)
+    body += ob.replace(' data-offers>', f' data-offers data-mycity="{slug}" data-mycname="{E(cname)}">', 1) if ob else \
+        f'<div hidden data-offers data-mycity="{slug}" data-mycname="{E(cname)}"></div>'
     body += method_block(d, stamp)
     body += (f'<section class="wrap block" aria-labelledby="h-more"><div class="sec-head"><h2 id="h-more">Other cities</h2>'
              f'<a class="more" href="{HUB}">All of India</a></div><ul class="links">{other_cities(slug)}</ul></section>')
@@ -343,7 +442,7 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     return g.Page(path(slug), title, desc, f"IMAX and premium screens in {E(cname)}", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB), (cname, path(slug))], "Checked", stamp, key,
                   hero='<p class="eyebrow">Doomsday and Dune: Part Three · release week</p>', css=CSS, extra_ld=ld,
-                  js=CALC_JS)
+                  js=page_js())
 
 
 def hub_page(site, d: dict, offers: list, today: date):
@@ -361,7 +460,7 @@ def hub_page(site, d: dict, offers: list, today: date):
         u = [r for r in rows if r["format"] == "imax" and r["status"] == "upcoming"]
         lead = f"{a} IMAX" if a or not u else f"IMAX from {dm(u[0]['opens_on'])}"
         bits = [lead] + ([f"{c} Infinity Vision"] if c else []) + ([f"{b} other"] if b else [])
-        grid.append(f'<li><a href="{path(slug)}"><b>{E(cname)}</b><span>{", ".join(bits)}</span></a></li>')
+        grid.append(f'<li data-city="{slug}"><a href="{path(slug)}"><b>{E(cname)}</b><span>{", ".join(bits)}</span></a></li>')
     covered = {c for _, _, cs, _ in CITIES for c in cs}
     rest = [r for r in d["screens"] if r["city"] not in covered and r["status"] in ("open", "reported", "upcoming")]
     dd = film(d, "doomsday")
@@ -402,7 +501,8 @@ def hub_page(site, d: dict, offers: list, today: date):
     return g.Page(HUB, title, desc, "Premium screens for Doomsday and Dune: Part Three", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB)], "Checked", stamp,
                   json.dumps([d["screens"], d["films"], d["infinity_vision"]], sort_keys=True),
-                  hero='<p class="eyebrow">Release week · India</p>', css=CSS, extra_ld=ld)
+                  hero='<p class="eyebrow">Release week · India</p>', css=CSS, extra_ld=ld,
+                  js=HUB_JS)
 
 
 def pages(site, d: dict | None, offers: list, today: date) -> list:

@@ -209,7 +209,7 @@ class Budget(Base):
         css = len(gzip.compress((out / "assets/site.css").read_bytes()))
         for p in out.rglob("*.html"):
             # P3 (decision 156): plan.js (Saved, Sort, the calendar's today label) has its own cap in test_plan_p3
-            page = p.read_text(encoding="utf-8").replace(g.home_js(), "").replace(g.PLAN.plan_js(), "")
+            page = p.read_text(encoding="utf-8").replace(g.home_js(), "").replace(g.PLAN.plan_js(), "").replace(g.SCREENS.page_js(), "")
             total = len(gzip.compress(page.encode("utf-8"))) + css
             # Home only: 20 -> 21 KB (26 Nov, site v2, decisions 141-142). It alone carries a "Terms & history" link per
             # card (L1) and the per-offer rows the My cards adapter reads (L2, ~0.3 KB gzip). Every other page stays at 20.
@@ -217,8 +217,14 @@ class Budget(Base):
             # Home 21 -> 22 KB (26 Nov, decision 162): the first screen now carries the best offer, the search example is
             # built from a listed offer, and share buttons sit on each card. Every other page stays at 20.
             # 22 -> 23 KB (decisions 164-168): share buttons, the live-events section, "New since your last visit".
-            cap = 23 if p == out / "index.html" else 20
-            self.assertLessEqual(total, cap * 1024, f"{p.relative_to(out)}: {total} bytes gzip with CSS")
+            cap = (23 if p == out / "index.html" else 20) * 1024
+            rel, t = str(p.relative_to(out)), page
+            # 16 Dec 2026 (decision 196, India-first rework): a /screens/ city page lists cinemas (a table row each, plus the
+            # Infinity Vision list), and Bengaluru and Delhi NCR list 24-26. Like the list pages above, it gets 64 B gzip per cinema
+            # beyond 12, about one row; the page's own script has its own cap in test_screens_196.
+            if rel.startswith("screens/") and rel.count("/") == 2:
+                cap += 64 * max(0, len(re.findall(r"<tr><td", t)) + t.count("</li>", t.find('class="scr-iv"'), t.find("</ul>", t.find('class="scr-iv"'))) - 12)
+            self.assertLessEqual(total, cap, f"{p.relative_to(out)}: {total} bytes gzip with CSS")
 
     def test_home_script_budget(self):
         js = g.home_js().encode("utf-8")
