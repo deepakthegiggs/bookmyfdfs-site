@@ -13,7 +13,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -31,7 +31,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -49,7 +49,7 @@
   "valid_to": null,
   "code": "CUBMOVIE",
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -67,7 +67,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -85,7 +85,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -103,7 +103,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -121,7 +121,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -409,7 +409,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-17T06:22:41+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -463,7 +463,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-13T11:11:56+05:30",
+  "spotted_at": "2026-12-18T04:13:36+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
