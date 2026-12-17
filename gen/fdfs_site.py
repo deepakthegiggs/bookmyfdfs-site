@@ -420,6 +420,19 @@ def _spend_gate(note: str | None) -> str | None:
     return f"Needs ₹{amount:,} card spend in the previous {m}{cal} months" if m else f"Needs ₹{amount:,} card spend first"
 
 
+def _gate_said(sentence: str) -> bool:
+    """Decision 197: a quota-note sentence the Spend rule row already says in full (an amount and its window)."""
+    g = _spend_gate(sentence)
+    return bool(g) and not g.endswith(("first", "(see terms)"))
+
+
+def quota_rest(note: str | None) -> str:
+    """The quota note without the sentences the Spend rule row already states, so a limit row never repeats it."""
+    parts = [x.strip() for x in re.split(r"(?<=\.)\s+(?=[A-Z])", (note or "").strip()) if x.strip()]
+    rest = " ".join(x for x in parts if not _gate_said(x)).rstrip(".")
+    return rest[:1].upper() + rest[1:]
+
+
 def times(n: int) -> str:
     return {1: "Once a month", 2: "Twice a month"}.get(n, f"Up to {n} times a month")
 
@@ -2618,12 +2631,22 @@ def validity_text(o: Offer) -> str:
     return "No end date stated in the terms"
 
 
+def month_cap(o: Offer) -> str | None:
+    """Decision 197: 'up to ₹100 a month' when the terms cap the benefit per month (the most it gives in a month)."""
+    v = o.raw.get("value") or {}
+    return f"up to ₹{int(v['cap']):,} a month" if v.get("cap_unit") == "month" and v.get("cap") else None
+
+
 def limit_text(o: Offer) -> str:
     bits = []
     if o.monthly_limit:
         bits.append(times(o.monthly_limit))
-    if o.quota_note:
-        bits.append(o.quota_note.rstrip("."))
+    rest = quota_rest(o.quota_note)
+    if rest:
+        bits.append(rest)
+    mc = month_cap(o)
+    if mc and not o.monthly_limit:
+        bits.insert(0, f"Benefit {mc}; uses a month not stated")
     return ". ".join(bits) if bits else "Not stated in the terms"
 
 
