@@ -1,5 +1,23 @@
 [
  {
+  "id": "state-bank-of-india-bookmyshow-infinite-metal-infinite-plastic",
+  "issuer": "State Bank of India",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "State Bank of India Infinite Metal / Infinite Plastic: Buy 1 Get 1 free, up to ₹1,000 off",
+  "quote": "Buy 1 ticket, get 1 free, up to ₹1,000 off",
+  "source_url": "https://avhishek.in/movie-offers?bank=sbi&platform=bookmyshow",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "au-small-finance-bank-bookmyshow-eternity-eternity-business",
   "issuer": "AU Small Finance Bank",
   "kind": "card",
@@ -13,7 +31,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T04:13:36+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -67,7 +85,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T04:13:36+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -85,7 +103,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-18T04:13:36+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -427,7 +445,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-13T11:11:56+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -666,24 +684,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "axis-bank-cinepolis-burgundy-debit-card",
-  "issuer": "Axis Bank",
-  "kind": "card",
-  "platform": "cinepolis",
-  "headline": "Axis Bank Burgundy Debit Card: Buy One Movie ticket & Get One ticket Free",
-  "quote": "Buy One Movie ticket & Get One ticket Free using Burgundy Debit Card. You can avail maximum 4 free movie tickets in every month.",
-  "source_url": "https://www.coupondekho.co.in/store/cinepolis/",
-  "source_name": "coupondekho.co.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": null,
-  "code": null,
-  "confidence": "low",
-  "spotted_at": "2026-12-13T11:11:56+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "axis-bank-pvr-credit-card",
   "issuer": "Axis Bank",
   "kind": "card",
@@ -733,7 +733,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-13T11:11:56+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-17T06:22:41+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-18T00:42:38+05:30",
+  "spotted_at": "2026-12-19T00:40:38+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
