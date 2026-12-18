@@ -122,7 +122,8 @@ def _this(key: str, o) -> str:
         if o.monthly_limit:
             return g.times(o.monthly_limit)
         mc = g.month_cap(o)  # decision 197: a monthly cap is a monthly limit on the benefit
-        return f"No limit on uses stated; the benefit is {mc}" if mc else "No monthly limit stated in the terms"
+        # decision 198: same plain words as the limit row; never "no limit", which reads as a promise
+        return f"The benefit is {mc}. The terms don't say how many bookings a month" if mc else "No monthly limit stated in the terms"
     if key == "pay":
         bits = [g.CONDITIONS[c] for c in ("full_payment_on_card", "no_wallet") if c in o.conditions]
         return ". ".join(bits) if bits else "Not stated in the terms"

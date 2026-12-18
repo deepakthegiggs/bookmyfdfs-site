@@ -2646,7 +2646,7 @@ def limit_text(o: Offer) -> str:
         bits.append(rest)
     mc = month_cap(o)
     if mc and not o.monthly_limit:
-        bits.insert(0, f"Benefit {mc}; uses a month not stated")
+        bits.insert(0, f"Benefit {mc}. The terms don't say how many bookings a month")  # decision 198: plain words
     return ". ".join(bits) if bits else "Not stated in the terms"
 
 
