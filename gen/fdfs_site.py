@@ -3274,6 +3274,12 @@ def first_span(o: Offer, k: str) -> str | None:
     return None
 
 
+def shared_quota(q: str) -> bool:
+    """True when a quoted limit is shared by all cardholders (a first-N or first-come count), so it can run out for
+    everyone; False for a per-card cap, which only the one card uses up (decision 199)."""
+    return bool(re.search(r"\bfirst\s+(?:[\d,]+|come)|\blimited\b", q, re.I))
+
+
 def guide_sections(site: "Site", offers: list) -> list:
     """[(id, question, answer html)] - a section only when a live offer gives it a real, quoted example."""
     movie = sorted([o for o in offers if o.is_movie and o.quotes], key=lambda o: o.id)
@@ -3316,7 +3322,9 @@ def guide_sections(site: "Site", offers: list) -> list:
                     "<p>Terms often limit each card to a number of uses a month. \"Calendar month\" means the count starts again "
                     "on the first day of each month, not a rolling month from your last booking. Where the terms only say \"a month\", they don't say "
                     "when it resets.</p>" + ex(cal + [x for x in ml if x not in cal])))
-    qu = [(o, code_quote(o, "quota")) for o in movie if code_quote(o, "quota")]
+    # Decision 199: only a limit shared by every cardholder is a quota ("first 2,000", "first come", "limited").
+    # A per-card monthly maximum ("Maximum discount per card per month is capped at INR 500") is a cap, not a quota.
+    qu = [(o, q) for o, q in ((o, code_quote(o, "quota")) for o in movie) if q and shared_quota(q)]
     if qu:
         out.append(("quota", "Why does it say the offer is over when I have the card?",
                     "<p>Some offers stop after a fixed number of users or bookings, for the day or the month. Once that count "
