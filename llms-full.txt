@@ -203,7 +203,7 @@
 
 - Page: https://bookmyfdfs.in/offer/dbs-vantage-bms-50pct/
 - Benefit: 50% off, up to ₹500
-- Key condition: Buy 2+ tickets in one booking
+- Key condition: Friday, Saturday or Sunday only; buy 2+ tickets in one booking
 - Dates: Until 31 Dec 2026
 - Terms: https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf
 - Checked: 20 Dec 2026, 03:14 IST
@@ -216,7 +216,7 @@
 
 - Page: https://bookmyfdfs.in/offer/hdfc-diners-privilege-bms-bogo/
 - Benefit: 2nd ticket free, up to ₹250
-- Key condition: Buy 2+ tickets in one booking
+- Key condition: Shows on Friday, Saturday or Sunday only; buy 2+ tickets in one booking
 - Dates: No end date stated in the terms
 - Terms: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-tnc-2026.pdf
 - Checked: 20 Dec 2026, 03:17 IST
@@ -617,7 +617,7 @@
 
 - Page: https://bookmyfdfs.in/offer/rbl-bogo200-wednesday-bms/
 - Benefit: 2nd ticket free, up to ₹200
-- Key condition: Once a month
+- Key condition: Wednesday shows only; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
 - Checked: 20 Dec 2026, 03:16 IST
@@ -630,7 +630,7 @@
 
 - Page: https://bookmyfdfs.in/offer/rbl-bogo200-weekend-bms/
 - Benefit: 2nd ticket free, up to ₹200
-- Key condition: Once a month
+- Key condition: Shows on Saturday or Sunday only; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
 - Checked: 20 Dec 2026, 03:16 IST
