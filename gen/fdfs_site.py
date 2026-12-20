@@ -455,8 +455,34 @@ def gate(o: Offer, today: date) -> str | None:
     return None
 
 
+def day_limit(o: Offer, clause: bool = False) -> str | None:
+    """decision 200: a day rule that a single booking day (gate) doesn't already say: 'Friday, Saturday or Sunday
+    only', 'Wednesday shows only'; as a clause 'on a Friday, Saturday or Sunday', 'for Wednesday shows'. Show days
+    are named as shows only when the terms count the show day; otherwise the days are named without a basis."""
+    if "any" in o.days:
+        return None
+    keys = sorted(day_keys(o), key=DAY_IDX.get)
+    if not keys or (o.day_basis == "booking" and len(keys) == 1):
+        return None
+    names = [DAY[k] for k in keys]
+    days = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+    if o.day_basis == "show":
+        return f"for {days} shows" if clause else (f"{days} shows only" if len(names) == 1 else f"Shows on {days} only")
+    return f"on a {days}" if clause else f"{days}{'s' if len(names) == 1 else ''} only"
+
+
 def gate_short(o: Offer, today: date) -> str | None:
-    """The gate as a clause inside a sentence: 'when you book on a Saturday'."""
+    """The gate as a clause inside a sentence: 'when you book on a Saturday'. A day rule comes first (decision 200)."""
+    g = _gate_short(o, today)
+    d = day_limit(o, clause=True)
+    if not d:
+        return g
+    if not g:
+        return d
+    return f"{d} and {g[4:]}" if d.startswith("for ") and g.startswith("for ") else f"{d}, {g}"
+
+
+def _gate_short(o: Offer, today: date) -> str | None:
     keys = day_keys(o)
     if o.day_basis == "booking" and len(keys) == 1:
         return f"when you book on a {DAY[keys[0]]}"
@@ -537,9 +563,14 @@ def card_chips(o: Offer, today: date) -> list:
     return sorted(keep, key=lambda c: cond_chips(o, today).index(c))   # shown in the reading order
 
 
-def key_condition(o: Offer, today: date) -> str:
-    """The ONE condition that trips people up. Never a tautology like 'Premier cardholders only'."""
+def key_condition(o: Offer, today: date, days: bool = True) -> str:
+    """The ONE condition that trips people up. Never a tautology like 'Premier cardholders only'. A day rule that the
+    gate doesn't already say leads (decision 200), unless the table has its own day column (days=False)."""
     g = gate(o, today)
+    d = day_limit(o) if days else None
+    if d:
+        then = g or (times(o.monthly_limit) if o.monthly_limit else None)
+        return f"{d}; {then[0].lower() + then[1:]}" if then else d
     if g:
         return g
     if o.monthly_limit:
@@ -2100,7 +2131,7 @@ def key_col(o: Offer, today: date) -> str:
     g_ = gate(o, today)
     if g_ and g_.startswith("Book on"):
         return times(o.monthly_limit) if o.monthly_limit else "See the terms"
-    return key_condition(o, today)
+    return key_condition(o, today, days=False)
 
 
 ROW_HEAD = ["Card or pass", "Benefit", "Cap", "Days", "Key condition", "Ends", "Terms"]
