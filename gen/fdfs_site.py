@@ -1629,6 +1629,16 @@ def archive_section(archive: list) -> str:
             f'<ul class="plain">{rows}</ul></details></section>')
 
 
+def ended_codes(archive: list, key: str, today: date) -> list:
+    """Decision 201: archived leads for one app that carry a code and a past end date, newest end first, one per code."""
+    out, seen = [], set()
+    for sp in sorted(archive, key=lambda x: (x.valid_to or date.min, x.id), reverse=True):
+        if sp.code and sp.valid_to and sp.valid_to < today and app_key(sp.platform) == key and sp.code.upper() not in seen:
+            seen.add(sp.code.upper())
+            out.append(sp)
+    return out
+
+
 def page_spotted(spots: list, now: datetime, base: str, archive: list | None = None) -> Page:
     n = len(spots)
     answer = (f"<strong>{n} offer{'s' if n != 1 else ''} spotted on the web, not yet verified.</strong> Each links to where "
@@ -2193,7 +2203,22 @@ def app_desc(site: "Site", app: str, d: str, movie: list) -> str:
     return " ".join(x for x in (s1, s2, s3) if x)
 
 
-def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, today: date, warn: list) -> Page:
+def ended_codes_section(app: str, ended: list) -> str:
+    """Decision 201: a hub ranks for searches of a code that has ended (Search Console: "dmovies100" on /district-offers/
+    at 6, the word nowhere on the page). Say so plainly: the code, what the source said, when it ended and where we
+    saw it. Spotted leads only (never checked against terms), so it says that too; no copy button, no count."""
+    if not ended:
+        return ""
+    rows = "".join(
+        f'<li class="sp-old"><code>{E(sp.code)}</code>: {E(sp.headline)} <span class="sp-src">· ended {E(fmt_dm(sp.valid_to))} '
+        f'per {ext(sp.source_url, E(sp.source_name), sr="source")} · not checked against the terms</span></li>' for sp in ended)
+    return (f'<section class="wrap block" aria-labelledby="h-endc"><div class="sec-head"><h2 id="h-endc">{E(app)} codes that have ended</h2></div>'
+            f'<p class="cl-p">Searched for one of these? It has ended, by the date its source gave. The offers above are the ones '
+            f'that pass our checks today.</p><ul class="plain">{rows}</ul></section>')
+
+
+def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, today: date, warn: list,
+             ended: list | None = None) -> Page:
     slug, app = APPS[key]
     path = hub_path(key)
     movie = sorted([o for o in offers if o.is_movie], key=lambda o: (-cap_num(o), o.id))
@@ -2236,12 +2261,15 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
                  f'<a class="more" href="/changes/">All changes {icon("arrow")}</a></div><ol class="log">'
                  + "".join(f'<li class="log-i"><span class="tag">{E(c["label"])} · {E(fmt_day(_d(c["date"])))}</span><p>{E(c["text"])}</p></li>'
                            for c in hist) + "</ol></section>")
+    ended = ended or []
+    body += ended_codes_section(app, ended)
     body += related_links(site, path)
     kinds = sorted({what(o) for o in movie})
     title = fit_title([f"{app} offers: {what(top)} {cap(top)} ({dm})" if top else f"{app} offers ({dm})",
                        f"{app} offers: {what(top)} {cap(top)}" if top else f"{app} offers", f"{app} offers"])
     desc = app_desc(site, app, d, movie)
     key_ = facts(offers) + json.dumps([x.id for x in spots]) + json.dumps(hist, sort_keys=True) + "".join(key_condition(o, today) for o in movie)
+    key_ += json.dumps([[x.id, x.code, x.valid_to.isoformat()] for x in ended])
     banks = len({o.issuer for o in movie})
     og = og_hub(f"app-{slug}", f"{app} offers", movie,
                 f"{og_count(movie)} · {banks} bank{'s' if banks != 1 else ''}" if movie and all(o.is_bank for o in movie) else "")
@@ -3723,7 +3751,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     pages = [page_home(site, offers, changes, today, warn, far, len(spots))]
     for k in hub_keys:
         pages.append(page_app(site, k, [o for o in offers if app_key(o.platform) == k],
-                              [x for x in far if app_key(x.platform) == k], changes, today, warn))
+                              [x for x in far if app_key(x.platform) == k], changes, today, warn,
+                              ended=ended_codes(spot_old, k, today)))
     for slug, ks in site.bank_apps.items():
         for k in ks:
             pages.append(page_bank_app(site, slug, k, [o for o in offers if o.is_bank and o.slug == slug and app_key(o.platform) == k],
