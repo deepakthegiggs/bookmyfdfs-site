@@ -67,7 +67,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -85,7 +85,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -103,7 +103,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -121,7 +121,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -139,7 +139,7 @@
   "valid_to": null,
   "code": "CUBMOVIE",
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -157,7 +157,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T03:41:34+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -175,7 +175,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -193,7 +193,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -960,7 +960,7 @@
   "source_date": "2026-07-13",
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-12-17T03:46:50+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "Quote joins heading and line. Min 2 tickets, once per card per month. Older than 60 days."
  },
  {
@@ -1232,7 +1232,7 @@
   "source_date": "2026-11-07",
   "valid_to": "2026-11-30",
   "code": null,
-  "spotted_at": "2026-11-30T03:23:32+05:30",
+  "spotted_at": "2026-12-23T01:59:18+05:30",
   "notes": "May need ₹20,000 spend in the calendar month before (bank disclaimer). Quote joins the article's table cells (card | offer). Offers listed as valid until 30 Nov 2026."
  },
  {
