@@ -1,5 +1,41 @@
 [
  {
+  "id": "au-small-finance-bank-bookmyshow-ivy",
+  "issuer": "AU Small Finance Bank",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "AU Small Finance Bank ivy: Buy 1 Get 1 free, up to ₹500 off",
+  "quote": "Buy 1 ticket, get 1 free, up to ₹500 off How often 6 times a month Monthly benefit Up to ₹3,000 Minimum tickets 2 tickets Valid till 31 Dec 2026",
+  "source_url": "https://avhishek.in/movie-offers?bank=sbi&platform=district",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": null,
+  "confidence": "high",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "state-bank-of-india-bookmyshow-signature-platinum-business-platinum",
+  "issuer": "State Bank of India",
+  "kind": "card",
+  "platform": "bookmyshow",
+  "headline": "State Bank of India Signature, Platinum, Business Platinum: Buy 1 Get 1 free, up to ₹500 off",
+  "quote": "Buy 1 ticket, get 1 free, up to ₹500 off How often Once a month Minimum tickets 2 tickets Valid till 31 Dec 2026",
+  "source_url": "https://avhishek.in/movie-offers?bank=sbi&platform=district",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": null,
+  "confidence": "high",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "hsbc-district",
   "issuer": "HSBC",
   "kind": "card",
@@ -13,7 +49,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -49,7 +85,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -67,7 +103,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -85,7 +121,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -103,7 +139,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -121,7 +157,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -139,7 +175,7 @@
   "valid_to": null,
   "code": "CUBMOVIE",
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -157,7 +193,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -175,7 +211,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -193,7 +229,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-23T04:15:36+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -679,43 +715,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-15T17:06:42+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "axis-bank-pvr-credit-card",
-  "issuer": "Axis Bank",
-  "kind": "card",
-  "platform": "pvr",
-  "headline": "Axis Bank Credit Card: Buy 1 get 1 free on movie tickets",
-  "quote": "Valid On Axis Bank, Federal Bank & More",
-  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": "2026-11-27",
-  "valid_to": null,
-  "code": null,
-  "confidence": "low",
-  "spotted_at": "2026-12-15T17:06:42+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "standard-chartered-pvr-credit-card",
-  "issuer": "Standard Chartered",
-  "kind": "card",
-  "platform": "pvr",
-  "headline": "Standard Chartered Credit Card: Buy 1 get 1 free on movie tickets",
-  "quote": "Valid on axi s bank, standard chartered, federal bank",
-  "source_url": "https://www.grabon.in/movie-tickets-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": "2026-11-27",
-  "valid_to": null,
-  "code": null,
-  "confidence": "low",
-  "spotted_at": "2026-12-15T17:06:42+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T01:36:26+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-24T01:36:26+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-24T01:36:26+05:30",
+  "spotted_at": "2026-12-24T05:15:58+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
