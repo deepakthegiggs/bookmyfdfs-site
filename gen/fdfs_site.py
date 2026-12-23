@@ -736,6 +736,7 @@ class Site:
         self.days: list = []          # [(path, label)] for weekday pages that exist (decision 146)
         self.guide: str | None = None  # the pillar guide's path when it exists (decision 147)
         self.offers: list = []        # the shown offers (alternatives on gone offer pages, decision 148)
+        self.gone_paths: set = set()  # bank and card pages kept after their last offer went (decision 203)
 
     def bank_name(self, issuer: str) -> str:
         # decision 178: a bank is named as people search for it ("ICICI Bank", "AU Bank"): the site config first, then
@@ -920,6 +921,9 @@ def search_index(site: "Site", offers: list, pages: list) -> dict:
             c = sum(1 for o in offers if o.is_bank and o.slug == s_)
             items.append({"t": f"{site.bank_name(n)} offers", "s": f"{c} checked offer{'s' if c != 1 else ''}",
                           "u": f"/bank/{s_}/", "k": k(n, s_, "bank")})
+    for p in pages:   # decision 203: a bank whose offers all went is still findable, with what its page says
+        if p.path in site.gone_paths and p.path.startswith("/bank/") and p.path in live_paths:
+            items.append({"t": p.crumbs[-1][0], "s": "No checked offer now", "u": p.path, "k": k(p.crumbs[-1][0], "bank")})
     for pth, n in site.apps:
         items.append({"t": f"{n} offers", "s": "Every checked offer on this app", "u": pth, "k": k(n, "app")})
     for pth, n, _ in site.cards:
@@ -2860,10 +2864,12 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
         h1 = f"{E(who(o))} on {E(app_name(o))}: <em>{E(what_full(o))}</em>"
         stamp_kind = "Checked"
     else:
+        # decision 203: "last checked" is this record's own last read, never the day the offer left the list
+        last = fmt_day(o.checked_at.astimezone(IST).date())
         why = (f"It ended on {fmt_day(o.valid_to)}." if status == "expired" and o.valid_to else
                "Its terms could not be re-confirmed, so we stopped showing it.")
         answer = (f"<strong>No longer shown. {E(why)}</strong> Kept here as a record of what the terms said when we last "
-                  f"checked{f' ({E(fmt_day(_d(ended_on)))})' if ended_on else ''}. Don't rely on it: see the "
+                  f"checked ({E(last)}). Don't rely on it: see the "
                   f"<a href=\"/\">offers that pass our checks</a>.")
         h1 = f"{E(who(o))} on {E(app_name(o))}: {E(what_full(o))} <em>(no longer shown)</em>"
         stamp_kind = "Last checked"
@@ -2871,9 +2877,11 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
         if status == "expired" and o.valid_to:
             badge = f"Expired on {fmt_dm(o.valid_to) if o.valid_to.year == today.year else fmt_day(o.valid_to)}"
         else:
-            badge = "Withdrawn" + (f" · last seen {fmt_dm(_d(ended_on))}" if ended_on and _d(ended_on) else "")
+            badge = f"Withdrawn · last checked {fmt_dm(o.checked_at.astimezone(IST).date())}"
     crumbs = [("Offers", "/")]
     if live and o.is_bank and any(s == o.slug for s, _ in site.banks):
+        crumbs.append((f"{site.bank_name(o.issuer)} offers", f"/bank/{o.slug}/"))
+    elif not live and f"/bank/{o.slug}/" in site.gone_paths:
         crumbs.append((f"{site.bank_name(o.issuer)} offers", f"/bank/{o.slug}/"))
     elif not live:
         crumbs.append(("Changes", "/changes/"))
@@ -2944,6 +2952,90 @@ def alternatives_section(site: "Site", o: Offer) -> str:
     return (f'<section class="wrap block" aria-labelledby="h-alt"><div class="sec-head"><h2 id="h-alt">Current offers instead</h2>'
             f'<p class="meta">Same bank first, then the same app</p></div>{inner}'
             + (f'<ul class="links">{links}</ul>' if links else "") + '</section>')
+
+
+GONE_INDEX_DAYS = 90   # decision 203: how long a bank page with nothing current stays indexed (renewals land in weeks)
+
+
+def gone_groups(offers: list, gone: list) -> tuple[dict, dict]:
+    """Decision 203: ({bank slug: its gone offers}, {card slug: card}) for banks and exact cards that had a page and have
+    no shown offer left. A card counts only when every offer that named it is gone. Slugs are worked out over shown and
+    gone offers together, so a gone card keeps the address it had."""
+    live_banks = {o.slug for o in offers if o.is_bank}
+    banks: dict = {}
+    for o in gone:
+        if o.is_bank and o.slug not in live_banks:
+            banks.setdefault(o.slug, []).append(o)
+    live_cards = set(card_products(offers))
+    live_ids = {o.id for o in offers}
+    cards = {s: c for s, c in card_products(offers + gone).items()
+             if s not in live_cards and not any(o.id in live_ids for o in c["offers"])}
+    card_products(offers)   # it also records which names need "credit"/"debit": leave that as the shown offers set it
+    return banks, cards
+
+
+def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, today: date, bank_slug: str = "") -> Page:
+    """Decision 203: a bank's or a card's page after its last checked offer went. Same address, an honest "not now", what
+    the last offers were and how each one went, then current offers. bank_slug is set for a bank page."""
+    is_bank = bool(bank_slug)
+    mine = sorted(mine, key=lambda o: (not o.is_movie, -cap_num(o), o.id))
+    movie = [o for o in mine if o.is_movie]
+    lead = movie or mine
+    ended = [o for o in lead if o.valid_to and o.valid_to < today]
+    all_ended = len(ended) == len(lead)
+    checked = max(o.checked_at for o in mine)
+    chk = checked.astimezone(IST).date()
+    last = max((o.valid_to for o in ended), default=chk) if all_ended else chk
+    apps_l = sorted({app_name(o) for o in lead}, key=lambda a: a != "BookMyShow")
+    word = "movie offer" if movie else "live event offer"
+    n = len(lead)
+    if all_ended:
+        same = len({o.valid_to for o in ended}) == 1
+        how = (f"The last {'one' if n == 1 else f'{n} {word}s'} we listed ended on {fmt_day(last)}" if same else
+               f"The last {n} {word}s we listed have ended, the latest on {fmt_day(last)}")
+    else:
+        how = (f"We couldn't re-confirm the terms of the last {'one' if n == 1 else f'{n} {word}s'} we listed, so we "
+               f"stopped showing {'it' if n == 1 else 'them'}")
+    what_l = [f"{who(o)} on {app_name(o)}, {what(o)}{cap_tail(o)}" for o in lead]
+    listed = "; ".join(what_l[:ANSWER_TOP]) + (f"; and {n - ANSWER_TOP} more, listed below" if n > ANSWER_TOP else "")
+    answer = (f"<strong>No {word} from {E(name)} passes our checks now.</strong> " if is_bank else
+              f"<strong>No movie offer for the {E(name)} passes our checks now.</strong> ") + \
+        f"{E(how)}: {E(listed)}. A new offer shows here once its terms pass."
+
+    def went(o: Offer) -> str:
+        return f"Ended {fmt_day(o.valid_to)}" if o.valid_to and o.valid_to < today else "Terms not re-confirmed"
+    rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(went(o)),
+             E(fmt_day(o.checked_at.astimezone(IST).date()))] for o in mine]
+    tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Status", "Last checked"], f"{E(name)}: offers we no longer show")
+    ids = {o.id for o in mine}
+    hist = [c for c in changes if c["id"] in ids]
+    more = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(i))} offers</a></li>' for s, i in site.banks) if is_bank else ""
+    if not is_bank:
+        b = f"/bank/{lead[0].slug}/"
+        if b in site.gone_paths or any(s == lead[0].slug for s, _ in site.banks):
+            more += f'<li><a href="{b}">{E(site.bank_name(lead[0].issuer))} offers</a></li>'
+    more += '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li><li><a href="/">Every offer that passes our checks</a></li>'
+    alt = alternatives_section(site, lead[0])
+    body = (alt + f'<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">What we listed before</h2></div>{tbl}</section>'
+            f'<section class="wrap block" aria-labelledby="h-hi"><div class="sec-head"><h2 id="h-hi">Change history</h2>'
+            f'<a class="more" href="/changes/">All changes {icon("arrow")}</a></div>{history_html(hist)}</section>'
+            f'<section class="wrap block" aria-labelledby="h-mo"><div class="sec-head"><h2 id="h-mo">More offers</h2></div>'
+            f'<ul class="links">{more}</ul></section>')
+    apps_t = " & ".join(apps_l)
+    title = fit_title(([f"{name} {apps_t} offers: ended {fmt_day(last)}", f"{name} offers: ended {fmt_day(last)}"] if all_ended else [])
+                      + [f"{name} {apps_t} offers: none checked now", f"{name} offers: none checked now", f"{name} offers"])
+    # the snippet leads with the name and what happened to the last offers: a meta description is cut to whole sentences
+    desc = f"{name}: {how[0].lower() + how[1:]}. No {word} passes our checks now. Last listed: {listed}."
+    h1 = (f"Does {E(name)} have a {E(' or '.join(apps_l))} offer?" if is_bank else f"{E(name)} movie ticket offers")
+    crumbs = [("Offers", "/")]
+    if not is_bank and f"/bank/{lead[0].slug}/" in more:
+        crumbs.append((f"{site.bank_name(lead[0].issuer)} offers", f"/bank/{lead[0].slug}/"))
+    crumbs.append((f"{name} offers" if is_bank else name, path))
+    badge = f"Ended {fmt_day(last)}" if all_ended else "Not shown now"
+    return Page(path, title, desc, h1, answer, body, crumbs, "Last checked", checked,
+                facts(mine) + json.dumps(hist, sort_keys=True) + how, css=GONE_CSS,
+                noindex=not is_bank or not movie or (today - last).days > GONE_INDEX_DAYS,
+                hero=f'<p class="gone-badge">{E(badge)}</p>')
 
 
 def offer_pages(site: "Site", offers: list, changes: list, hist_dir: Path, today: date, warn: list, state: dict) -> list:
@@ -3739,6 +3831,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     site.offers = offers
     cards = card_products(offers)
     site.cards = [(f"/card/{s_}/", c["name"], c["bank_slug"]) for s_, c in sorted(cards.items())]
+    gone_banks, gone_cards = gone_groups(offers, [o for o in map(norm, site.plan_gone.values()) if o.checked_at])
+    site.gone_paths = {f"/bank/{s_}/" for s_ in gone_banks} | {f"/card/{s_}/" for s_ in gone_cards}
     wsets = weekday_sets(offers)
     site.days = [(day_path(k), f"Offers on {DAY[k]}") for k in sorted(wsets, key=DAY_IDX.get)]
     site.guide = GUIDE_PATH if guide_sections(site, offers) else None
@@ -3773,6 +3867,9 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     if best:
         pages.append(best)
     pages += [page_card(site, s_, c, offers, today) for s_, c in sorted(cards.items())]
+    pages += [page_gone(site, f"/bank/{s_}/", site.bank_name(g_[0].issuer), g_, changes, today, bank_slug=s_)
+              for s_, g_ in sorted(gone_banks.items())]
+    pages += [page_gone(site, f"/card/{s_}/", c["name"], c["offers"], changes, today) for s_, c in sorted(gone_cards.items())]
     pages += [page_weekday(site, k, wsets[k], offers, today, warn) for k in sorted(wsets, key=DAY_IDX.get)]
     guide = page_guide(site, offers, now)
     if guide:
@@ -3876,6 +3973,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
         f"- [Best credit card for movie tickets]({base}/best-card-for-movie-tickets/): grouped by benefit type, with the ordering rule\n"
         + "".join(f"- [{site.bank_name(n)} offers]({base}/bank/{s}/)" + (f": {bank_desc[f'/bank/{s}/']}" if bank_desc.get(f"/bank/{s}/") else "")
                   + "\n" for s, n in banks)
+        + "".join(f"- [{site.bank_name(g_[0].issuer)} offers]({base}/bank/{s_}/): {bank_desc[f'/bank/{s_}/']}\n"
+                  for s_, g_ in sorted(gone_banks.items()) if bank_desc.get(f"/bank/{s_}/"))
         + "".join(f"- [{n} offers]({base}{pth}): every checked movie offer on {n}, compared\n" for pth, n in site.apps)
         + (f"- [This week]({base}/this-week/): the week's movie ticket offers and what changed, dated\n" if site.week else "")
         + (f"- [Calendar]({base}/calendar/): the next 7 days, which offers to book on which day, booking vs show day, "

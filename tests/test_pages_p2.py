@@ -322,7 +322,7 @@ class Expired(Base):
         self.assertIn('href="/offer/indusind-eazydiner-platinum-bms-bogo/"', t)   # same app (HSBC has nothing live)
         self.assertIn('content="noindex,follow"', t)
         self.assertNotIn("/card/hsbc-premier/", (out / "sitemap.xml").read_text())
-        self.assertFalse((out / "card/hsbc-premier").exists())          # the card page goes with its last offer
+        self.assertIn('class="gone-badge"', read(out, "/card/hsbc-premier/"))   # decision 203: kept, and says it ended
 
     def test_withdrawn_offer_says_withdrawn_and_links_the_same_bank(self):
         day2 = copy.deepcopy(FIX)
