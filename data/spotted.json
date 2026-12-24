@@ -1,5 +1,23 @@
 [
  {
+  "id": "au-small-finance-bank-pvr-ivy-debit-card",
+  "issuer": "AU Small Finance Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "AU Small Finance Bank ivy Debit Card: Buy 1 Get 1 Free on movie tickets",
+  "quote": "Buy 1 ticket, get 1 free, up to ₹200 off",
+  "source_url": "https://avhishek.in/movie-offers?bank=sbi&platform=district",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2027-03-31",
+  "code": null,
+  "confidence": "high",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "au-small-finance-bank-bookmyshow-ivy",
   "issuer": "AU Small Finance Bank",
   "kind": "card",
@@ -13,7 +31,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -67,7 +85,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-22T06:41:22+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -85,7 +103,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -103,7 +121,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -139,7 +157,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -175,7 +193,7 @@
   "valid_to": null,
   "code": "CUBMOVIE",
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -211,7 +229,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -229,7 +247,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -248,24 +266,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-18T04:13:36+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "rupay-bookmyshow-credit-card",
-  "issuer": "RuPay",
-  "kind": "card",
-  "platform": "bookmyshow",
-  "headline": "RuPay Credit Card: Up To Rs.200 Cashback on Book tickets using Rupay Credit Card on Paytm UPI",
-  "quote": "Book tickets using Rupay Credit Card on Paytm UPI and get cashback of up to Rs 200. Offer is valid once per user on the minimum spend of Rs 300 per transaction on BookMyShow using Paytm UPI.",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": "2026-12-31",
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1232,7 +1232,7 @@
   "source_date": "2026-11-07",
   "valid_to": "2026-11-30",
   "code": null,
-  "spotted_at": "2026-12-23T01:59:18+05:30",
+  "spotted_at": "2026-12-25T01:39:33+05:30",
   "notes": "May need ₹20,000 spend in the calendar month before (bank disclaimer). Quote joins the article's table cells (card | offer). Offers listed as valid until 30 Nov 2026."
  },
  {
