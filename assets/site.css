@@ -287,7 +287,7 @@ input:focus-visible+.chip{outline:3px solid var(--focus);outline-offset:2px}
 .what-a{margin-top:var(--s-4);font-size:var(--t-lg);line-height:1.4}
 .foot{border-top:1px solid var(--line);padding-block:var(--s-10) var(--s-12);font-size:var(--t-sm);color:var(--text-2)}
 .foot-in{display:grid;gap:var(--s-5)}
-@media (min-width:900px){.foot-in{grid-template-columns:auto 1fr;align-items:start;column-gap:var(--s-12)}.foot-legal{grid-column:1/-1}}
+@media (min-width:900px){.foot-in{grid-template-columns:auto 1fr;align-items:start;column-gap:var(--s-12)}.foot-banks,.foot-legal{grid-column:1/-1}}
 .foot-brand{display:flex;gap:12px;align-items:center}
 .mk-foot{width:40px;height:40px}
 .foot-name{font:700 1.4rem/1 var(--font-display);letter-spacing:var(--track-display);color:var(--text)}
