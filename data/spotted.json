@@ -49,7 +49,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-25T05:01:05+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -229,7 +229,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-25T01:39:33+05:30",
+  "spotted_at": "2026-12-25T05:01:05+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
