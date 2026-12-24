@@ -96,7 +96,7 @@ class Pages(Base):
 
     def test_answers_say_which_film_gets_imax(self):
         hub = self.page(S.HUB)
-        self.assertIn("Avengers: Doomsday isn&#x27;t in IMAX in India; Dune: Part Three is.", hub)
+        self.assertIn("gave India&#x27;s IMAX screens to Dune: Part Three, not Avengers: Doomsday.", hub)
         hyd = self.page(S.path("hyderabad"))
         self.assertIn("AMB Victory Cinemas", re.search(r'<p class="s-a">(.*?)</p>', hyd).group(1))
         self.assertNotIn("0 IMAX", hyd)
