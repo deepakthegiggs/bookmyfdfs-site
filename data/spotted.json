@@ -1,5 +1,23 @@
 [
  {
+  "id": "visa-district-eligible-visa-infinite-privilege-credit-cards-visaprivilege",
+  "issuer": "Visa",
+  "kind": "card",
+  "platform": "district",
+  "headline": "Eligible Visa Infinite Privilege credit cards: Buy 1 Get 1 Free",
+  "quote": "Buy 1 ticket, get 1 free, up to ₹750 off",
+  "source_url": "https://avhishek.in/movie-offers?bank=dbs&platform=district",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": null,
+  "code": "VISAPRIVILEGE",
+  "confidence": "medium",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "au-small-finance-bank-pvr-ivy-debit-card",
   "issuer": "AU Small Finance Bank",
   "kind": "card",
@@ -31,7 +49,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-26T01:30:46+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -49,7 +67,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-25T05:01:05+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -139,7 +157,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -229,7 +247,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-26T01:30:46+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -247,7 +265,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-25T01:39:33+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -266,24 +284,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-18T04:13:36+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "bookmyshow-club10",
-  "issuer": "BookMyShow",
-  "kind": "code",
-  "platform": "bookmyshow",
-  "headline": "BookMyShow: Get 15% OFF Up To Rs 100 On Movie Tickets",
-  "quote": "Get 15% OFF on movie ticket bookings at select partner cinemas using coupon code CLUB10. Enjoy up to Rs 100 off movie tickets. Offer valid on the BookMyShow App and M-Web.",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": "2027-01-31",
-  "code": "CLUB10",
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -391,7 +391,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-17T03:46:50+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-24T05:15:58+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-26T01:30:46+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1104,7 +1104,7 @@
   "source_date": "2026-11-07",
   "valid_to": "2026-11-30",
   "code": null,
-  "spotted_at": "2026-11-28T13:10:34+05:30",
+  "spotted_at": "2026-12-26T02:39:20+05:30",
   "notes": "Quote joins the article's table cells (card | offer). Offers listed as valid until 30 Nov 2026."
  },
  {
