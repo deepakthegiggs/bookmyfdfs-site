@@ -1,5 +1,6 @@
 """Decision 206 (25 Dec 2026): a bank page's "Which cards?" list names each single-card offer once, as a link in one group per
-app, instead of a line each ("listed in the terms" fifteen times on the ICICI page). A report cited for two facts is linked once."""
+app, instead of a line each ("listed in the terms" fifteen times on the ICICI page). A report cited for two facts is linked once.
+At 320 px an offer code's Copy button wraps under a long code instead of pushing the page sideways (home, AU, Axis)."""
 import html
 import json
 import re
@@ -72,20 +73,17 @@ class CiteOnce(unittest.TestCase):
 
 
 @unittest.skipUnless(g.chrome_path(), "no headless Chrome here")
-class WhichLayout(Base):
+class BankLayout(Base):
     run_js = r1.Browser.run_js
 
     def test_no_overflow(self):
-        out, *_ = self.build(LIVE, name="whichl")
-        paths = [f"/bank/{p.parent.name}/" for p in sorted(out.glob("bank/*/index.html"))
-                 if '<ul class="links"><li><a href="/card/' in p.read_text(encoding="utf-8")][:4]
-        if not paths:
-            self.skipTest("no bank has 3 single-card offers today")
+        out, *_ = self.build(LIVE, name="bankl")
+        paths = ["/"] + [f"/bank/{p.parent.name}/" for p in sorted(out.glob("bank/*/index.html"))]
         body = "var P=" + json.dumps(paths) + """,W=[320,360,390,768,1280],r=[],k=0,J=[];
 P.forEach(function(p){W.forEach(function(w){J.push([p,w])})});
 function one(){if(k==J.length)return done({r:r});var x=J[k++];load(x[0],x[1],function(f,d){var s=scroll(d);
 r.push({p:x[0],w:x[1],ok:s[0]<=s[1]});one()})}one();"""
-        res = self.run_js(out, body, budget=20000)
+        res = self.run_js(out, body, budget=60000)
         self.assertEqual(len(res["r"]), len(paths) * 5)
         for x in res["r"]:
             self.assertTrue(x["ok"], x)
