@@ -1965,8 +1965,24 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
              ext(o.source_url, E(domain(o.source_url)))] for o in movie + events]
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Key condition", "Ends", "Terms"], f"{E(name)} offers, checked {fmt_stamp(stamp)}",
                 movie + events)
+    # decision 206: when 3 or more offers on one app each name one card, and that card has a page, they are one line with the
+    # cards as links; a line each said "listed in the terms" fifteen times on the ICICI page
+    def solo(o):
+        ok = (o.is_movie and o.variants_scope == "listed" and len(o.variants) == 1
+              and not any(c.startswith("bins:") for c in o.conditions))
+        return site_card_name(site, card_path_of(o, o.variants[0])) if ok else None
+    named: dict[str, dict] = {}
+    for o in movie + events:
+        if solo(o):
+            named.setdefault(where(o), {})[card_path_of(o, o.variants[0])] = solo(o)
+    named = {w: c for w, c in named.items() if len(c) >= 3}
+    named_html = "".join(f'<div class="prose"><p>{E(w)}: {len(c)} cards with an offer of their own, named in the terms.</p></div><ul class="links">'
+                         + "".join(f'<li><a href="{E(pth)}">{E(n)}</a></li>' for pth, n in c.items()) + "</ul>"
+                         for w, c in named.items())
     which = []
     for o in movie + events:
+        if where(o) in named and solo(o):
+            continue
         if o.variants_scope == "unstated":
             s = f"{where(o)}: select {short} credit cards. The terms don't list which."
         elif o.variants and o.variants_scope == "listed":
@@ -1980,7 +1996,8 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         which.append(E(s) + (f" Card page: {', '.join(cl)}." if cl else ""))
     others = (f"Other {short} cards: not in these terms."
               if all(o.variants_scope == "listed" for o in offers) else "")
-    which_html = "".join(f"<li>{s}</li>" for s in which) + (f"<li>{E(others)}</li>" if others else "")
+    lis = "".join(f"<li>{s}</li>" for s in which) + (f"<li>{E(others)}</li>" if others else "")
+    which_html = named_html + (f'<ul class="plain">{lis}</ul>' if lis else "")
     cards = "\n".join(offer_card(site, o, today, warn, path, link_bank=False) for o in movie + events)
     hist = [c for c in changes if c.get("issuer") == short]
     hist_html = "".join(f'<li class="log-i"><span class="tag">{E(c["label"])} · {E(fmt_day(_d(c["date"])))}</span><p>{E(c["text"])}</p></li>'
@@ -1993,7 +2010,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
                                                     + day_rule(o).replace("when you book", "book") for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
     body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}</section>
-<section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><ul class="plain">{which_html}</ul></section>
+<section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>
 <section class="wrap block" aria-labelledby="h-o"><div class="sec-head"><h2 id="h-o">Each offer, with its terms</h2></div><div class="grid">{cards}</div></section>
 <section class="wrap block" aria-labelledby="h-h"><div class="sec-head"><h2 id="h-h">History</h2><a class="more" href="/changes/">All changes {icon("arrow")}</a></div><ol class="log">{hist_html}</ol></section>
 {f'<section class="wrap block" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">More offers</h2></div><ul class="links">{related}</ul></section>' if related else ""}'''

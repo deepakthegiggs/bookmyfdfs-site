@@ -223,6 +223,7 @@ input:checked+.chip{font-weight:600}
 .prose ul,.prose ol{padding-left:1.2em;display:grid;gap:6px}
 .prose strong{color:var(--text)}
 .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.which{display:grid;gap:12px}
 .links a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);text-decoration:none;color:var(--text);font-weight:500}
 .log-1{grid-template-columns:1fr!important;max-width:var(--measure)}
 @media (max-width:899px){.tbl caption{display:block}}

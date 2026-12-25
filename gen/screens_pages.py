@@ -48,7 +48,7 @@ FMT = OrderedDict([
     ("pcx", ("PCX", "Prasads' own large-format hall in Hyderabad.")),
 ])
 
-CSS = (".scr-cities{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
+CSS = (".tbl-wrap+.prose{margin-top:12px}.scr-cities{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}"
        ".scr-cities a{display:block;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;"
        "color:var(--text);text-decoration:none;background:var(--surface)}.scr-cities a:hover{background:var(--surface-2)}"
        ".scr-cities b{display:block}.scr-cities span{font-size:var(--t-xs);color:var(--text-2)}"
@@ -156,8 +156,12 @@ def cite(d: dict, keys) -> str:
     """'Esquire India, 16 Jul 2026' linked to the report; several reports joined."""
     E, ext = g.E, g.ext
     keys = [keys] if isinstance(keys, str) else keys
+    # two facts read from one report are two source records; the reader gets the link once (decision 206)
+    once: dict = {}
+    for k in keys:
+        once.setdefault((d["sources"][k]["url"], d["sources"][k].get("date")), k)
     return "; ".join(ext(d["sources"][k]["url"], f'{E(d["sources"][k]["name"])}, {sdate(d["sources"][k])}',
-                         sr="source") for k in keys)
+                         sr="source") for k in once.values())
 
 
 def rows_for(d: dict, cities: list) -> list:
