@@ -265,7 +265,7 @@ input:focus-visible+.chip{outline:3px solid var(--focus);outline-offset:2px}
 .o-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:12px;border-top:1px dashed var(--line);font-size:var(--t-xs)}
 .chk{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ok-text)}
 .src{display:inline-flex;align-items:center;gap:4px;font-weight:600;margin-left:auto}
-.code{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 6px 6px 12px;border-radius:var(--r-2);border:1.5px dashed var(--accent-line);background:transparent;color:var(--text);cursor:pointer;font:inherit;text-align:left}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 6px 6px 12px;border-radius:var(--r-2);border:1.5px dashed var(--accent-line);background:transparent;color:var(--text);cursor:pointer;font:inherit;text-align:left}
 .code-l{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
 .code code{font:700 1rem/1 var(--font-code);letter-spacing:.06em}
 .code-a{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:var(--t-sm);font-weight:700}
@@ -341,7 +341,7 @@ input:checked+.chip{font-weight:600}
 .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
 .tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}
 .tbl tr:last-child{border-bottom:0}
-.tbl td{border:0;padding:3px 16px;display:grid;grid-template-columns:7.5rem 1fr;gap:8px}
+.tbl td{border:0;padding:3px 16px;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
 .tbl td::before{content:attr(data-l);font-size:var(--t-xs);color:var(--text-3);font-weight:600}
 }
 .o-quote{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--line);background:var(--surface-2);border-radius:0 var(--r-1) var(--r-1) 0;font-size:var(--t-sm);color:var(--text-2)}
@@ -356,6 +356,7 @@ input:checked+.chip{font-weight:600}
 .prose ul,.prose ol{padding-left:1.2em;display:grid;gap:6px}
 .prose strong{color:var(--text)}
 .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.which{display:grid;gap:12px}
 .links a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);text-decoration:none;color:var(--text);font-weight:500}
 .log-1{grid-template-columns:1fr!important;max-width:var(--measure)}
 @media (max-width:899px){.tbl caption{display:block}}
