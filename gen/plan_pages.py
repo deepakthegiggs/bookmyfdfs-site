@@ -212,8 +212,9 @@ SPARE_DAYS = 7   # decision 162: 7 more days, kept out of view, so the browser c
 
 
 def calendar_data(offers: list, today: date, n: int = 7) -> dict:
-    """Per day: book (day-specific booking offers), show (show-day offers), ends, resets. Plus the every-day and
-    no-days groups, said once. Pure: tests call it directly."""
+    """Per day: book (day-specific booking offers), show (show-day offers), ends, resets, and the every-day offers still
+    running. Plus the every-day and no-days groups, said once. Pure: tests call it directly.
+    Decision 207: a day never lists an offer whose terms end before it (DBS Vantage ends 31 Dec, so not on Fri 1 Jan)."""
     movie = sorted([o for o in offers if o.is_movie], key=g.home_order)
     every = [o for o in movie if "any" in o.days]
     nodays = [o for o in movie if "any" not in o.days and not g.day_keys(o)]
@@ -222,17 +223,18 @@ def calendar_data(offers: list, today: date, n: int = 7) -> dict:
     days = []
     for d in week(today, n):
         k = DAYS[d.weekday()]
-        named = [o for o in movie if "any" not in o.days and k in g.day_keys(o)]
+        named = [o for o in movie if "any" not in o.days and k in g.day_keys(o) and g.runs_on(o, d)]
         days.append({"date": d, "key": k,
                      "book": [o for o in named if o.day_basis != "show"],
                      "show": [o for o in named if o.day_basis == "show"],
+                     "every": [o for o in every if g.runs_on(o, d)],
                      "ends": [o for o in movie if o.valid_to == d],
-                     "resets": [o for o, _ in resets] if d.day == 1 else []})
+                     "resets": [o for o, _ in resets if g.runs_on(o, d)] if d.day == 1 else []})
     return {"days": days, "every": every, "nodays": nodays, "resets": resets, "rolling": rolling, "movie": movie}
 
 
-def _day_cell(x: dict, n_every: int, spare: bool = False) -> str:
-    d, k = x["date"], x["key"]
+def _day_cell(x: dict, spare: bool = False) -> str:
+    d, k, n_every = x["date"], x["key"], len(x["every"])
     parts = ""
     if x["book"]:
         parts += '<p class="cl-h">Book this day</p>' + _list(
@@ -285,14 +287,15 @@ def calendar_desc(site, rng: str, stamp, tied: list, every: list) -> str:
 def _cal_answer(days: list, c: dict, movie: list):
     """(range, answer html, tied offers) for one 7-day window of the calendar (decision 194)."""
     first, last = days[0]["date"], days[-1]["date"]
+    every, nodays = days[0]["every"], [o for o in c["nodays"] if g.runs_on(o, first)]   # decision 207: still running that day
     rng = f"{g.fmt_dm(first)} to {g.fmt_dm(last)}"
     tied = sorted({o.id: o for x in days for o in x["book"] + x["show"]}.values(), key=g.home_order)
-    reset_day = next((x["date"] for x in days if x["resets"]), None)
+    reset_day, resets = next(((x["date"], x["resets"]) for x in days if x["resets"]), (None, []))
     ends = [o for x in days for o in x["ends"]]
     bits = []
     for o in tied:
         ks = sorted(g.day_keys(o), key=g.DAY_IDX.get)
-        dd = [x["date"] for x in days if x["key"] in ks]
+        dd = [x["date"] for x in days if x["key"] in ks and g.runs_on(o, x["date"])]
         when = " and ".join(f"{g.DAY[DAYS[d.weekday()]]}, {g.fmt_dm(d)}" for d in dd)
         verb = "book on" if o.day_basis == "booking" else "for shows on" if o.day_basis == "show" else "on"
         bits.append(f"{g.who(o)} ({verb} {when})")
@@ -301,10 +304,10 @@ def _cal_answer(days: list, c: dict, movie: list):
                   + ((f"{len(tied)} offer{'s' if len(tied) != 1 else ''} depend{'s' if len(tied) == 1 else ''} on the day: "
                       f"{g.E(g.join_and(bits))}. " if len(tied) <= 3 else
                       f"{len(tied)} offers depend on the day: see each day below. ") if tied else "No offer is tied to a day this week. ")
-                  + f"{len(c['every'])} work{'s' if len(c['every']) == 1 else ''} every day"
-                  + (f"; {len(c['nodays'])} don't name days" if c["nodays"] else "") + ". "
+                  + f"{len(every)} work{'s' if len(every) == 1 else ''} every day"
+                  + (f"; {len(nodays)} don't name days" if nodays else "") + ". "
                   + (f"A new calendar month starts {g.fmt_dm(reset_day)}: the monthly limit restarts for "
-                     f"{len(c['resets'])} offer{'s' if len(c['resets']) != 1 else ''}. " if reset_day else "")
+                     f"{len(resets)} offer{'s' if len(resets) != 1 else ''}. " if reset_day else "")
                   + (f"{len(ends)} end{'s' if len(ends) == 1 else ''} in these 7 days." if ends else "No offer ends in these 7 days."))
     else:
         answer = f"<strong>{g.E(rng)}:</strong> no movie offer passes our checks right now."
@@ -322,11 +325,15 @@ def calendar_page(site, offers: list, today: date):
     alts = "".join(f'<template data-cl-ans="{w[0]["date"].isoformat()}" data-rng="{g.E(r)}">{a}</template>'
                    for w in (all_days[i:i + 7] for i in range(1, len(all_days) - 6))
                    for r, a, _ in [_cal_answer(w, c, movie)])
-    grid = "".join(_day_cell(x, len(c["every"]), i >= 7) for i, x in enumerate(all_days))
-    every = _list([(o, "", "") for o in c["every"]], 6, "cl-ul cl-list") if c["every"] else ""
-    nod = _list([(o, "", "") for o in c["nodays"]], 6, "cl-ul cl-list") if c["nodays"] else ""
+    grid = "".join(_day_cell(x, i >= 7) for i, x in enumerate(all_days))
+    # decision 207: an offer that ends inside the 14 dates says so where the page lists it without a date
+    until = lambda o: f"until {g.fmt_dm(o.valid_to)}" if o.valid_to and o.valid_to <= all_days[-1]["date"] else ""
+    every = _list([(o, until(o), "") for o in c["every"]], 6, "cl-ul cl-list") if c["every"] else ""
+    nod = _list([(o, until(o), "") for o in c["nodays"]], 6, "cl-ul cl-list") if c["nodays"] else ""
+    first_next = (today.replace(day=1) + timedelta(days=32)).replace(day=1)
+    over = lambda o: f" Ends {g.fmt_dm(o.valid_to)}, before the next restart." if not g.runs_on(o, first_next) else ""
     mq = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.times(o.monthly_limit).lower())}. '
-                 f'<q>{g.E(q)}</q></li>' for o, q in c["resets"])
+                 f'<q>{g.E(q)}</q>{g.E(over(o))}</li>' for o, q in c["resets"])
     roll = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.times(o.monthly_limit).lower())}.</li>'
                    for o in c["rolling"])
     body = (f'<section class="wrap block" aria-labelledby="h-cal"><div class="sec-head"><h2 id="h-cal">The next 7 days</h2>'

@@ -336,6 +336,14 @@ def next_day(today: date, key: str) -> date:
     return today + timedelta(days=(DAY_IDX[key] - today.weekday()) % 7)
 
 
+def runs_on(o: Offer, d: date) -> bool:
+    """Decision 207: the offer's own dates include day d. A list for a later day never shows an offer that ends before it."""
+    return not (o.valid_from and d < o.valid_from) and not (o.valid_to and d > o.valid_to)
+
+
+NONE_LEFT = "none left before it ends"   # decision 207: the offer's day doesn't come round again before its end date
+
+
 def day_keys(o: Offer) -> list:
     return [d for d in o.days if d in DAY_IDX]
 
@@ -350,6 +358,8 @@ def day_rule(o: Offer, today: date):
         k = keys[0]
         n = next_day(today, k)
         lead = f"Book on {DAY[k]}s only" if o.day_basis == "booking" else f"{DAY[k]}s only"
+        if not runs_on(o, n):
+            return ("wait", f"{lead} · {NONE_LEFT}")
         return ("wait", f"{lead} · {'next ' if n != today else ''}{DAY[k][:3]} {fmt_dm(n)}")
     if keys:
         return ("wait", " & ".join(DAY[k][:3] for k in sorted(keys, key=DAY_IDX.get)) + " only")
@@ -443,6 +453,8 @@ def gate(o: Offer, today: date) -> str | None:
     if o.day_basis == "booking" and len(keys) == 1:
         n = next_day(today, keys[0])
         tail = " The show can be any day." if "any" in o.show_days else ""
+        if not runs_on(o, n):
+            return f"Book on a {DAY[keys[0]]} ({NONE_LEFT}).{tail}"
         return f"Book on a {DAY[keys[0]]} ({'next: ' if n != today else ''}{fmt_dm(n)}).{tail}"
     if o.requires_purchase:
         m = re.search(r"\((\d+)\)\s+discounted tickets", o.quota_note or "")
@@ -953,7 +965,9 @@ GUARD_JS = ("(function(){var q=/[?&]fdfs_now=(\\d+)/.exec(location.search),n=q?+
             "c.querySelectorAll('.today').forEach(function(x){x.hidden=true})});"
             "document.querySelectorAll('[data-next]').forEach(function(e){var c=e.closest('[data-checked]'),"
             "s=new Date(i.getTime()+('sun mon tue wed thu fri sat'.indexOf(e.dataset.next)/4-i.getUTCDay()+7)%7*D);"
-            "if(!c||!c.classList.contains('stale'))e.textContent=s.getUTCDate()+' '+s.toUTCString().slice(8,11)})})();")
+            # decision 207: "Sat 26 Dec" never rolls to a date after the offer ends (the next build says none is left)
+            "if(!c||!c.classList.contains('stale')&&s.toISOString().slice(0,10)<=(c.dataset.validTo||'9'))"
+            "e.textContent=s.getUTCDate()+' '+s.toUTCString().slice(8,11)})})();")
 HEAD_JS = ("(function(){var d=document.documentElement,q=/[?&]theme=(light|dark)/.exec(location.search),t=null;d.classList.add('js');"
            "try{t=localStorage.getItem('fdfs-theme')}catch(e){}if(q)t=q[1];if(t)d.setAttribute('data-theme',t)})();")
 # Shared by every page: the theme toggle; Copy (a button: it never navigates or opens anything; "✓ Copied" for 2 s,
@@ -1751,7 +1765,9 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
     # which-day strip: the next 7 days from today (IST). The big number is the DATE; the caption is how many offers
     # you'll see after tapping it: offers bookable that weekday PLUS those whose terms name no days (always shown).
     nodays = sum(1 for o in movie if not day_keys(o) and "any" not in o.days)
-    counts = {k: sum(1 for o in movie if "any" in o.days or k in day_keys(o) or (not day_keys(o) and "any" not in o.days))
+    # decision 207: each weekday here is one of the next 7 dates, so an offer that ends before that date isn't counted
+    counts = {k: sum(1 for o in movie if runs_on(o, next_day(today, k))
+                     and ("any" in o.days or k in day_keys(o) or (not day_keys(o) and "any" not in o.days)))
               for k in ("mon", "tue", "wed", "thu", "fri", "sat", "sun")}
     cells = ""
     for i in range(7):
@@ -3342,6 +3358,12 @@ def weekday_sets(offers: list) -> dict:
     return {k: [o for o in movie if k in day_keys(o)] for k in DAY_IDX if any(k in day_keys(o) for o in movie)}
 
 
+def day_left(offers: list, k: str, today: date) -> tuple[list, list]:
+    """Decision 207: (offers that still run on the next such weekday, today included; those that end before it)."""
+    n = next_day(today, k)
+    return [o for o in offers if runs_on(o, n)], [o for o in offers if o.valid_to and o.valid_to < n]
+
+
 def day_path(k: str) -> str:
     return f"/offers-on/{DAY[k].lower()}/"
 
@@ -3373,6 +3395,13 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
     day = DAY[k]
     path = day_path(k)
     movie = [o for o in offers if o.is_movie]
+    # decision 207: "works on a Friday" needs a Friday left before the offer ends; the page stays up either way
+    left, over = day_left(movie, k, today)
+    if any("any" in o.days or k in day_keys(o) for o in left):   # never an empty page: with nothing left, it stays as it was
+        named, movie = day_left(named, k, today)[0], left
+    else:
+        over = []
+    over = sorted([o for o in over if k in day_keys(o) or not day_keys(o)], key=lambda o: (o.valid_to, o.id))
     every = sorted([o for o in movie if "any" in o.days], key=lambda o: (-cap_num(o), o.id))
     named = sorted(named, key=lambda o: (-cap_num(o), o.id))
     unstated = sorted([o for o in movie if not day_keys(o) and "any" not in o.days], key=lambda o: o.id)
@@ -3403,9 +3432,12 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
     tbl = table(rows, ["Card or pass", "Where", "Benefit", "Cap", "Which day counts", "Key condition", "Terms"],
                 f"Movie offers that work on a {day}, checked {fmt_stamp(stamp)}", named + every)
     body = (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">Every offer that works on a {day}</h2>'
-            f'<p class="meta">{day}-only first, then every day; highest cap first</p></div>{tbl}</section>' + explain
-            + f'<section class="wrap block" aria-labelledby="h-only"><div class="sec-head"><h2 id="h-only">Only on {day}s</h2></div>'
-            f'<div class="grid">{"".join(offer_card(site, o, today, warn, path) for o in named)}</div></section>')
+            f'<p class="meta">{day}-only first, then every day; highest cap first</p></div>{tbl}'
+            + (f'<p class="log-one">Not counted here, because the terms end before {day}, {fmt_dm(next_day(today, k))}: '
+               + "; ".join(f'<a href="{offer_path(o.id)}">{E(who(o))} on {E(where(o))}</a> (ends {E(fmt_dm(o.valid_to))})' for o in over)
+               + ".</p>" if over else "") + "</section>" + explain
+            + (f'<section class="wrap block" aria-labelledby="h-only"><div class="sec-head"><h2 id="h-only">Only on {day}s</h2></div>'
+            f'<div class="grid">{"".join(offer_card(site, o, today, warn, path) for o in named)}</div></section>' if named else ""))
     if unstated:
         body += (f'<section class="wrap block" aria-labelledby="h-un"><div class="sec-head"><h2 id="h-un">Days not stated</h2></div>'
                  f'<p class="log-one">These terms name no days, so they may work on a {day} too. Read them before you book.</p><ul class="plain">'

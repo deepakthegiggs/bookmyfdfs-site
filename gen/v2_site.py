@@ -633,6 +633,7 @@ def build_v2(site, pages: list, offers: list, spots: list, now: datetime, out: P
         vs.append(list_page(site, live, f"/card/{s}/", c["offers"], now, today, v2paths, c["name"]))
     for k in sorted(wsets, key=g.DAY_IDX.get):
         named = [o for o in offers if o.is_movie and (k in g.day_keys(o) or "any" in o.days)]
+        named = g.day_left(named, k, today)[0]   # decision 207
         vs.append(list_page(site, live, g.day_path(k), named, now, today, v2paths, g.DAY[k]))
     ny = site.cfg.get("not_yet_listed") or []
     vs.append(list_page(site, live, "/best-card-for-movie-tickets/", [o for o in offers if o.is_movie], now, today, v2paths, "Best card",
