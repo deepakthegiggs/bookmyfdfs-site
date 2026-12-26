@@ -50,7 +50,7 @@ var items = $$('#offers .offer, .spot').map(function (el) {
     t = $$('.o-head,.o-value,.sp-h,.o-chips,.sp-plat,code', el).map(function (x) { return x.textContent; }).join(' '),
     c = /₹([\d,]+)/.exec(($('.o-cap', el) || {}).textContent || '');
   if (/2nd ticket free|buy ?(1|one) get ?(1|one)|bogo|1 ticket off/i.test(t)) t += ' bogo free';
-  return {el: el, v: v, end: ds.validTo, type: ds.type, app: ds.app, bank: ds.bank, code: !!$('code', el), t: norm(t),
+  return {el: el, v: v, end: v && ds.validTo, type: ds.type, app: ds.app, bank: ds.bank, code: !!$('code', el), t: norm(t),
     days: !days.length || days[0] === 'any' ? null : days, cap: c ? +c[1].replace(/,/g, '') : 0,
     who: v ? $('.o-who', el).textContent : '', r: v ? adapt(el) : null};
 });
@@ -204,7 +204,8 @@ function hit(it, e) {
   if (e.mode === 'nocard' && (it.v ? it.r.req !== false : it.type === 'card')) return false;
   if (e.mode === 'mine' && (it.v ? it.r.req === false || !reason(it, e)[0] : !picked(it.bank).length)) return false;
   if (['bank', 'app', 'type'].some(function (g) { return e[g].length && e[g].indexOf(it[g]) < 0; })) return false;
-  /* decision 207: each weekday on the strip is one of the next 7 dates, so an offer that ends before that date isn't on it */
+  /* decision 207: each weekday on the strip is one of the next 7 dates, so a checked offer that ends before that date isn't on it.
+     Spotted leads aren't filtered by end date here: the home block picks its newest 3 rows by CSS */
   if (DB.length && e.day.length && !e.day.some(function (k) {
     return (it.end || '9') >= dayBtn(k).dataset.date && (my || !it.days || it.days.indexOf(k) >= 0);
   })) return false;
