@@ -2836,13 +2836,16 @@ def offer_title_cands(o: Offer, tail: str = "") -> list[str]:
     card name ("HDFC Bank Diners Club Privilege offer" becomes "HDFC Bank Diners Club Privilege BookMyShow offer"), so it
     carries the words people search for ("<card> BookMyShow offer"). A flat ₹ amount with no stated cap drops the
     "cap: see terms" (as decision 174 does in running text), and a long multi-card name shortens to "+ N more" rather
-    than being cut mid-word. Every word comes from the offer's own fields."""
+    than being cut mid-word. Every word comes from the offer's own fields.
+    Decision 208: a single long card name is back to "<card> offer" (182's kill rule); the other two parts of 182 stay."""
     app, w, sw = app_name(o), what_full(o), short_who(o)
     name = f"{who(o)} on {app}: {w}"
     capped = [f"{name}, {cap(o)}{tail}"] if cap_tail(o) else []
     cands = capped + [f"{name}{tail}"]
     if sw != who(o):
         cands += [f"{sw} on {app}: {w}{tail}"]
+    if sw == who(o):
+        cands += [f"{who(o)} offer{tail}"]
     cands += [f"{who(o)} {app} offer{tail}", f"{sw} {app} offer{tail}"]
     if sw != who(o):
         v0 = o.variants[0].title() if o.variants[0].islower() else o.variants[0]

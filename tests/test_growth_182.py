@@ -1,5 +1,5 @@
 """Decision 182 (growth agent, 5 Dec 2026): an offer page's title keeps the app, and the benefit where it fits, before
-falling back to the bare card name; a long multi-card name shortens to "+ N more" instead of being cut mid-word; a flat
+falling back to the bare card name (that fallback went back to "<card> offer" in decision 208); a long multi-card name shortens to "+ N more" instead of being cut mid-word; a flat
 rupee amount with no stated cap drops "cap: see terms"."""
 import sys
 import unittest
@@ -22,9 +22,9 @@ def title(o, tail=""):
 
 
 class OfferTitle(unittest.TestCase):
-    def test_long_card_name_keeps_the_app(self):
+    def test_long_card_name_falls_back_to_the_card(self):
         t = title(offer("HDFC Bank", ["Diners Club Privilege"]))
-        self.assertEqual(t, "HDFC Bank Diners Club Privilege BookMyShow offer · FDFS")
+        self.assertEqual(t, "HDFC Bank Diners Club Privilege offer · FDFS")
 
     def test_short_name_keeps_benefit_and_cap(self):
         t = title(offer("ICICI", ["Sapphiro"], cap_text="up to ₹500"))
@@ -42,9 +42,9 @@ class OfferTitle(unittest.TestCase):
         self.assertEqual(t, "RBL Bank Insignia on BookMyShow: ₹500 off · FDFS")
         self.assertNotIn("see terms", t)
 
-    def test_district_offer_names_district(self):
+    def test_two_card_name_falls_back_to_the_cards(self):
         t = title(offer("IDFC FIRST", ["Wealth", "Diamond Reserve"], platform="district"))
-        self.assertEqual(t, "IDFC FIRST Wealth / Diamond Reserve District offer · FDFS")
+        self.assertEqual(t, "IDFC FIRST Wealth / Diamond Reserve offer · FDFS")
 
     def test_every_title_fits_and_ended_tail_kept(self):
         o = offer("HDFC Bank", ["Diners Club Privilege"])
