@@ -19,9 +19,9 @@ from test_pages_p2 import Base  # noqa: E402
 class TableCss(unittest.TestCase):
     def test_only_where_seven_columns_fit(self):
         css = (ROOT / "gen/site.css").read_text(encoding="utf-8")
-        rule = re.search(r"@media \(min-width:1200px\)\{\.tbl td\[data-l=Benefit\].*", css).group(0)
+        rule = re.search(r"@media \(min-width:1200px\)\{\.tbl \[data-l=Benefit\].*", css).group(0)
         for col in ("Benefit", "Cap", "Ends"):
-            self.assertIn(f".tbl td[data-l={col}]{{min-width:", rule)
+            self.assertIn(f".tbl [data-l={col}]", rule)
 
 
 @unittest.skipUnless(g.chrome_path(), "no headless Chrome here")

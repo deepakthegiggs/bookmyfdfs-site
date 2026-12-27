@@ -2041,7 +2041,8 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         "".join(f'<li><a href="/bank/{slug}/{APPS[k][0]}/">{E(short)} on {E(APPS[k][1])}</a></li>' for k in site.bank_apps.get(slug, [])) + \
         ('<li><a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     share_t = (f"{name} movie offers: " + "; ".join(f"{who(o)} on {where(o).split(' · ')[0]}, {what(o)} {cap(o)}"
-                                                    + day_rule(o).replace("when you book", "book") for o in movie[:3])
+                                                    + (day_rule(o).replace("when you book", "book") or (" (no day left before it ends)" if no_day_left(o, today) else ""))
+                                                    for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
     body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}</section>
 <section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>

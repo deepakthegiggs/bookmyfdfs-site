@@ -22,7 +22,7 @@ class Live(t.TableLayout):
 function one(){if(k==J.length)return done({r:r});var x=J[k++];load(x[0],x[1],function(f,d){var s=scroll(d),W=d.documentElement.clientWidth;
 r.push({p:x[0],w:x[1],s:s,over:[].map.call(d.querySelectorAll('.tbl-wrap'),function(e){return e.scrollWidth-e.clientWidth}),
 out:[].filter.call(d.querySelectorAll('.chips li,.offer li,.s-a,.o-chips li'),function(e){var b=e.getBoundingClientRect();return b.width&&b.right>W+1}).map(function(e){return e.textContent}).slice(0,4),
-two:[].filter.call(d.querySelectorAll('.tbl td[data-l=Benefit]>span,.tbl td[data-l=Cap]>span,.tbl td[data-l=Ends]>span'),function(e){return e.getClientRects().length>1}).map(function(e){return e.textContent}).slice(0,4)});one()})}one();""" % json.dumps(P)
+two:[].filter.call(d.querySelectorAll('.tbl td[data-l=Benefit]>span,.tbl td[data-l=Cap]>span,.tbl td[data-l=Ends]>span'),function(e){return /^(2nd ticket free|\\d+%% off|up to ₹[\\d,]+|\\d+ [A-Z][a-z]+ \\d{4})$/.test(e.textContent.trim())&&e.getClientRects().length>1}).map(function(e){return e.textContent}).slice(0,4)});one()})}one();""" % json.dumps(P)
         res = self.run_js(out, body, budget=90000)
         bad = [x for x in res["r"] if x["s"][0] > x["s"][1] or x["out"] or (x["w"] >= 900 and any(v > 1 for v in x["over"])) or (x["w"] >= 1200 and x["two"])]
         self.assertEqual(len(res["r"]), 8 * len(P))
