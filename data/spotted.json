@@ -1,5 +1,41 @@
 [
  {
+  "id": "kotak-bank-pvr-kotak-bank-cards-magicpvrinox",
+  "issuer": "Kotak Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Kotak Bank Cards: Buy 1 Get 1 movie tickets",
+  "quote": "BUY 1 GET 1 FREE BOGO Offer - Buy 1 Get 1 Movie Ticket With Kotak Bank Cards",
+  "source_url": "https://www.grabon.in/pvrcinemas-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2026-12-31",
+  "code": "MAGICPVRINOX",
+  "confidence": "medium",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
+  "id": "axis-bank-pvr-delight-debit-card",
+  "issuer": "Axis Bank",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "Axis Bank Delight Debit Card: 50% discount up to Rs 250 on movie tickets",
+  "quote": "Get 50% discount up to Rs 250 on Axis Bank Delight Debit Card. Minimum 1 movie ticket needs to be purchased in a transaction to avail the offer.",
+  "source_url": "https://www.grabon.in/pvrcinemas-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": null,
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "visa-district-eligible-visa-infinite-privilege-credit-cards-visaprivilege",
   "issuer": "Visa",
   "kind": "card",
@@ -229,7 +265,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-27T00:30:23+05:30",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -284,42 +320,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-18T04:13:36+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "bookmyshow-take100",
-  "issuer": "BookMyShow",
-  "kind": "code",
-  "platform": "bookmyshow",
-  "headline": "BookMyShow: Get Rs 100 Off on your movie tickets",
-  "quote": "Get Rs 100 Off on your movie tickets. This code is valid on the purchase of tickets for Movies/Plays/Concert/Sports available on the BMS website. This is valid for the users for which the communication has been sent.",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": "2027-01-31",
-  "code": "TAKE100",
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "bookmyshow-bms125",
-  "issuer": "BookMyShow",
-  "kind": "code",
-  "platform": "bookmyshow",
-  "headline": "BookMyShow: Get Instant Discount of Upto Rs 125 on Min 2 Movie Tickets",
-  "quote": "Get up to Rs 125 OFF (or up to 50% OFF transaction value, whichever is lower) on 2+ movie tickets. Redeem the coupon code at the checkout page.",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": "2027-01-31",
-  "code": "BMS125",
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -751,7 +751,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-26T02:39:20+05:30",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -992,7 +992,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-26T02:39:20+05:30",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
   "notes": "Quote joins table cells. Cap not stated."
  },
  {
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-26T02:39:20+05:30",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1056,7 +1056,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2028-03-31",
   "code": null,
-  "spotted_at": "2026-12-17T06:22:41+05:30",
+  "spotted_at": "2026-12-28T00:31:21+05:30",
   "notes": "Row is 'Bank of India Rupay Credit Card'. Hans India lists BOI RuPay Select flat ₹250."
  },
  {
