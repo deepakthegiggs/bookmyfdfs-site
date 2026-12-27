@@ -348,6 +348,13 @@ def day_keys(o: Offer) -> list:
     return [d for d in o.days if d in DAY_IDX]
 
 
+def no_day_left(o: Offer, today: date) -> bool:
+    """Decision 209: the terms name days, and none of them comes round again before the end date (DBS Vantage, Friday to
+    Sunday, ends Thu 31 Dec: from Mon 28 Dec nobody can use it, though the terms still list it)."""
+    keys = [] if "any" in o.days else day_keys(o)
+    return bool(keys and o.valid_to) and all(next_day(today, k) > o.valid_to for k in keys)
+
+
 def day_rule(o: Offer, today: date):
     """The day rule as one chip: ('ok'|'wait'|'none', text). Static-safe (never 'today'); 'next Sat 28 Nov' is
     rewritten in the browser to the visitor's next such day by the freshness guard."""
@@ -362,7 +369,8 @@ def day_rule(o: Offer, today: date):
             return ("wait", f"{lead} · {NONE_LEFT}")
         return ("wait", f"{lead} · {'next ' if n != today else ''}{DAY[k][:3]} {fmt_dm(n)}")
     if keys:
-        return ("wait", " & ".join(DAY[k][:3] for k in sorted(keys, key=DAY_IDX.get)) + " only")
+        return ("wait", " & ".join(DAY[k][:3] for k in sorted(keys, key=DAY_IDX.get)) + " only"
+                + (f" · {NONE_LEFT}" if no_day_left(o, today) else ""))
     return ("none", "Days not stated")
 
 
@@ -467,10 +475,11 @@ def gate(o: Offer, today: date) -> str | None:
     return None
 
 
-def day_limit(o: Offer, clause: bool = False) -> str | None:
+def day_limit(o: Offer, clause: bool = False, today: date | None = None) -> str | None:
     """decision 200: a day rule that a single booking day (gate) doesn't already say: 'Friday, Saturday or Sunday
     only', 'Wednesday shows only'; as a clause 'on a Friday, Saturday or Sunday', 'for Wednesday shows'. Show days
-    are named as shows only when the terms count the show day; otherwise the days are named without a basis."""
+    are named as shows only when the terms count the show day; otherwise the days are named without a basis.
+    decision 209: with `today`, the full rule also says when none of those days is left before the offer ends."""
     if "any" in o.days:
         return None
     keys = sorted(day_keys(o), key=DAY_IDX.get)
@@ -478,15 +487,19 @@ def day_limit(o: Offer, clause: bool = False) -> str | None:
         return None
     names = [DAY[k] for k in keys]
     days = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+    over = f" ({NONE_LEFT})" if today and not clause and no_day_left(o, today) else ""
     if o.day_basis == "show":
-        return f"for {days} shows" if clause else (f"{days} shows only" if len(names) == 1 else f"Shows on {days} only")
-    return f"on a {days}" if clause else f"{days}{'s' if len(names) == 1 else ''} only"
+        return f"for {days} shows" if clause else (f"{days} shows only" if len(names) == 1 else f"Shows on {days} only") + over
+    return f"on a {days}" if clause else f"{days}{'s' if len(names) == 1 else ''} only{over}"
 
 
 def gate_short(o: Offer, today: date) -> str | None:
-    """The gate as a clause inside a sentence: 'when you book on a Saturday'. A day rule comes first (decision 200)."""
+    """The gate as a clause inside a sentence: 'when you book on a Saturday'. A day rule comes first (decision 200),
+    and says when no such day is left (decision 209): the answer is quoted without the table under it."""
     g = _gate_short(o, today)
     d = day_limit(o, clause=True)
+    if no_day_left(o, today):
+        return ", ".join(x for x in ((d, NONE_LEFT, g) if d else (g, NONE_LEFT)) if x)
     if not d:
         return g
     if not g:
@@ -579,7 +592,7 @@ def key_condition(o: Offer, today: date, days: bool = True) -> str:
     """The ONE condition that trips people up. Never a tautology like 'Premier cardholders only'. A day rule that the
     gate doesn't already say leads (decision 200), unless the table has its own day column (days=False)."""
     g = gate(o, today)
-    d = day_limit(o) if days else None
+    d = day_limit(o, today=today) if days else None
     if d:
         then = g or (times(o.monthly_limit) if o.monthly_limit else None)
         return f"{d}; {then[0].lower() + then[1:]}" if then else d
@@ -1713,15 +1726,18 @@ def meta_desc(desc: str, n: int = DESC_MAX) -> str:
     return cut + "…"
 
 
-def search_example(movie: list) -> str:
+def search_example(movie: list, today: date | None = None) -> str:
     """The search box's example (decision 162): built from a listed offer, so typing it always finds one. A bank, a
-    day the offer allows (an every-day or no-day offer fits any day: Saturday reads naturally) and its app."""
+    day the offer allows (an every-day or no-day offer fits any day: Saturday reads naturally) and its app. Decision 209:
+    the day has to come round before the offer ends, since the page filters by date ("dbs fri bms" found 0 on 27 Dec)."""
     for o in movie:
         if not o.is_bank:
             continue
         app = {"bms": "bms", "district": "district"}.get(o.platform)
         dk = day_keys(o)
-        day = dk[0] if dk else "sat"
+        day = next((k for k in dk or ["sat"] if not today or runs_on(o, next_day(today, k))), None)
+        if not day:
+            continue
         return " ".join(x for x in (bank_id(o.issuer), day, app) if x)
     return "sat bms"
 
@@ -1827,7 +1843,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
     filter_css = (",".join(css) + "{display:none}" if css else "") + \
         "body:has(.filters input:not([value=\"all\"]):checked) .also{display:none}"
     # search, "My cards" and the applied bar only appear with JS (a control that can't work is never shown)
-    eg = search_example(movie)
+    eg = search_example(movie, today)
     find = (f'<div class="find" data-find hidden><div class="q-wrap" data-eg="{E(eg)}"><label class="sr" for="q">Search offers by bank, card, app or day</label>'
             f'{icon("search")}<input id="q" type="search" autocomplete="off" '
             f'spellcheck="false" enterkeyhint="search" aria-describedby="q-h"></div>'
@@ -1943,7 +1959,9 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         # decision 178: a long list reads as a wall inside the ticket; the answer names the top 3 (by cap) and points
         # to the table below for the rest, which lists every offer
         shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
-        answer = (f"<strong>Yes.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
+        # decision 209: every offer here names days and none is left before it ends: the bank still lists it, nobody can use it
+        over = f"Yes, but no day is left to use {'it' if len(movie) == 1 else 'them'}" if all(no_day_left(o, today) for o in movie) else "Yes"
+        answer = (f"<strong>{over}.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
                   f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(shown))}.{E(end)}")
         apps_t = " & ".join(apps_l) + (" offers" if len(apps_l) > 1 else " offer")
         dated = [f"{name} {apps_t}: {what(best)} {cap(best)} ({dm})"]
@@ -1974,7 +1992,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     b1g1 = "buy 1 get 1 " if movie and all(what(o) == "2nd ticket free" for o in movie) else ""
     # decision 174: "movie ticket offer", the words in the questions people ask ("SBI card movie ticket offer"); only movie
     # offers are counted here, so the words are true
-    desc = (f"Yes: {len(movie)} {name} {b1g1}movie ticket offer{'s' if len(movie) > 1 else ''} on {join_and(apps_l)}, checked {d}. "
+    desc = (f"{over}: {len(movie)} {name} {b1g1}movie ticket offer{'s' if len(movie) > 1 else ''} on {join_and(apps_l)}, checked {d}. "
             + ". ".join(bits) + "." + common) if movie else f"{name}: no movie ticket offer passes our checks on {d}."
     rows = [[f'<a href="#{E(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(key_condition(o, today)),
              E(fmt_day(o.valid_to)) if o.valid_to else "Not stated",
@@ -2023,7 +2041,8 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         "".join(f'<li><a href="/bank/{slug}/{APPS[k][0]}/">{E(short)} on {E(APPS[k][1])}</a></li>' for k in site.bank_apps.get(slug, [])) + \
         ('<li><a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     share_t = (f"{name} movie offers: " + "; ".join(f"{who(o)} on {where(o).split(' · ')[0]}, {what(o)} {cap(o)}"
-                                                    + day_rule(o).replace("when you book", "book") for o in movie[:3])
+                                                    + (day_rule(o).replace("when you book", "book") or (" (no day left before it ends)" if no_day_left(o, today) else ""))
+                                                    for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
     body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}</section>
 <section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>
@@ -2697,13 +2716,13 @@ def cards_text(o: Offer) -> str:
     return f"{o.issuer} {kind}"
 
 
-def days_plain(o: Offer) -> str:
+def days_plain(o: Offer, today: date | None = None) -> str:
     if "any" in o.days:
         return "Every day"
     keys = sorted(day_keys(o), key=DAY_IDX.get)
     if not keys:
         return "Not stated in the terms"
-    return " and ".join(f"{DAY[k]}s" for k in keys) + " only"
+    return " and ".join(f"{DAY[k]}s" for k in keys) + " only" + (f" ({NONE_LEFT})" if today and no_day_left(o, today) else "")
 
 
 def basis_text(o: Offer) -> str:
@@ -2755,7 +2774,7 @@ def min_text(o: Offer) -> str:
 
 
 def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
-    rows = [("Benefit", what(o)), ("Cap", cap(o)), ("Cards", cards_text(o)), ("Where", where(o)), ("Days", days_plain(o)),
+    rows = [("Benefit", what(o)), ("Cap", cap(o)), ("Cards", cards_text(o)), ("Where", where(o)), ("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Valid", validity_text(o)), ("Limit or quota", limit_text(o)),
             ("Minimum tickets", min_text(o))]
     if o.raw.get("max_benefit_per_booking"):
@@ -2861,6 +2880,8 @@ def offer_desc(o: Offer, name: str, today: date) -> str:
     Every word comes from the offer's own fields, as on the page's answer and receipt."""
     ct = cap_tail(o).strip()
     out = [f"{name}, {ct}." if ct else f"{name}."]
+    if no_day_left(o, today):   # decision 209: second, so the 160-character cut never drops it
+        out.append(f"No day is left to use it before it ends on {fmt_dm(o.valid_to)}.")
     if o.category != "membership" and o.variants_scope == "unstated":
         out.append("The terms don't list which cards.")   # the name already says "Select …"
     elif o.category != "membership" and o.variants_scope == "all":
@@ -2956,7 +2977,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     title = fit_title(offer_title_cands(o, tail))
     desc = (offer_desc(o, name, today)
             if live else f"Record of a {'movie' if o.is_movie else 'live event'} ticket offer that is no longer shown: {name}, {cap(o)}.")
-    key = facts([o]) + json.dumps(hist, sort_keys=True) + status
+    key = facts([o]) + json.dumps(hist, sort_keys=True) + status + (NONE_LEFT if live and no_day_left(o, today) else "")
     og = og_offer(o) if live else None
     return Page(path, title, desc, h1, answer, body, crumbs, stamp_kind, o.checked_at, key + alt, noindex=not live, og=og,
                 css=OFFER_CSS + PLAN.BP_CSS + GONE_CSS, extra_ld=[offer_ld(site, o, name, desc_short)] if live else [],
@@ -3248,7 +3269,7 @@ def check_day(o: Offer) -> str:
 
 def mini_receipt(site: "Site", o: Offer, today: date, card_link: str = "") -> str:
     """One offer on a card or weekday page: the benefit, the facts that decide it, the quoted clause, the dated check."""
-    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o)), ("Days", days_plain(o)),
+    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o)), ("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Minimum tickets", min_text(o)), ("Monthly limit", limit_text(o))]
     g = spend_gate(o.quota_note, today)
     if g:
@@ -3299,7 +3320,8 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
         extra = f" ({g})" if g else (f" ({times(o.monthly_limit).lower()})" if o.monthly_limit else "")
         parts.append(f"on {where(o)}, {what(o)}, {cap(o)}{extra}")
     none_on = [APPS[k][1] for k in APP_ORDER if not by_app[k]]
-    answer = (f"<strong>Yes: {n} checked movie offer{'s' if n != 1 else ''} for the {E(name)}</strong>, {E('; '.join(parts))}."
+    over = f"Yes, but no day is left to use {'it' if n == 1 else 'them'}" if mine and all(no_day_left(o, today) for o in mine) else "Yes"
+    answer = (f"<strong>{over}: {n} checked movie offer{'s' if n != 1 else ''} for the {E(name)}</strong>, {E('; '.join(parts))}."
               + (f" On {E(join_and(none_on))}: no checked offer for this card on {d}." if none_on else ""))
     # each app gets the same block, in the same order, whether or not it has an offer
     secs = ""
@@ -3338,8 +3360,8 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
                          f"{short} offers: BookMyShow & District ({dm})",
                          f"{short} movie offers (checked {dm})", f"{short} movie ticket offers"], CARD_TITLE_MAX)
     desc = (f"{name}: {n} checked movie ticket offer{'s' if n != 1 else ''}. "
-            + " ".join(f"{app_name(o)}: {what(o)}, {cap(o)}" + (f", {times(o.monthly_limit).lower()}" if o.monthly_limit else "") + "."
-                       for o in mine)
+            + " ".join(f"{app_name(o)}: {what(o)}, {cap(o)}" + (f", {times(o.monthly_limit).lower()}" if o.monthly_limit else "")
+                       + (" (no day left before it ends)" if no_day_left(o, today) else "") + "." for o in mine)
             + (f" {join_and(none_on)}: none checked." if none_on else "") + f" From the bank's terms, checked {d}.")
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
               "url": site.base + offer_path(o.id)} for i, o in enumerate(mine)]
