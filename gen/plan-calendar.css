@@ -34,6 +34,8 @@
 .cl-p{color:var(--text-2);margin-bottom:var(--s-3);max-width:var(--measure)}
 .cl-list{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 .cl-q{display:grid;gap:8px;padding-left:18px;margin-bottom:var(--s-4);max-width:var(--measure);font-size:var(--t-sm)}
+.tbl-wrap+.cl-un{margin-top:var(--s-4)}
+@media (max-width:899px){#spend th{display:block}} /* decision 211: the hidden heading row stays inside the page */
 .cl-q q{display:block;color:var(--text-2);font-style:italic}
 .cl-stale{margin-top:var(--s-3);color:var(--note-text)}
 @media (min-width:1024px){

@@ -438,6 +438,68 @@ def _spend_gate(note: str | None) -> str | None:
     return f"Needs ₹{amount:,} card spend in the previous {m}{cal} months" if m else f"Needs ₹{amount:,} card spend first"
 
 
+# ---------------------------------------------------------------- decision 211: which card spend counts, in dates
+_CAL_MONTHS = re.compile(r"\b(?:previous|preceding|past|last)\s+(?:3|three)\s+calendar\s+months\b", re.I)
+_THIS_FOR_NEXT = re.compile(r"\bcurrent calendar month\b.*\bnext month\b", re.I | re.S)
+_SPENDS_QUARTER = re.compile(r"\b(?:previous|preceding)\s+(?:calendar\s+|spends?\s+)?quarter\b", re.I)
+_N_MONTHS = re.compile(r"\b(?:previous|preceding|past|last)\s+(?:\d|three|six)\s+months\b", re.I)
+
+
+def month_start(d: date, n: int = 0) -> date:
+    """The 1st of the month n months from d's month."""
+    y, m = divmod(d.year * 12 + d.month - 1 + n, 12)
+    return date(y, m + 1, 1)
+
+
+def spend_amount(note: str | None) -> int | None:
+    """The rupees a spend rule asks for: '₹25,000', 'INR 25,000', 'Rs. 10,000', '25K'. Years are never amounts."""
+    note = tidy_pdf_text(note or "")
+    for rupee, num in re.findall(r"(₹|rs\.?\s*|inr\s*)?(\d{1,3}(?:,\d{3})+|\d{4,})", note, re.I):
+        n = int(num.replace(",", ""))
+        if rupee or "," in num or not 1900 <= n <= 2100:
+            return n
+    k = re.search(r"\b(\d{1,3})\s?K\b", note)
+    return int(k.group(1)) * 1000 if k else None
+
+
+def spend_dates(o: Offer, booking: date) -> tuple[date, date] | None:
+    """First and last day of the card spend that counts for a booking in `booking`'s month, only where the terms name
+    calendar months: 'the previous 3 calendar months', or 'spend in the current calendar month … the next month'.
+    None when the terms name no calendar months (ICICI's 'spends quarter'), or the rule starts after that month."""
+    note = o.quota_note
+    if not spend_gate(note):
+        return None
+    first = month_start(booking)
+    eff = effective_from(note)
+    if eff and eff >= month_start(booking, 1):
+        return None
+    back = 3 if _CAL_MONTHS.search(note) else 1 if _THIS_FOR_NEXT.search(note) else 0
+    return (month_start(first, -back), first - timedelta(days=1)) if back else None
+
+
+def spend_words(o: Offer) -> str | None:
+    """A window the terms name without calendar months, in their own words: 'the preceding spends quarter'."""
+    m = _SPENDS_QUARTER.search(o.quota_note or "") or _N_MONTHS.search(o.quota_note or "")
+    return f"the {m.group(0)}" if m else None
+
+
+def dm_range(a: date, b: date) -> str:
+    return f"{fmt_dm(a)} to {fmt_dm(b)}"
+
+
+def spend_counts(o: Offer, today: date) -> str | None:
+    """The 'Which spend counts' row: dates for a booking this month and next, or that the wording gives none."""
+    if not spend_gate(o.quota_note):
+        return None
+    nxt = month_start(today, 1)
+    bits = [f"in {m:%B}, spend from {dm_range(*w)}" for m in (month_start(today), nxt)
+            for w in [spend_dates(o, m)] if w and (m <= today or runs_on(o, m))]
+    if bits:
+        return "To book " + "; to book ".join(bits)
+    w = spend_words(o)
+    return f"The terms say “{w}”. The wording we hold doesn't give its dates" if w else "Dates not stated in the terms"
+
+
 def _gate_said(sentence: str) -> bool:
     """Decision 197: a quota-note sentence the Spend rule row already says in full (an amount and its window)."""
     g = _spend_gate(sentence)
@@ -1802,6 +1864,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
                  f'<button type="button" class="day-all" data-day="" aria-pressed="false" disabled>All days</button>'
                  + (f'<p class="days-n">Counts include {nodays} offer{"s" if nodays != 1 else ""} that don\'t name days: '
                     f'marked "Days not stated". Check their terms.</p>' if nodays else "")
+                 + PLAN.spend_home(movie, today)   # decision 211
                  + f'<p class="days-cal"><a href="/calendar/">Plan the week by day {icon("cal")}</a></p>'   # P3, decision 153
                  + "</div>") if movie else ""
     # filters: chips with 0 offers (checked or spotted) aren't built (no promise without an offer). With JS, counts go
@@ -1999,6 +2062,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
              ext(o.source_url, E(domain(o.source_url)))] for o in movie + events]
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Key condition", "Ends", "Terms"], f"{E(name)} offers, checked {fmt_stamp(stamp)}",
                 movie + events)
+    spend_html = PLAN.spend_line(movie, today)   # decision 211
     # decision 206: when 3 or more offers on one app each name one card, and that card has a page, they are one line with the
     # cards as links; a line each said "listed in the terms" fifteen times on the ICICI page
     def solo(o):
@@ -2044,12 +2108,12 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
                                                     + (day_rule(o).replace("when you book", "book") or (" (no day left before it ends)" if no_day_left(o, today) else ""))
                                                     for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
-    body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}</section>
+    body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}{spend_html}</section>
 <section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>
 <section class="wrap block" aria-labelledby="h-o"><div class="sec-head"><h2 id="h-o">Each offer, with its terms</h2></div><div class="grid">{cards}</div></section>
 <section class="wrap block" aria-labelledby="h-h"><div class="sec-head"><h2 id="h-h">History</h2><a class="more" href="/changes/">All changes {icon("arrow")}</a></div><ol class="log">{hist_html}</ol></section>
 {f'<section class="wrap block" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">More offers</h2></div><ul class="links">{related}</ul></section>' if related else ""}'''
-    key = facts(offers) + json.dumps(hist, sort_keys=True) + related + "".join(key_condition(o, today) for o in offers)
+    key = facts(offers) + json.dumps(hist, sort_keys=True) + related + "".join(key_condition(o, today) for o in offers) + spend_html
     og = og_hub(f"bank-{slug}", f"{short} movie offers", movie)
     kind, shown_at, note = read_stamp(offers, today)
     p = Page(path, title, desc, h1, answer, body, [("Offers", "/"), (f"{name} offers", path)], kind, shown_at, key, og=og,
@@ -2784,7 +2848,7 @@ def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
         rows.append(("Tickets", tl))
     g = spend_gate(o.quota_note, today)
     if g:
-        rows.append(("Spend rule", g))
+        rows += [("Spend rule", g), ("Which spend counts", spend_counts(o, today))]
     rows.append(("Code", o.code if o.code else "None stated in the terms"))
     other = [CONDITIONS[c] for c in o.conditions if c in CONDITIONS] + [f"Not valid: {x}" for x in o.excludes]
     if any(c.startswith("bins:") for c in o.conditions):
@@ -2977,7 +3041,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     title = fit_title(offer_title_cands(o, tail))
     desc = (offer_desc(o, name, today)
             if live else f"Record of a {'movie' if o.is_movie else 'live event'} ticket offer that is no longer shown: {name}, {cap(o)}.")
-    key = facts([o]) + json.dumps(hist, sort_keys=True) + status + (NONE_LEFT if live and no_day_left(o, today) else "")
+    key = facts([o]) + json.dumps(hist, sort_keys=True) + status + (NONE_LEFT if live and no_day_left(o, today) else "") + (spend_counts(o, today) or "" if live else "")
     og = og_offer(o) if live else None
     return Page(path, title, desc, h1, answer, body, crumbs, stamp_kind, o.checked_at, key + alt, noindex=not live, og=og,
                 css=OFFER_CSS + PLAN.BP_CSS + GONE_CSS, extra_ld=[offer_ld(site, o, name, desc_short)] if live else [],
@@ -3273,7 +3337,7 @@ def mini_receipt(site: "Site", o: Offer, today: date, card_link: str = "") -> st
             ("Booking or show day", basis_text(o)), ("Minimum tickets", min_text(o)), ("Monthly limit", limit_text(o))]
     g = spend_gate(o.quota_note, today)
     if g:
-        rows.append(("Spend rule", g))
+        rows += [("Spend rule", g), ("Which spend counts", spend_counts(o, today))]
     rows.append(("Valid", validity_text(o)))
     dl = "".join(f'<div class="rc-r"><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows)
     dc = deciding_clause(o)
@@ -3365,7 +3429,7 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
             + (f" {join_and(none_on)}: none checked." if none_on else "") + f" From the bank's terms, checked {d}.")
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
               "url": site.base + offer_path(o.id)} for i, o in enumerate(mine)]
-    key = facts(mine + all_cards + maybe) + json.dumps(sib) + "".join(key_condition(o, today) for o in mine)
+    key = facts(mine + all_cards + maybe) + json.dumps(sib) + "".join(key_condition(o, today) + (spend_counts(o, today) or "") for o in mine)
     # one offer: its benefit is the fact; several: how many and where (decision 158)
     og = og_hub(f"card-{slug}", name, mine,
                 " · ".join(og_benefit(mine[0]) + [app_name(mine[0])]) if n == 1 else "")
@@ -3582,7 +3646,7 @@ def guide_sections(site: "Site", offers: list) -> list:
     if fails:
         out.append(("fail", "Why did my card offer fail at checkout?",
                     "<p>These are the reasons the terms we've checked give, each with a real example.</p>" + "".join(
-                        f"<h3>{E(h)}</h3><p>{E(t)}</p>" + ex(p, 1) for h, t, p in fails)))
+                        f"<h3>{E(h)}</h3><p>{E(t)}{PLAN.SPEND_LINK if p is sg else ''}</p>" + ex(p, 1) for h, t, p in fails)))
     fp = [(o, first_span(o, "conditions:full_payment_on_card")) for o in movie if first_span(o, "conditions:full_payment_on_card")]
     nw = [(o, first_span(o, "conditions:no_wallet")) for o in movie if first_span(o, "conditions:no_wallet")]
     if fp or nw:
@@ -3900,7 +3964,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
                     key=order.index)
         if len(ks) >= 2:
             site.bank_apps[slug] = ks
-    site.plan_offers = offers
+    site.plan_offers = [o for o in offers if not no_day_left(o, today)] or offers   # decision 211: an example someone can still use
     site.plan_gone = {i: r for i, (r, _) in last_published(hist, cfg).items() if i not in {o.id for o in offers}}
     site.offers = offers
     cards = card_products(offers)

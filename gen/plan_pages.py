@@ -229,8 +229,101 @@ def calendar_data(offers: list, today: date, n: int = 7) -> dict:
                      "show": [o for o in named if o.day_basis == "show"],
                      "every": [o for o in every if g.runs_on(o, d)],
                      "ends": [o for o in movie if o.valid_to == d],
-                     "resets": [o for o, _ in resets if g.runs_on(o, d)] if d.day == 1 else []})
+                     "resets": [o for o, _ in resets if g.runs_on(o, d)] if d.day == 1 else [],
+                     "spend": [o for *_, os_ in spend_groups(movie, d)[0] for o in os_] if (d + timedelta(days=1)).day == 1 else []})
     return {"days": days, "every": every, "nodays": nodays, "resets": resets, "rolling": rolling, "movie": movie}
+
+
+# ---------------------------------------------------------------- decision 211: card spend that counts, in dates
+SPEND_LINK = ' <a href="/calendar/#spend">Which months count for your next booking</a>.'
+
+
+def spend_groups(offers: list, today: date) -> tuple[list, list]:
+    """(dated, undated). dated: [(bank, amount, dates for a booking this month or None, dates for next month, offers)],
+    only for terms that name calendar months and offers still running next month. undated: the other spend rules."""
+    nxt, groups, undated = g.month_start(today, 1), {}, []
+    for o in sorted([o for o in offers if o.is_movie and g.spend_gate(o.quota_note)], key=lambda o: (_bank(o).lower(), o.id)):
+        w = g.spend_dates(o, nxt)
+        if not w:
+            undated.append(o)
+        elif g.runs_on(o, nxt):
+            groups.setdefault((_bank(o), g.spend_amount(o.quota_note), g.spend_dates(o, today), w), []).append(o)
+    return [(*k, v) for k, v in sorted(groups.items(), key=lambda kv: (kv[0][3][0], kv[0][0], -(kv[0][1] or 0)))], undated
+
+
+def _spend_quote(o) -> str:
+    """The sentence of the quoted note that holds the spend rule."""
+    note = g.tidy_pdf_text(o.quota_note)
+    return next((x for x in re.split(r"(?<=\.)\s+(?=[A-Z])", note)
+                 if "spend" in x.lower() and re.search(r"months?|quarter", x, re.I)), note)
+
+
+def _undated_line(offers: list) -> str:
+    """'ICICI Bank (12 offers): “the preceding spends quarter”.' for each bank and wording."""
+    by: dict = {}
+    for o in offers:
+        by.setdefault((_bank(o), g.spend_words(o)), []).append(o)
+    return "; ".join(f"{b} ({len(v)} offer{'s' if len(v) != 1 else ''}): " + (f"“{w}”" if w else "no dates in the terms")
+                     for (b, w), v in by.items())
+
+
+def spend_section(offers: list, today: date) -> str:
+    """/calendar/#spend: the days of card spend that count for a booking this month and next, per card."""
+    dated, undated = spend_groups(offers, today)
+    if not dated and not undated:
+        return ""
+    now, nxt = g.month_start(today), g.month_start(today, 1)
+    rows = []
+    for bank, amount, w0, w1, os_ in dated:
+        cards = ", ".join(f'<a href="{g.offer_path(o.id)}">{g.E(g.who(o))}</a>' for o in os_)
+        rows.append([cards, f"₹{amount:,}" if amount else "See the terms", g.E(g.dm_range(*w0)) if w0 else "No spend rule yet",
+                     g.E(g.dm_range(*w1)), f"<q>{g.E(_spend_quote(os_[0]))}</q> {g.E(g.who(os_[0]))}"])
+    tbl = g.table(rows, ["Card", "Spend", f"To book in {now:%B}", f"To book in {nxt:%B}", "Terms, one example"],
+                  "Card spend each offer counts, by booking month", [x[4][0] for x in dated]) if rows else ""
+    waived = any("new_card_spend_waiver" in o.conditions for *_, os_ in dated for o in os_)
+    un = (f'<p class="cl-p cl-un">Dates not given: {g.E(_undated_line(undated))}. The wording we hold doesn\'t say which dates that '
+          f'covers, so we show none. Ask the bank.</p>{_list([(o, "", "") for o in undated], 6, "cl-ul cl-list")}') if undated else ""
+    return (f'<section class="wrap block" id="spend" aria-labelledby="h-sp"><div class="sec-head"><h2 id="h-sp">Card spend that counts</h2></div>'
+            f'<p class="cl-p">Some offers work only after the card has spent a set amount in earlier months.'
+            + (f' These terms name calendar months, so we can give the dates. The bank decides which payments count as spend'
+               f'{", and some terms waive the minimum on a new card: see the offer" if waived else ""}.' if rows else "")
+            + f'</p>{tbl}{un}</section>')
+
+
+def spend_line(offers: list, today: date) -> str:
+    """A bank page's line under its table: the spend dates for next month's bookings, or that the terms give none."""
+    dated, undated = spend_groups(offers, today)
+    nxt = g.month_start(today, 1)
+    by: dict = {}
+    for _, amount, _, w, os_ in dated:
+        by.setdefault(w, []).append((amount, len(os_)))
+    bits = []
+    for w, xs in by.items():
+        n = sum(c for _, c in xs)
+        amt = " or ".join(f"₹{a:,}" for a in sorted({a for a, _ in xs if a}, reverse=True))
+        bits.append(f"To book in {nxt:%B}, {n} offer{'s' if n != 1 else ''} here need{'s' if n == 1 else ''} "
+                    f"{amt or 'card'} spent on the card from {g.dm_range(*w)}.")
+    words = sorted({g.spend_words(o) for o in undated if g.spend_words(o)})
+    if words:
+        n = len([o for o in undated if g.spend_words(o)])
+        bits.append(f"{n} offer{'s' if n != 1 else ''} here count{'s' if n == 1 else ''} spend in {g.join_and([f'“{w}”' for w in words])}; "
+                    f"the wording we hold doesn't give the dates.")
+    return (f'<p class="also">{g.E(" ".join(bits))} <a href="/calendar/#spend">Card spend that counts, by month</a></p>'
+            if bits else "")
+
+
+SPEND_NOTICE_DAYS = 7
+
+
+def spend_home(offers: list, today: date) -> str:
+    """Home, in the last days of a month only: how many offers count spend up to the month's last day for next month."""
+    nxt = g.month_start(today, 1)
+    last = nxt - timedelta(days=1)
+    n = sum(len(x[4]) for x in spend_groups(offers, today)[0])
+    if not n or (last - today).days >= SPEND_NOTICE_DAYS:
+        return ""
+    return (f'<p class="days-n">For bookings in {nxt:%B}, {n} offer{"s" if n != 1 else ""} count{"s" if n == 1 else ""} card spend up to '
+            f'{g.fmt_dm(last)}: <a href="/calendar/#spend">see the dates</a>.</p>')
 
 
 def _day_cell(x: dict, spare: bool = False) -> str:
@@ -245,6 +338,10 @@ def _day_cell(x: dict, spare: bool = False) -> str:
     marks = ""
     for o in x["ends"]:
         marks += f'<li class="cl-m cl-end">Ends: <a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a></li>'
+    if x["spend"]:   # decision 211
+        n = len(x["spend"])
+        marks += (f'<li class="cl-m cl-end">Last day of card spend for {g.month_start(d, 1):%B}: <a href="#spend">{n} offer'
+                  f'{"s" if n != 1 else ""}</a></li>')
     if x["resets"]:
         n = len(x["resets"])
         marks += (f'<li class="cl-m cl-reset">New calendar month: <a href="#monthly">{n} monthly limit'
@@ -354,9 +451,9 @@ def calendar_page(site, offers: list, today: date):
                if mq else '<p class="cl-p">No offer we list puts its limit on a calendar month.</p>')
             + (f'<p class="cl-p">These have a monthly limit, but the terms don\'t say when the month starts, so we show no reset date:</p>'
                f'{_fold(roll, len(c["rolling"]), "offers")}' if roll else "")
-            + '</section>'
+            + f'</section>{spend_section(movie, today)}'
             f'<section class="wrap block" aria-labelledby="h-ck"><div class="sec-head"><h2 id="h-ck">Before you pay</h2></div>'
-            f'{checklist(offers, open_=True, head="Five checks for this weekend")}</section>'
+            f'{checklist([o for o in offers if not g.no_day_left(o, today)] or offers, open_=True, head="Five checks for this weekend")}</section>'
             f'<section class="wrap block"><ul class="links"><li><a href="/">Every offer that passes our checks</a></li>'
             f'<li><a href="/how-we-check/">How we check</a></li></ul></section>')
     key = g.facts(movie) + days[0]["date"].isoformat()
