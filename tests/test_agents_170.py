@@ -102,7 +102,7 @@ class Search(R1):
         for o in feed["offers"]:
             self.assertIn(g.offer_path(o["id"]), urls)
         for u in urls:
-            self.assertTrue((out / u.strip("/") / "index.html").exists(), u)
+            self.assertTrue((out / u.split("#")[0].strip("/") / "index.html").exists(), u)   # decision 217: a card on its bank's list
         blob = json.dumps(idx).lower()
         for s in SPOTTED:
             self.assertNotIn(s, blob)

@@ -208,6 +208,9 @@ class QACrawl(unittest.TestCase):
             # P3 (decision 156): plan.js has its own cap in test_plan_p3, like home.js
             total = len(gzip.compress(t.replace(js, "").replace(g.PLAN.plan_js(), "").replace(g.SCREENS.page_js(), "").encode("utf-8"))) + css
             cap = 26 * 1024 if rel == "index.html" else KNOWN_OVER_20KB.get(rel, 20 * 1024)
+            # decision 217: every page's footer names every bank with a checked offer (11 on 29 Dec, more as coverage grows):
+            # 24 B each beyond 11, one link's worth
+            cap += 24 * max(0, len(set(re.findall(r'href="/bank/([a-z0-9-]+)/"', t[t.find('<footer'):]))) - 11)
             # 26 Nov (lead): list pages grow with the offers they list (a 26-offer live run put the BookMyShow hub at
             # ~24.7 KB). Home, the app hubs and bank pages get their flat cap plus 512 B per listed offer beyond 4 (8 until 27 Nov); every other page keeps
             # the flat cap. The per-offer allowance is about one compact card, so a bloated card still fails.
@@ -230,6 +233,16 @@ class QACrawl(unittest.TestCase):
                 # 27 Nov (34 offers): the calendar names every offer once in its month grid (one short line each), and
                 # reached 20.3 KB. It gets 64 B gzip per listed offer beyond 8, a line's worth, not a card's.
                 cap += 64 * max(0, len(set(re.findall(r'href="/offer/([a-z0-9-]+)/"', t))) - 8)
+            if rel == "best-card-for-movie-tickets/index.html":
+                # decision 217: this page lists every checked offer (a table row each), and the coverage work takes it from 55
+                # to about 100. Like the calendar, it gets a line's worth, 64 B, per table row beyond 58 (55 offers).
+                cap += 64 * max(0, len(re.findall(r"<tr[ >]", t)) - 58)
+            if rel.startswith("this-week/"):
+                # decision 217: the digest's table has a row for every checked offer too: the same 64 B a row
+                cap += 64 * max(0, len(re.findall(r"<tr[ >]", t)) - 55)
+            if rel.startswith("cards/") and rel.count("/") == 2:
+                # decision 217: a bank's card list is one short line a card (115 at SBI Card): 24 B each beyond 60
+                cap += 24 * max(0, len(re.findall(r'<li id="', t)) - 60)
             if rel == "spotted/index.html":
                 # decision 162: /spotted/ lists every lead (38 on 26 Nov), so it gets 64 B gzip per lead on top
                 cap += 64 * t.count('<article class="spot"')

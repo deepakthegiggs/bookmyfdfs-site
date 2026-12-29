@@ -105,7 +105,7 @@ class Hubs(Plan):
 class BankApp(Plan):
     def test_only_when_a_bank_has_checked_offers_on_two_apps(self):
         out, r = self.make()
-        self.assertFalse([p for p in r["pages"] if p.count("/") > 3], "one app per bank today: the bank page is the page")
+        self.assertFalse([p for p in r["pages"] if p.startswith("/bank/") and p.count("/") > 3], "one app per bank today: the bank page is the page")
         two = copy.deepcopy(BASE)
         extra = copy.deepcopy(next(o for o in two["offers"] if o["id"] == "hsbc-premier-bms-bogo"))
         extra.update(id="hsbc-premier-district-bogo", platform="district")

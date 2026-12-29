@@ -468,6 +468,11 @@ class LaunchExport(Base):
         for p, t in text_files(out):
             if p.name == "site.css":
                 continue
+            if p.relative_to(out).parts[0] == "cards" or p.name in ("search.json", "llms.txt", "sitemap.xml"):
+                # decision 217: the banks' own card lists name every card (a card, never a held offer's facts); the rest of
+                # these files is held to the offers' own words
+                self.assertNotIn("District Pass", t)
+                continue
             t = t.replace(g.home_js(), "")   # the search vocabulary names every bank and app by design: not offer data
             for word in ("District Pass", "Magnus", "ICICI", "MobiKwik", "UPI"):
                 if word == "ICICI" and p.parent.name == "best-card-for-movie-tickets":

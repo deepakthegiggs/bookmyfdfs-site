@@ -38,10 +38,12 @@ import prelaunch as PRELAUNCH  # noqa: E402  pre-launch ban list (encoded)
 import plan_pages as PLAN  # noqa: E402  P3: saved, sort, /calendar/, checklist (decisions 150-157)
 import v2_site as V2  # noqa: E402  decision 171: the site v2 preview under /v2/ (noindex, out of every feed)
 import screens_pages as SCREENS  # noqa: E402  decision 196: premium screens by city (data/screens.json)
+import cards_pages as CARDS  # noqa: E402  decision 217: find my card (data/cards.json)
 IST = timezone(timedelta(hours=5, minutes=30))
 PLAN.g = sys.modules[__name__]
 V2.g = sys.modules[__name__]
 SCREENS.g = sys.modules[__name__]
+CARDS.g = sys.modules[__name__]
 STALE_DAYS = 7
 E = html.escape
 FOOTER_LINE = "Independent. Not affiliated with BookMyShow, District, any cinema or any bank."
@@ -822,6 +824,7 @@ class Site:
         self.cards: list = []         # [(path, card name, bank slug)] for card pages that exist (decision 144)
         self.days: list = []          # [(path, label)] for weekday pages that exist (decision 146)
         self.slices: list = []        # [(path, label)] buy 1 get 1 and debit card pages that have rows (decision 213)
+        self.cards_list: dict | None = None  # every card by bank (data/cards.json, decision 217)
         self.guide: str | None = None  # the pillar guide's path when it exists (decision 147)
         self.offers: list = []        # the shown offers (alternatives on gone offer pages, decision 148)
         self.gone_paths: set = set()  # bank and card pages kept after their last offer went (decision 203)
@@ -910,7 +913,8 @@ class Site:
             ("/", "Offers"), ("/best-card-for-movie-tickets/", "Best credit card for movie tickets"), ("/changes/", "Changes"),
             ("/how-we-check/", "How we check"), ("/about/", "About"), ("/corrections/", "Corrections"),
             ("/disclosures/", "Disclosures"), ("/offers.json", "Open data"), ("/agents/", "For agents")))
-        guide_links = (f'<a href="{self.guide}">Card offer not working?</a>' if self.guide else "") + \
+        guide_links = ('<a href="/cards/">Find your card</a>' if self.cards_list else "") + \
+            (f'<a href="{self.guide}">Card offer not working?</a>' if self.guide else "") + \
             ('<a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.slices) + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.days)
@@ -994,11 +998,12 @@ HS_JS = ("(function(){var h=document.querySelector('.hs');if(!h)return;var c=doc
 HS_JS = HS_JS.replace("HS_CSS_JSON", json.dumps(HS_CSS))
 
 
-def search_index(site: "Site", offers: list, pages: list) -> dict:
+def search_index(site: "Site", offers: list, pages: list, today: date | None = None) -> dict:
     """Decision 170: what the header search answers from. Checked offers and the pages we publish: never a spotted lead."""
     def k(*xs):
         return " ".join(str(x) for x in xs if x).lower()
     items = []
+    today = today or site.now.astimezone(IST).date()
     for o in sorted(offers, key=home_order):
         extra = "bogo buy 1 get 1 buy one get one" if o.kind == "bogo" else ""
         items.append({"t": f"{who(o)} on {app_name(o)}", "s": f"{what(o)}, {cap(o)}",
@@ -1030,6 +1035,8 @@ def search_index(site: "Site", offers: list, pages: list) -> dict:
         if pth and pth in live_paths:
             items.append({"t": t, "s": s_, "u": pth, "k": kw})
     items += [x for x in SCREENS.search_items(getattr(site, "screens", None)) if x["u"] in live_paths]
+    items += [x for x in CARDS.search_items(site, getattr(site, "cards_list", None), offers, today)   # decision 217
+              if x["u"].split("#")[0] in live_paths]
     return {"v": 1, "items": items}
 
 
@@ -1953,7 +1960,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
     body = f'''<section class="wrap block" id="offers" aria-labelledby="h-offers">
 <div class="sec-head"><h2 id="h-offers">Every offer we checked</h2><p class="meta" role="status" data-status>Showing <span data-count>{len(movie)}</span> of {len(movie)}</p></div>
 <p class="newn" data-new hidden></p>
-{find}
+{find}{CARDS.home_results() if find and site.cards_list else ""}
 <form class="filters" id="ff" data-filter aria-label="Filter offers" onsubmit="return false">{rows[0]}{sheet}</form>
 {days_html}
 {applied}
@@ -1962,6 +1969,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
 <p class="why" data-why hidden></p>
 <p>We list only offers whose official terms we could read and re-confirm. <a href="/how-we-check/">How we check</a></p>
 <button class="reset" type="reset" form="ff">Show all offers</button></div>
+{CARDS.home_link(site.cards_list) + CARDS.script_tag() if site.cards_list else ""}
 </section>
 {f'<section class="wrap block" id="events" aria-labelledby="h-ev"><div class="sec-head"><h2 id="h-ev">Concerts and live events</h2></div><p class="ev-i">Checked against the official terms like the movie offers. These work on live event tickets, not movies.</p>{ev}</section>' if ev else ""}
 {spot_section(spots, True, spot_total)}
@@ -2088,7 +2096,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     named_html = "".join(f'<div class="prose"><p>{E(w)}: {len(c)} cards with an offer of their own, named in the terms.</p></div><ul class="links">'
                          + "".join(f'<li><a href="{E(pth)}">{E(n)}</a></li>' for pth, n in c.items()) + "</ul>"
                          for w, c in named.items())
-    which = []
+    which, linked = [], set()
     for o in movie + events:
         if where(o) in named and solo(o):
             continue
@@ -2101,7 +2109,9 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         if any(c.startswith("bins:") for c in o.conditions):
             s += " Only cards whose first digits (BIN) are listed in the terms."
         cl = [f'<a href="{card_path_of(o, v)}">{E(site_card_name(site, card_path_of(o, v)))}</a>' for v in o.variants
-              if o.variants_scope == "listed" and o.is_movie and site_card_name(site, card_path_of(o, v))]
+              if o.variants_scope == "listed" and o.is_movie and site_card_name(site, card_path_of(o, v))
+              and card_path_of(o, v) not in linked]   # once each: PNB's LUXURA has a RuPay and a Visa offer (decision 217)
+        linked.update(card_path_of(o, v) for v in o.variants)
         which.append(E(s) + (f" Card page: {', '.join(cl)}." if cl else ""))
     others = (f"Other {short} cards: not in these terms."
               if all(o.variants_scope == "listed" for o in offers) else "")
@@ -2121,14 +2131,14 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
     body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}{spend_html}</section>
 <section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>
-<section class="wrap block" aria-labelledby="h-o"><div class="sec-head"><h2 id="h-o">Each offer, with its terms</h2></div><div class="grid">{cards}</div></section>
+{CARDS.bank_section(site, short)}<section class="wrap block" aria-labelledby="h-o"><div class="sec-head"><h2 id="h-o">Each offer, with its terms</h2></div><div class="grid">{cards}</div></section>
 <section class="wrap block" aria-labelledby="h-h"><div class="sec-head"><h2 id="h-h">History</h2><a class="more" href="/changes/">All changes {icon("arrow")}</a></div><ol class="log">{hist_html}</ol></section>
 {f'<section class="wrap block" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">More offers</h2></div><ul class="links">{related}</ul></section>' if related else ""}'''
     key = facts(offers) + json.dumps(hist, sort_keys=True) + related + "".join(key_condition(o, today) for o in offers) + spend_html
     og = og_hub(f"bank-{slug}", f"{short} movie offers", movie)
     kind, shown_at, note = read_stamp(offers, today)
     p = Page(path, title, desc, h1, answer, body, [("Offers", "/"), (f"{name} offers", path)], kind, shown_at, key, og=og,
-             stamp_note=note)
+             stamp_note=note, css=CARDS.CSS if CARDS.for_bank(site.cards_list, short) else "")
     p.title_options = (dated, plain) if movie else None
     return p
 
@@ -4149,6 +4159,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     site.slices = [(pth, {BOGO_PATH: "Buy 1 get 1 movie tickets", DEBIT_PATH: "Debit card movie offers"}[pth])
                    for pth, rows in ssets.items() if rows]
     site.guide = GUIDE_PATH if guide_sections(site, offers) else None
+    site.cards_list = CARDS.load(root)   # decision 217: None when data/cards.json is absent (no card lists, no search box)
     site.screens = SCREENS.load(root)   # decision 196: None when the file is absent (no screen pages, no links)
     weeks = weekly_pages(site, offers, changes, hist, now, spots)
     site.week = "/this-week/" if any(w.path == "/this-week/" for w in weeks) else None
@@ -4192,6 +4203,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     if any(o.is_movie for o in offers):
         pages.append(PLAN.calendar_page(site, offers, today))   # P3, decision 153: real data only
     pages += SCREENS.pages(site, site.screens, offers, today)   # decision 196
+    pages += CARDS.pages(site, site.cards_list, offers, today)   # decision 217
     if spots or spot_old:
         pages.append(page_spotted(spots, now, site.base, spot_old))
     pages.append(page_changes(changes, now))
@@ -4301,6 +4313,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
            f"tickets and caps, with dated quotes from the banks' terms\n" if site.guide else "")
         + "".join(f"- [{who(o)} on {app_name(o)}: {what_full(o)}]({base}{offer_path(o.id)}): every term, the exact quotes, change history\n"
                   for o in sorted(offers, key=lambda x: x.id))
+        + CARDS.llms_lines(base, site, site.cards_list, offers, today)
         + SCREENS.llms_lines(base, site.screens)
         + f"- [Changes]({base}/changes/): new, changed and ended offers, dated\n"
         + (f"- [Spotted, not yet verified]({base}/spotted/): offers seen on the web whose terms we haven't checked yet; "
@@ -4328,7 +4341,9 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     # decision 170: the header search index and the MCP server agents download
     if getattr(site, "screens", None) and (out / "screens").is_dir():   # 16 Dec: the screen pages' card offers (My cards)
         (out / "screens/cards.json").write_text(SCREENS.cards_json(offers, today), encoding="utf-8")
-    (out / "search.json").write_text(json.dumps(search_index(site, offers, pages), ensure_ascii=False, separators=(",", ":")) + "\n",
+    if site.cards_list:   # decision 217
+        (out / CARDS.INDEX.strip("/")).write_text(CARDS.index_json(site, site.cards_list, offers, today), encoding="utf-8")
+    (out / "search.json").write_text(json.dumps(search_index(site, offers, pages, today), ensure_ascii=False, separators=(",", ":")) + "\n",
                                      encoding="utf-8")
     (out / MCP_PATH.strip("/")).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / "gen/fdfs_mcp.py", out / MCP_PATH.strip("/"))
@@ -4354,6 +4369,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     for f in sorted((root / "assets/fonts").glob("*.woff2")):
         shutil.copyfile(f, a / "fonts" / f.name)
     (a / "site.css").write_text(site_css(root), encoding="utf-8")
+    if site.cards_list:
+        (a / "cards.js").write_text(CARDS.FIND_JS + "\n", encoding="utf-8")   # decision 217
     (a / "search.js").write_text(HS_JS + "\n", encoding="utf-8")   # decision 170: one cached file, not inline on every page
     (a / "brand").mkdir()
     for name in ("favicon.svg", "apple-touch-icon.png", "app-icon-192.png", "app-icon-512.png"):

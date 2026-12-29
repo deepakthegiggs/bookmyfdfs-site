@@ -132,7 +132,12 @@ class V2Static(unittest.TestCase):
         self.assertLessEqual(js, 8 * 1024, "v2.js gzip")
         for path, t in self.pages.items():
             total = len(gzip.compress(t.encode("utf-8"))) + css
-            self.assertLessEqual(total, 20 * 1024, f"{path}: {total} B gzip with CSS")
+            cap = 20 * 1024
+            if path == "/v2/":
+                # decision 217: the preview's home lists every checked offer, and coverage takes that from 55 to about 100:
+                # a line's worth, 64 B, per offer beyond 50 (as the calendar and the best-card page get)
+                cap += 64 * max(0, len(self.feed["offers"]) - 50)
+            self.assertLessEqual(total, cap, f"{path}: {total} B gzip with CSS")
 
     def test_script_stays_on_the_device(self):
         js = (self.out / "assets/v2.js").read_text(encoding="utf-8")

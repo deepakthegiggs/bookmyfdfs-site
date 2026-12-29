@@ -54,10 +54,12 @@ CSS = (".tbl-wrap+.prose{margin-top:12px}.scr-cities{list-style:none;padding:0;d
        ".scr-cities b{display:block}.scr-cities span{font-size:var(--t-xs);color:var(--text-2)}"
        ".scr-src{font-size:var(--t-xs);color:var(--text-2)}.scr-iv{columns:2 220px;padding-left:1.2em}"
        ".scr-seat{max-width:340px;width:100%;height:auto;color:var(--text)}"
-       ".scr-calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scr-calc input{min-height:44px;width:8em;"
-       "padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}"
        ".scr-pay{font-weight:600}.scr-cities .mine a{border-color:var(--accent-line)}.scr-cities em{display:block;"
        "font-style:normal;font-size:var(--t-xs);color:var(--accent-text)}.scr-mine{font-weight:600}")
+
+# the two-ticket sum is on the city pages only (decision 217: the hub stays inside its page budget)
+CALC_CSS = (".scr-calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.scr-calc input{min-height:44px;width:8em;"
+       "padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}")
 
 SEAT_SVG = ('<svg class="scr-seat" viewBox="0 0 320 210" role="img" aria-labelledby="seat-t">'
             '<title id="seat-t">A general guide: the middle rows, near the centre line, are shaded. Rows near the screen '
@@ -492,7 +494,7 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     key = json.dumps([rows, ivc, d["films"], "imax-as-reported"] + (["unconfirmed"] if late else []) + (["settled"] if old else []), sort_keys=True)
     return g.Page(path(slug), title, desc, f"IMAX and premium screens in {E(cname)}", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB), (cname, path(slug))], "Checked", stamp, key,
-                  hero=f'<p class="eyebrow">Doomsday and Dune: Part Three · {released(d) if old else "December 2026"}</p>', css=CSS, extra_ld=ld,
+                  hero=f'<p class="eyebrow">Doomsday and Dune: Part Three · {released(d) if old else "December 2026"}</p>', css=CSS + CALC_CSS, extra_ld=ld,
                   js=page_js())
 
 
@@ -619,7 +621,7 @@ def film_page(site, d: dict, f: dict, offers: list, today: date):
                   f"plus card offers for two tickets.",
                   f"{E(title)} in IMAX: which screens in India", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB), (title, path(f["id"]))], "Checked", stamp_of(d),
-                  json.dumps([im, f, stage], sort_keys=True), css=CSS, js=page_js())
+                  json.dumps([im, f, stage], sort_keys=True), css=CSS + CALC_CSS, js=page_js())
 
 
 def pages(site, d: dict | None, offers: list, today: date) -> list:
