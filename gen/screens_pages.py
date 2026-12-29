@@ -198,6 +198,19 @@ def dm(iso_: str) -> str:
     return f"{x.day} {x:%b}"
 
 
+def settled(d: dict, today: date) -> bool:
+    """Decision 212: every film here has been out for more than a week. Cinemas often move films between screens after the first
+    week and our reports are from before release, so from then on a page leads with what lasts (the screens) and says which
+    film got them as what was reported, never as what plays now."""
+    return all((today - date.fromisoformat(f["india_release"])).days > 7 for f in d["films"])
+
+
+def released(d: dict) -> str:
+    """'released December 2026', from the films' own dates."""
+    ms = list(dict.fromkeys(f"{date.fromisoformat(f['india_release']):%B %Y}" for f in sorted(d["films"], key=lambda f: f["india_release"])))
+    return "released " + " and ".join(ms)
+
+
 def release_line(d: dict) -> str:
     """Both films' dates, each with its reports, and the Dune date conflict said plainly."""
     dd, du = film(d, "doomsday"), film(d, "dune3")
@@ -210,7 +223,7 @@ def release_line(d: dict) -> str:
             f'({cite(d, du["conflict"]["src"])})</p>')
 
 
-def lang_line(d: dict, slug: str) -> str:
+def lang_line(d: dict, slug: str, old: bool = False) -> str:
     """Which version to look for in this city: the city's own language against each film's reported languages (the
     release line just above names every language, with its reports)."""
     lang = CITY_LANG.get(slug)
@@ -219,7 +232,9 @@ def lang_line(d: dict, slug: str) -> str:
         return ""
     has = [f["title"] for f in (dd, du) if lang in f["languages"]]
     if len(has) == 2:
-        t = f"Both films have {lang} shows."
+        t = f"Reports listed {lang} shows for both films." if old else f"Both films have {lang} shows."
+    elif has and old:
+        t = f"In {lang}, reports listed only {has[0]}: look for the {lang} show on your app."
     elif has:
         t = f"In {lang}, only {has[0]} is out: look for the {lang} show on your app."
     else:
@@ -227,17 +242,18 @@ def lang_line(d: dict, slug: str) -> str:
     return f'<p>{g.E(t)}</p>'
 
 
-def no_imax_line(d: dict) -> str:
+def no_imax_line(d: dict, old: bool = False) -> str:
     """Decision 204: the reports are from before release, and cinemas move films between screens after the first week, so
     "not in IMAX" is said as what was reported then, never as today's schedule."""
     dd = film(d, "doomsday")
     return (f'<p>Before release, reports said Avengers: Doomsday was not in IMAX in India, because Dune: Part Three had the '
-            f'IMAX screens ({cite(d, dd["src"]["no_imax"])}). That can change after the first week, so check the show on '
-            f'your app. Doomsday plays in {", ".join(g.E(x) for x in dd["formats"][:-1])} '
+            f'IMAX screens ({cite(d, dd["src"]["no_imax"])}). '
+            + ("Cinemas often move films between screens after the first week" if old else "That can change after the first week")
+            + f', so check the show on your app. {"Doomsday was reported for" if old else "Doomsday plays in"} {", ".join(g.E(x) for x in dd["formats"][:-1])} '
             f'and {g.E(dd["formats"][-1])} ({cite(d, dd["src"]["formats"])}).</p>')
 
 
-def iv_block(d: dict, slug: str, cities: list, cname: str) -> str:
+def iv_block(d: dict, slug: str, cities: list, cname: str, old: bool = False) -> str:
     E = g.E
     iv = d["infinity_vision"]
     cs = iv_cinemas(d, cities)
@@ -250,13 +266,15 @@ def iv_block(d: dict, slug: str, cities: list, cname: str) -> str:
     if cs:
         multi = len({c["city"] for c in cs}) > 1
         lis = "".join(f'<li>{E(c["name"])}{" (" + E(c["city"]) + ")" if multi and c["city"] not in c["name"] else ""}</li>' for c in cs)
-        lst = (f'<p>Esquire India lists {len(cs)} {E(cname)} cinemas showing Avengers: Doomsday in Infinity Vision '
+        lst = (f'<p>Esquire India {"listed" if old else "lists"} {len(cs)} {E(cname)} cinemas {"for" if old else "showing"} '
+               f'Avengers: Doomsday in Infinity Vision '
                f'({cite(d, iv["src"])}):</p><ul class="scr-iv">{lis}</ul>'
                f'<p class="scr-src">The list names the mall, not the chain. Check the show on your app: a list from a magazine '
                f'can miss a cinema or go out of date.</p>')
     elif slug == "hyderabad":
         hp = iv["hyderabad_partial"]
-        lst = (f'<p>Siasat names {hp["count"]} Hyderabad cinemas showing it in Infinity Vision and says these are only some of '
+        lst = (f'<p>Siasat {"named" if old else "names"} {hp["count"]} Hyderabad cinemas {"for" if old else "showing"} it in '
+               f'Infinity Vision and {"said these were" if old else "says these are"} only some of '
                f'them ({cite(d, hp["src"])}). We haven\'t found a full list.</p>')
     else:
         pi = iv["pvr_inox"]
@@ -406,8 +424,12 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     ivc = iv_cinemas(d, cities)
     laser = [r for r in im if r["laser"]]
     stamp = stamp_of(d)
-    # the answer: which screens for which film, in one breath
-    if im:
+    old = settled(d, today)
+    # the answer: which screens for which film, in one breath (once the films have moved on: the screens first)
+    if im and old:
+        a1 = (f'<strong>{E(phrase)} {"have" if " and " in phrase else "has"} {len(im)} IMAX screen{"s" if len(im) != 1 else ""}'
+              f'</strong>' + (f', {len(laser)} with laser' if laser and len(im) > 1 else ", with laser" if laser else "") + ".")
+    elif im:
         a1 = (f'<strong>For Dune: Part Three, {E(phrase)} {"have" if " and " in phrase else "has"} {len(im)} IMAX '
               f'screen{"s" if len(im) != 1 else ""}</strong>' + (f', {len(laser)} with laser' if laser and len(im) > 1 else
                                                                  ", with laser" if laser else "") + ".")
@@ -423,17 +445,23 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     if up and im:
         a1 += (f' {E(up[0]["name"])} was announced for {dm(up[0]["opens_on"])}; we can\'t confirm it has opened.' if late else
                f' {E(up[0]["name"])} adds one on {dm(up[0]["opens_on"])}.')
-    if ivc:
+    if old:
+        a2 = (" Before release, reports gave India's IMAX screens to Dune: Part Three, not Avengers: Doomsday. "
+              + (f"Esquire India listed {len(ivc)} cinemas here for Doomsday in Infinity Vision." if ivc else
+                 "Doomsday was reported for Infinity Vision, 4DX, ScreenX and other formats."))
+    elif ivc:
         a2 = (f' Our last reports before release said Avengers: Doomsday wasn\'t in IMAX in India; Esquire India lists {len(ivc)} cinemas '
               f'here showing it in Infinity Vision.')
     else:
         a2 = (" Our last reports before release said Avengers: Doomsday wasn't in IMAX in India; it plays in Infinity Vision, 4DX, "
               "ScreenX and other formats.")
-    answer = a1 + a2 + ("" if late and not im else " IMAX schedules change, so check the show on your app.")
+    answer = a1 + a2 + ("" if late and not im else " Cinemas often move films between screens after the first week, so check the show "
+                        "on your app." if old else " IMAX schedules change, so check the show on your app.")
     n_other = len(other)
     kinds = [FMT[k][0] for k in FMT if k != "imax" and any(r["format"] == k for r in other)]
     kinds_s = (", ".join(kinds[:2]) + (" and more" if len(kinds) > 2 else "")) if len(kinds) != 2 else " and ".join(kinds)
-    lead = (f"{cname}: {len(im)} IMAX screen{'s' if len(im) != 1 else ''} for Dune: Part Three" if im or not up else
+    lead = (f"{cname}: {len(im)} IMAX screen{'s' if len(im) != 1 else ''} (Dune: Part Three at release)" if old and im else
+            f"{cname}: {len(im)} IMAX screen{'s' if len(im) != 1 else ''} for Dune: Part Three" if im or not up else
             f"{cname}: IMAX announced for {dm(up[0]['opens_on'])} at {up[0]['name']}, not confirmed open" if late else
             f"{cname}: IMAX opens {dm(up[0]['opens_on'])} at {up[0]['name']} for Dune: Part Three")
     desc = (lead
@@ -442,12 +470,12 @@ def city_page(site, d: dict, spec, offers: list, today: date):
             + ". Every screen with the report that names it, plus where to sit.")
     title = g.fit_title([f"{cname} IMAX, 4DX and Infinity Vision screens: Dune 3, Doomsday",
                          f"{cname} IMAX and premium screens: Dune 3, Doomsday", f"{cname} IMAX and premium screens"])
-    body = (f'<section class="wrap block" aria-labelledby="h-imax"><div class="sec-head"><h2 id="h-imax">Dune: Part Three in IMAX'
-            f'</h2></div>' + (imax_table(d, im + up, multi, today) if im or up else
+    body = (f'<section class="wrap block" aria-labelledby="h-imax"><div class="sec-head"><h2 id="h-imax">'
+            f'{f"IMAX in {E(cname)}" if old else "Dune: Part Three in IMAX"}</h2></div>' + (imax_table(d, im + up, multi, today) if im or up else
                               f'<div class="prose"><p>We found no report of an IMAX screen in {E(phrase)}.</p></div>')
             + ('<div class="prose">' + "".join(f'<p>{E(r["name"])}: {E(r["note"] or "")} ({cite(d, r["src"])})</p>' for r in closed)
-               + release_line(d) + lang_line(d, slug) + "</div></section>"))
-    body += iv_block(d, slug, cities, cname)
+               + release_line(d) + lang_line(d, slug, old) + "</div></section>"))
+    body += iv_block(d, slug, cities, cname, old)
     if other:
         body += (f'<section class="wrap block" aria-labelledby="h-oth"><div class="sec-head"><h2 id="h-oth">Other premium screens'
                  f'</h2><a class="more" href="{HUB}#formats">What each format is</a></div>{other_table(d, other, multi)}'
@@ -461,10 +489,10 @@ def city_page(site, d: dict, spec, offers: list, today: date):
     body += (f'<section class="wrap block" aria-labelledby="h-more"><div class="sec-head"><h2 id="h-more">Other cities</h2>'
              f'<a class="more" href="{HUB}">All of India</a></div><ul class="links">{other_cities(slug)}</ul></section>')
     ld = [theatre_ld(site, rows, f"Premium screens in {cname}", today)]
-    key = json.dumps([rows, ivc, d["films"], "imax-as-reported"] + (["unconfirmed"] if late else []), sort_keys=True)
+    key = json.dumps([rows, ivc, d["films"], "imax-as-reported"] + (["unconfirmed"] if late else []) + (["settled"] if old else []), sort_keys=True)
     return g.Page(path(slug), title, desc, f"IMAX and premium screens in {E(cname)}", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB), (cname, path(slug))], "Checked", stamp, key,
-                  hero='<p class="eyebrow">Doomsday and Dune: Part Three · December 2026</p>', css=CSS, extra_ld=ld,
+                  hero=f'<p class="eyebrow">Doomsday and Dune: Part Three · {released(d) if old else "December 2026"}</p>', css=CSS, extra_ld=ld,
                   js=page_js())
 
 
@@ -488,21 +516,23 @@ def hub_page(site, d: dict, offers: list, today: date):
     rest = [r for r in d["screens"] if r["city"] not in covered and r["status"] in ("open", "reported", "upcoming")]
     dd = film(d, "doomsday")
     late = bool(up) and unconfirmed(up[0], today)
+    old = settled(d, today)
     answer = (f'<strong>Before release, reports gave India\'s IMAX screens to Dune: Part Three, not Avengers: Doomsday.</strong> '
-              f'That can change after the first week, so check the show on your app. We found reports of '
+              f'{"Cinemas often move films between screens" if old else "That can change"} after the first week, so check the show on your app. We found reports of '
               f'{len(im)} IMAX screens in {len(icities)} cities' + ("" if not up else f'. {E(up[0]["name"])} in {E(up[0]["city"])} was announced for '
                                                                 f'{dm(up[0]["opens_on"])}; we can\'t confirm it has opened' if late
                                                                 else f', plus {E(up[0]["name"])} in {E(up[0]["city"])} from '
                                                                      f'{dm(up[0]["opens_on"])}')
-              + '. Doomsday\'s biggest screens are Infinity Vision, plus 4DX, MX4D, ScreenX and ICE. Pick your city for '
+              + ('. Doomsday was reported for Infinity Vision, 4DX, MX4D, ScreenX and ICE.' if old else
+                 '. Doomsday\'s biggest screens are Infinity Vision, plus 4DX, MX4D, ScreenX and ICE.') + ' Pick your city for '
                 'the halls and the report behind each one.')
     fm = "".join(f'<dt id="f-{k}">{E(n)}</dt><dd>{E(t)}</dd>' for k, (n, t) in FMT.items())
     body = (f'<section class="wrap block" aria-labelledby="h-city"><div class="sec-head"><h2 id="h-city">Pick your city</h2></div>'
             f'<ul class="scr-cities">{"".join(grid)}</ul></section>'
             f'<section class="wrap block" aria-labelledby="h-film"><div class="sec-head"><h2 id="h-film">Which screen for which film'
-            f'</h2></div><div class="prose">{no_imax_line(d)}{release_line(d)}'
+            f'</h2></div><div class="prose">{no_imax_line(d, old)}{release_line(d)}'
             f'<p>{E(dd["conflict"]["text"])} ({cite(d, dd["conflict"]["src"])})</p></div></section>')
-    body += iv_block(d, "india", [], "Indian").replace(
+    body += iv_block(d, "india", [], "Indian", old).replace(
         "We haven't found a published list of Indian cinemas showing it in Infinity Vision. ",
         "Esquire India lists the Infinity Vision cinemas in Delhi NCR, Mumbai, Bengaluru and Kolkata; they're on those city "
         "pages. ")
@@ -527,8 +557,8 @@ def hub_page(site, d: dict, offers: list, today: date):
             f"plus Infinity Vision, 4DX and more, with sources.")
     return g.Page(HUB, title, desc, "Premium screens for Doomsday and Dune: Part Three", answer, body,
                   [("Offers", "/"), ("Premium screens", HUB)], "Checked", stamp,
-                  json.dumps([d["screens"], d["films"], d["infinity_vision"], "imax-as-reported"] + (["unconfirmed"] if late else []), sort_keys=True),
-                  hero='<p class="eyebrow">December 2026 · India</p>', css=CSS, extra_ld=ld,
+                  json.dumps([d["screens"], d["films"], d["infinity_vision"], "imax-as-reported"] + (["unconfirmed"] if late else []) + (["settled"] if old else []), sort_keys=True),
+                  hero=f'<p class="eyebrow">{(released(d)[:1].upper() + released(d)[1:]) if old else "December 2026"} · India</p>', css=CSS, extra_ld=ld,
                   js=HUB_JS)
 
 
