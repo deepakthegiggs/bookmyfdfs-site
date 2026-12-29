@@ -191,12 +191,12 @@ class P1_Titles(Base):
             self.assertLessEqual(len(title), 65, f"{p}: {len(title)} chars: {title}")
             self.assertFalse(title.startswith("FDFS"), title)
         hsbc = re.search(r"<title>(.*?)</title>", (out / "bank/hsbc/index.html").read_text()).group(1)
-        self.assertRegex(hsbc, r"^HSBC (credit card )?BookMyShow offer: 2nd ticket free", hsbc)   # card type: decision 172
+        self.assertRegex(hsbc, r"^HSBC (credit card )?movie offers? on BookMyShow: 2nd ticket free", hsbc)   # decision 213   # card type: decision 172
         axis = (out / "bank/axis/index.html").read_text()
-        self.assertRegex(re.search(r"<title>(.*?)</title>", axis).group(1), r"^Axis Bank (credit card )?District offer")
+        self.assertRegex(re.search(r"<title>(.*?)</title>", axis).group(1), r"^Axis Bank (credit card )?movie offers? on District")   # decision 213
         desc = re.search(r'<meta name="description" content="([^"]+)"', axis).group(1)
         self.assertNotIn("District, District", desc)
-        self.assertIn("Does HSBC have a BookMyShow offer", (out / "bank/hsbc/index.html").read_text())
+        self.assertIn("Does HSBC have a movie offer on BookMyShow", (out / "bank/hsbc/index.html").read_text())
 
     def test_no_upi_promise_without_upi_offers(self):
         out, _, _ = self.build()

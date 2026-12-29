@@ -21,7 +21,8 @@ class CardTypeInTitle(Base):
     def test_all_credit_bank_says_credit_card(self):
         out, _, _ = self.build()
         t = title(out, "hsbc")
-        self.assertTrue(t.startswith("HSBC credit card BookMyShow offer: 2nd ticket free"), t)
+        # decision 213: "movie offer" leads; the card type stays when it fits in 65 characters, else it drops before the benefit
+        self.assertRegex(t, r"^HSBC (credit card )?movie offers? on BookMyShow: 2nd ticket free", t)
         self.assertLessEqual(len(t), 65, t)
 
     def test_every_bank_title_stays_within_65_and_says_card_type_only_when_true(self):
@@ -49,7 +50,7 @@ class CardTypeInTitle(Base):
         t = title(out, "hsbc")
         self.assertNotIn("credit card", t)
         self.assertNotIn("debit card", t)
-        self.assertTrue(t.startswith("HSBC BookMyShow offer"), t)
+        self.assertTrue(t.startswith("HSBC movie offer"), t)
 
     def test_all_debit_bank_says_debit_card(self):
         fx = copy.deepcopy(FIX)
@@ -57,7 +58,8 @@ class CardTypeInTitle(Base):
             if o["issuer"] == "HSBC":
                 o["instrument"] = "debit"
         out, _, _ = self.build(fx, name="debit172")
-        self.assertTrue(title(out, "hsbc").startswith("HSBC debit card BookMyShow offer"), title(out, "hsbc"))
+        self.assertRegex(title(out, "hsbc"), r"^HSBC (debit card )?movie offers? on BookMyShow", title(out, "hsbc"))
+        self.assertNotIn("credit card", title(out, "hsbc"))
 
     def test_which_cards_line_follows_the_card_type(self):
         fx = copy.deepcopy(FIX)

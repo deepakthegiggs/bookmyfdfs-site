@@ -47,7 +47,7 @@ class SbiTitle(Base):
         fx["offers"].append(sbi_offer(hsbc_premier(fx), "sbicard-aurum-bms-complimentary", "credit"))
         out, _, _ = self.build(fx, name="sbi174")
         t = title(out, "sbi-card")
-        self.assertTrue(t.startswith("SBI credit card BookMyShow offer: 4 free tickets a month"), t)
+        self.assertRegex(t, r"^SBI (credit card|Card) movie offers? on BookMyShow: 4 free tickets a month", t)   # decision 213
         self.assertNotIn("Card credit card", t)
 
     def test_benefit_stays_when_only_the_cap_is_too_long(self):

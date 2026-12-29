@@ -211,7 +211,9 @@ class QACrawl(unittest.TestCase):
             # 26 Nov (lead): list pages grow with the offers they list (a 26-offer live run put the BookMyShow hub at
             # ~24.7 KB). Home, the app hubs and bank pages get their flat cap plus 512 B per listed offer beyond 4 (8 until 27 Nov); every other page keeps
             # the flat cap. The per-offer allowance is about one compact card, so a bloated card still fails.
-            if rel in ("index.html", "bookmyshow-offers/index.html", "district-offers/index.html") \
+            # decision 213: the buy 1 get 1 and debit card pages are list pages like the app hubs, with the same allowance
+            if rel in ("index.html", "bookmyshow-offers/index.html", "district-offers/index.html",
+                       "buy-1-get-1-movie-tickets/index.html", "debit-card-movie-offers/index.html") \
                     or rel.startswith(("bank/", "offers-on/", "card/")):   # day and card pages list offers too (27 Nov)
                 listed = len(set(re.findall(r'href="/offer/([a-z0-9-]+)/"', t)))
                 # 26 Nov (coverage round 2): a Spotted lead row is about half a card, so it counts half.

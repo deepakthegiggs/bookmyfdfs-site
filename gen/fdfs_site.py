@@ -821,6 +821,7 @@ class Site:
         self.plan_gone: dict = {}
         self.cards: list = []         # [(path, card name, bank slug)] for card pages that exist (decision 144)
         self.days: list = []          # [(path, label)] for weekday pages that exist (decision 146)
+        self.slices: list = []        # [(path, label)] buy 1 get 1 and debit card pages that have rows (decision 213)
         self.guide: str | None = None  # the pillar guide's path when it exists (decision 147)
         self.offers: list = []        # the shown offers (alternatives on gone offer pages, decision 148)
         self.gone_paths: set = set()  # bank and card pages kept after their last offer went (decision 203)
@@ -911,6 +912,7 @@ class Site:
             ("/disclosures/", "Disclosures"), ("/offers.json", "Open data"), ("/agents/", "For agents")))
         guide_links = (f'<a href="{self.guide}">How card offers work</a>' if self.guide else "") + \
             ('<a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
+            "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.slices) + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.days)
         return f'''<!doctype html>
 <html lang="en-IN">
@@ -1018,6 +1020,9 @@ def search_index(site: "Site", offers: list, pages: list) -> dict:
             items.append({"t": f"{n} offers", "s": "This card on every app", "u": pth, "k": k(n, "card")})
     for pth, lab in site.days:
         items.append({"t": lab, "s": "Offers whose terms name this day", "u": pth, "k": k(lab, "day")})
+    for pth, lab in getattr(site, "slices", []):
+        items.append({"t": lab, "s": "Every checked offer of this kind", "u": pth,
+                      "k": k(lab, "bogo buy one get one free ticket" if pth == BOGO_PATH else "debit card")})
     for pth, t, s_, kw in (("/calendar/", "Calendar", "Which offer to book on which day", "week plan calendar"),
                            ("/best-card-for-movie-tickets/", "Best card for movie tickets", "Grouped by benefit", "best credit card"),
                            (site.guide, "How card offers work", "Caps, minimums, limits", "guide how"),
@@ -2027,7 +2032,12 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         answer = (f"<strong>{over}.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
                   f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(shown))}.{E(end)}")
         apps_t = " & ".join(apps_l) + (" offers" if len(apps_l) > 1 else " offer")
-        dated = [f"{name} {apps_t}: {what(best)} {cap(best)} ({dm})"]
+        # decision 213: Search Console (30 Nov-27 Dec) shows people search "<bank> movie offer", "<bank> credit card
+        # movie offer" and "<bank> movie booking offer" more than "<bank> BookMyShow offer" (IndusInd: about 15 wordings,
+        # the largest offer cluster, all at 50-63). The title leads with "movie offer" and keeps the app after "on".
+        mo = "movie offers" if len(movie) > 1 else "movie offer"
+        on_t = " & ".join(apps_l)
+        dated = [f"{name} {mo} on {on_t}: {what(best)} {cap(best)} ({dm})"]
         # decision 172: name the card type people search for ("HDFC credit card BookMyShow offer") when every
         # movie offer on the page is on that one card type; the cap drops out of the title before the card type does
         kinds = {o.instrument for o in movie}
@@ -2035,10 +2045,11 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         # decision 174: an issuer whose name already ends in "Card" ("SBI Card") reads "SBI credit card", not
         # "SBI Card credit card"; and the benefit stays in the title without its cap before the title drops to the bare name
         lead = name[:-5] if ctype and name.endswith(" Card") else name
-        plain = ([f"{lead}{ctype} {apps_t}: {what(best)} {cap(best)}", f"{lead}{ctype} {apps_t}: {what(best)}"] if ctype else []) \
-            + [f"{name} {apps_t}: {what(best)} {cap(best)}", f"{name} {apps_t}: {what(best)}", f"{name} {apps_t}"]
+        plain = ([f"{lead}{ctype} {mo} on {on_t}: {what(best)} {cap(best)}", f"{lead}{ctype} {mo} on {on_t}: {what(best)}"] if ctype else []) \
+            + [f"{name} {mo} on {on_t}: {what(best)} {cap(best)}", f"{name} {mo} on {on_t}: {what(best)}",
+               f"{name} {apps_t}: {what(best)}", f"{name} {mo} on {on_t}", f"{name} {apps_t}"]   # decision 174: benefit before bare name
         title = fit_title(dated + plain)
-        h1 = f"Does {E(name)} have a {E(' or '.join(apps_l))} offer?"
+        h1 = f"Does {E(name)} have a movie offer on {E(' or '.join(apps_l))}?"
     else:
         answer = f"<strong>No movie offer from {E(name)} passes our checks on {d}.</strong> It has {len(events)} offer for live events."
         title = fit_title([f"{name} BookMyShow offers: none for movies ({dm})", f"{name} movie offers"])
@@ -2290,6 +2301,7 @@ def related_links(site: "Site", skip: str = "") -> str:
     banks = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks if f"/bank/{s}/" != skip)
     more = (f'<li><a href="{site.week}">This week</a></li>' if site.week and site.week != skip else "") + \
         '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>' + \
+        "".join(f'<li><a href="{pth}">{E(lab)}</a></li>' for pth, lab in getattr(site, "slices", []) if pth != skip) + \
         ('<li><a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens by city</a></li>' if getattr(site, "screens", None) else "")
     return ('<section class="wrap block" aria-labelledby="h-rel"><div class="sec-head"><h2 id="h-rel">More offers</h2></div>'
             f'<ul class="links">{apps}{banks}{more}</ul></section>')
@@ -2365,6 +2377,17 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
                  f'<p class="meta">Highest cap first</p></div>'
                  + table([offer_row(o, today) for o in movie], ROW_HEAD, f"{E(app)} movie offers, checked {fmt_stamp(stamp)}", movie)
                  + '</section>')
+        if key == "bms":   # decision 213: "bookmyshow coupon code" is a common search; answer it from the terms we hold
+            coded = [o for o in movie if o.code]
+            cq = ((f"No. None of these {n} offers quotes a promo code in its terms" if not coded else
+                   f"Mostly no. The terms of {n - len(coded)} of these {n} offers quote no promo code")
+                  + ": the offer is tied to the card you pay with. " if len(coded) < n else "")
+            cq += (f"{len(coded)} quote{'s' if len(coded) == 1 else ''} a code: "
+                   + "; ".join(f"{who(o)}, code {o.code}" for o in coded) + ". " if coded else "")
+            body += (f'<section class="wrap block" aria-labelledby="h-code"><div class="sec-head"><h2 id="h-code">Do BookMyShow card offers need a coupon code?</h2></div>'
+                     f'<div class="prose"><p>{E(cq)}Codes that coupon sites list without bank terms behind them aren\'t checked here'
+                     + ('; leads we have seen but not checked are on <a href="/spotted/">Spotted</a>.' if spots else ".")
+                     + '</p></div></section>')
         body += (f'<section class="wrap block" aria-labelledby="h-each"><div class="sec-head"><h2 id="h-each">Each offer, with its terms</h2></div>'
                  f'<div class="grid">{"".join(offer_card(site, o, today, warn, path) for o in movie)}</div></section>')
     for o in events:
@@ -3545,6 +3568,103 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
                 extra_ld=[{"@type": "ItemList", "name": f"Movie ticket offers that work on {day}", "itemListElement": items}])
 
 
+# ---------------------------------------------------------------- decision 213: common searches with no page
+# "buy 1 get 1 movie ticket offer" and "debit card movie ticket offer" are among the most common movie-offer searches
+# in India (Search Console: the bogo class sat at 10.9 with no page of its own; debit-card queries land on single offer
+# pages). Each page lists only offers that pass our checks, from the same rows as everywhere else; a page exists only
+# while it has rows (anti-doorway, decision 144), and its answer counts what the terms say, nothing more.
+BOGO_PATH = "/buy-1-get-1-movie-tickets/"
+DEBIT_PATH = "/debit-card-movie-offers/"
+SLICE_HEAD = ["Card", "Where", "Benefit", "Cap", "Days", "Key condition", "Ends", "Terms"]
+
+
+def slice_sets(site: "Site", offers: list) -> dict:
+    movie = [o for o in offers if o.is_movie and o.category != "membership" and freshness(o, site.now) == "fresh"]
+    return {BOGO_PATH: [o for o in movie if o.kind == "bogo"],
+            DEBIT_PATH: [o for o in movie if o.instrument == "debit"]}
+
+
+def slice_row(o: Offer, today: date) -> list:
+    return [f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(day_rule(o, today)[1]),
+            E(key_col(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "Not stated", ext(o.source_url, E(domain(o.source_url)))]
+
+
+def slice_facts(rows: list, today: date) -> list:
+    """Counts from the terms themselves: who needs 2+ tickets, a monthly limit, card spend, or a set day."""
+    two = sum(1 for o in rows if (o.min_tickets or 0) >= 2)
+    lim = sum(1 for o in rows if o.monthly_limit)
+    spend = sum(1 for o in rows if (gate(o, today) or "").startswith("Needs ₹"))
+    days = sum(1 for o in rows if day_keys(o))
+    n = len(rows)
+    out = []
+    if two:
+        out.append(f"{two} of {n} need 2 or more tickets in one booking")
+    if lim:
+        out.append(f"{lim} have a monthly limit")
+    if spend:
+        out.append(f"{spend} need card spend first")
+    if days:
+        out.append(f"{days} work only on set days")
+    return out
+
+
+def page_slice(site: "Site", path: str, rows: list, today: date, warn: list) -> Page:
+    rows = sorted(rows, key=lambda o: (-cap_num(o), o.id))
+    stamp = stamp_of(rows)
+    d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
+    n = len(rows)
+    by_app: dict = {}
+    for o in rows:
+        by_app[app_name(o)] = by_app.get(app_name(o), 0) + 1
+    apps = join_and([f"{c} on {a}" for a, c in sorted(by_app.items(), key=lambda kv: (kv[0] != "BookMyShow", kv[0]))])
+    banks = sorted({site.bank_name(o.issuer) for o in rows})
+    top = [f"{who(o)} on {app_name(o)} ({what(o)}, {cap(o)}" + (f"; {gate_short(o, today)}" if gate_short(o, today) else "") + ")"
+           for o in rows[:ANSWER_TOP]]
+    fx = slice_facts(rows, today)
+    if path == BOGO_PATH:
+        noun, short = "buy 1 get 1 movie ticket offer", "Buy 1 get 1 movie ticket offers"
+        h1 = "Buy 1 get 1 movie ticket offers, <em>checked.</em>"
+        lead = f"<strong>{n} card offer{'s' if n != 1 else ''} give the 2nd movie ticket free on {d}</strong>: {E(apps)}, from {len(banks)} bank{'s' if len(banks) != 1 else ''}."
+        how = ("<p>On every one of these offers, the bank pays for the second ticket, up to the cap; you pay for the first. "
+               "A cap of ₹250 means the free ticket is worth at most ₹250, so on a costlier seat you pay the difference.</p>")
+        crumb = "Buy 1 get 1 movie tickets"
+        titles = [f"Buy 1 get 1 movie ticket offers: {n} cards checked ({dm})", f"Buy 1 get 1 movie ticket offers ({dm})",
+                  "Buy 1 get 1 movie ticket offers"]
+        desc = (f"{n} buy 1 get 1 movie ticket offers on {join_and(list(by_app))}, checked against the banks' terms on {d}. "
+                f"Highest cap: {cap(rows[0])} ({who(rows[0])}).")
+        og_name, og_title = "bogo", "Buy 1 get 1 movie tickets"
+    else:
+        noun, short = "debit card movie ticket offer", "Debit card movie ticket offers"
+        h1 = "Debit card movie ticket offers, <em>checked.</em>"
+        lead = f"<strong>{n} debit card offer{'s' if n != 1 else ''} on movie tickets pass our checks on {d}</strong>: {E(apps)}, from {E(join_and(banks))}."
+        how = ("<p>These offers are for the bank's debit card, not its credit card of the same name: the terms name the debit "
+               "card. Pay with that card on the app named in the row.</p>")
+        crumb = "Debit card movie offers"
+        titles = [f"Debit card movie ticket offers: {n} checked ({dm})", f"Debit card movie ticket offers ({dm})",
+                  "Debit card movie ticket offers"]
+        desc = (f"{n} debit card offers on movie tickets, from {join_and(banks)}, checked against the banks' terms on {d}. "
+                f"Highest cap: {cap(rows[0])} ({who(rows[0])}).")
+        og_name, og_title = "debit", "Debit card movie offers"
+    shown = top + ([f"{n - ANSWER_TOP} more, listed below"] if n > ANSWER_TOP else [])
+    answer = lead + f" Highest caps: {E(join_and(shown))}." + (f" {E(join_and(fx)).capitalize()}." if fx else "")
+    tbl = table([slice_row(o, today) for o in rows], SLICE_HEAD, f"{E(short)}, checked {fmt_stamp(stamp)}", rows)
+    body = (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">Every {E(noun)} we checked</h2>'
+            f'<p class="meta">Highest cap first</p></div>{tbl}</section>'
+            f'<section class="wrap block" aria-labelledby="h-how"><div class="sec-head"><h2 id="h-how">How these offers work</h2></div>'
+            f'<div class="prose">{how}<p>Each row links to the offer\'s own page, with the terms quoted word for word and the time we read them. '
+            f'Offers that need card spend first say which months count on the <a href="/calendar/#spend">calendar</a>.</p></div></section>'
+            f'<section class="wrap block" aria-labelledby="h-each"><div class="sec-head"><h2 id="h-each">Each offer, with its terms</h2></div>'
+            f'<div class="grid">{"".join(offer_card(site, o, today, warn, path) for o in rows)}</div></section>')
+    body += related_links(site, path)
+    items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
+              "url": site.base + offer_path(o.id)} for i, o in enumerate(rows)]
+    key = facts(rows) + "".join(key_col(o, today) for o in rows)
+    kind, shown_at, note = list_stamp(site, rows, today)
+    return Page(path, fit_title(titles), meta_desc(desc), h1, answer, body, [("Offers", "/"), (crumb, path)], kind, shown_at, key,
+                stamp_note=note, og=og_hub(og_name, og_title, rows),
+                extra_ld=[{"@type": "ItemList", "name": short, "itemListElement": items}])
+
+
 GUIDE_PATH = "/guide/how-movie-card-offers-work/"
 
 
@@ -3973,6 +4093,9 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     site.gone_paths = {f"/bank/{s_}/" for s_ in gone_banks} | {f"/card/{s_}/" for s_ in gone_cards}
     wsets = weekday_sets(offers)
     site.days = [(day_path(k), f"Offers on {DAY[k]}") for k in sorted(wsets, key=DAY_IDX.get)]
+    ssets = slice_sets(site, offers)
+    site.slices = [(pth, {BOGO_PATH: "Buy 1 get 1 movie tickets", DEBIT_PATH: "Debit card movie offers"}[pth])
+                   for pth, rows in ssets.items() if rows]
     site.guide = GUIDE_PATH if guide_sections(site, offers) else None
     site.screens = SCREENS.load(root)   # decision 196: None when the file is absent (no screen pages, no links)
     weeks = weekly_pages(site, offers, changes, hist, now, spots)
@@ -4009,6 +4132,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
               for s_, g_ in sorted(gone_banks.items())]
     pages += [page_gone(site, f"/card/{s_}/", c["name"], c["offers"], changes, today) for s_, c in sorted(gone_cards.items())]
     pages += [page_weekday(site, k, wsets[k], offers, today, warn) for k in sorted(wsets, key=DAY_IDX.get)]
+    pages += [page_slice(site, pth, ssets[pth], today, warn) for pth, _ in site.slices]
     guide = page_guide(site, offers, now)
     if guide:
         pages.append(guide)
@@ -4109,6 +4233,7 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
         f"checked (IST). Not affiliated with any ticketing app, cinema or bank.\n\n"
         f"## Key pages\n\n- [Offers]({base}/): every offer that passes our checks\n"
         f"- [Best credit card for movie tickets]({base}/best-card-for-movie-tickets/): grouped by benefit type, with the ordering rule\n"
+        + "".join(f"- [{lab}]({base}{pth}): every checked offer of this kind, with caps, days and spend rules\n" for pth, lab in site.slices)
         + "".join(f"- [{site.bank_name(n)} offers]({base}/bank/{s}/)" + (f": {bank_desc[f'/bank/{s}/']}" if bank_desc.get(f"/bank/{s}/") else "")
                   + "\n" for s, n in banks)
         + "".join(f"- [{site.bank_name(g_[0].issuer)} offers]({base}/bank/{s_}/): {bank_desc[f'/bank/{s_}/']}\n"

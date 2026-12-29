@@ -41,7 +41,7 @@ class BuyOneGetOne(Base):
         # 161 left titles alone; decision 172 adds the card type, so only the shape is pinned here
         out, _, _ = self.build()
         t = re.search(r"<title>(.*?)</title>", (out / "bank/hsbc/index.html").read_text()).group(1)
-        self.assertRegex(t, r"^HSBC (credit card )?BookMyShow offer: 2nd ticket free", t)
+        self.assertRegex(t, r"^HSBC (credit card )?movie offers? on BookMyShow: 2nd ticket free", t)   # decision 213
 
 
 class LlmsBankLines(Base):
