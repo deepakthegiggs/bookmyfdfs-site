@@ -1380,6 +1380,33 @@
    ]
   }
  ],
+ "coming": [
+  {
+   "id": "love-and-war",
+   "title": "Love & War",
+   "india_release": "2027-01-21",
+   "read_on": "2026-12-30",
+   "languages": [
+    "Hindi",
+    "Tamil",
+    "Telugu"
+   ],
+   "imax_in_india": true,
+   "src": {
+    "release": [
+     "s76",
+     "s77"
+    ],
+    "imax": [
+     "s76",
+     "s77"
+    ],
+    "languages": [
+     "s77"
+    ]
+   }
+  }
+ ],
  "infinity_vision": {
   "film": "doomsday",
   "src": "s57",
@@ -2006,6 +2033,18 @@
    "name": "Deccan Herald",
    "url": "https://www.deccanherald.com/content/289672/an-ultimate-cinematic-experience.html",
    "date": "2012-11-02",
+   "kind": "press"
+  },
+  "s76": {
+   "name": "Bollywood Hungama",
+   "url": "https://www.bollywoodhungama.com/news/bollywood/breaking-love-sanjay-leela-bhansali-returns-to-the-format-9-years-after-padmaavat/",
+   "date": "2026-09-24",
+   "kind": "press"
+  },
+  "s77": {
+   "name": "The Week",
+   "url": "https://www.theweek.in/news/entertainment/2026/12/10/love-and-war-official-trailer-released.html",
+   "date": "2026-12-10",
    "kind": "press"
   }
  }

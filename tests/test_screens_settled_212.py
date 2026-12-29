@@ -29,7 +29,7 @@ class Settled(unittest.TestCase):
             S.film(self.d, f)["india_release"] = day   # the case under test, whatever the file says later
 
     def pages(self, day):
-        return {p.path: p for p in S.pages(SITE, self.d, [], day)}
+        return {p.path: p for p in S.pages(SITE, dict(self.d, coming=[]), [], day)}   # the two films' pages only (215)
 
     def test_starts_after_the_later_films_first_week(self):
         self.assertFalse(S.settled(self.d, date(2026, 12, 25)))

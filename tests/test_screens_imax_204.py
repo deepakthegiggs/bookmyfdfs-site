@@ -33,7 +33,8 @@ class ImaxAsReported(unittest.TestCase):
         self.assertIsNone(NOW_CLAIM.search(S.llms_lines(SITE.base, self.d)))
 
     def test_every_answer_dates_the_reports_and_says_to_check(self):
-        for p in self.pages:
+        ahead = {S.path(f["id"]) for f in S.coming(self.d)}   # a film still to open has its own wording (decision 215)
+        for p in [x for x in self.pages if x.path not in ahead]:
             a = html.unescape(re.sub(r"<[^>]+>", "", p.answer))
             self.assertRegex(a, r"before release|Before release", p.path)
             self.assertNotIn("no IMAX was reported", a, p.path)   # one early report did list IMAX (films[0].conflict)
