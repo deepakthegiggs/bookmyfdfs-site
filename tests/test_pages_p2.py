@@ -150,7 +150,7 @@ class Built(Base):
     def test_guide_answers_questions_as_plain_headings(self):
         t = read(self.out, "/guide/how-movie-card-offers-work/")
         h2 = re.findall(r'<h2 id="g-[a-z]+">(.*?)</h2>', t)
-        self.assertIn("Why did my card offer fail at checkout?", [html.unescape(x) for x in h2])
+        self.assertIn("What does “spends criteria not met” mean?", [html.unescape(x) for x in h2])   # decision 214
         self.assertIn("Does the booking day or the show day count?", [html.unescape(x) for x in h2])
         self.assertTrue(all(x.endswith("?") for x in h2))
         types = {x["@type"] for x in ld(t)}
@@ -158,11 +158,20 @@ class Built(Base):
         self.assertNotIn("Question", t.split("</head>")[0])
 
     def test_guide_has_no_numbers_of_its_own(self):
-        """Every ₹ amount or count in the guide's own prose comes from a quote: strip the quotes, nothing is left."""
+        """Every ₹ amount in the guide comes from the offers: a quote, a table built from the rows, or the one worked
+        example, whose limit is a named offer's own (decision 214). Counts are "N of the M offers we list"."""
         t = read(self.out, "/guide/how-movie-card-offers-work/")
-        body = re.search(r'<div class="prose guide">(.*?)</div>', t, re.S).group(1)
-        own = re.sub(r"<blockquote.*?</blockquote>", " ", body, flags=re.S)
-        self.assertNotRegex(vis(own), r"₹\s?\d|\d+%|\b\d{2,}\b")
+        own = " ".join(re.findall(r'<div class="prose guide">(.*?)</div>', t, re.S))
+        own = vis(re.sub(r"<blockquote.*?</blockquote>", " ", own, flags=re.S))
+        eg = re.search(r"With [^(]+ \(up to ₹([\d,]+)\), a second ticket that costs ₹([\d,]+) still leaves you ₹150 to pay\.", own)
+        if eg:
+            cap_, price = (int(x.replace(",", "")) for x in eg.groups())
+            self.assertEqual(price - cap_, 150)
+            own = own.replace(eg.group(0), " ")
+        n = sum(1 for o in shown(self.r) if o.is_movie)
+        own = re.sub(rf"\b\d+ of the {n} offers we list\b", " ", own)
+        own = re.sub(r"\(\d+ offers?\): “[^”]*”", " ", own)          # the terms' own words for a spend window
+        self.assertNotRegex(own, r"₹\s?\d|\d+%|\b\d{2,}\b")
 
     # ---------------------------------------------------------------- Best card
     def test_best_groups_by_benefit_type_with_a_verdict_and_order_line(self):

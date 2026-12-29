@@ -910,7 +910,7 @@ class Site:
             ("/", "Offers"), ("/best-card-for-movie-tickets/", "Best credit card for movie tickets"), ("/changes/", "Changes"),
             ("/how-we-check/", "How we check"), ("/about/", "About"), ("/corrections/", "Corrections"),
             ("/disclosures/", "Disclosures"), ("/offers.json", "Open data"), ("/agents/", "For agents")))
-        guide_links = (f'<a href="{self.guide}">How card offers work</a>' if self.guide else "") + \
+        guide_links = (f'<a href="{self.guide}">Card offer not working?</a>' if self.guide else "") + \
             ('<a href="/screens/" data-scr="IMAX and premium screens in ">IMAX and premium screens</a>' if getattr(self, "screens", None) else "") + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.slices) + \
             "".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in self.days)
@@ -1025,7 +1025,7 @@ def search_index(site: "Site", offers: list, pages: list) -> dict:
                       "k": k(lab, "bogo buy one get one free ticket" if pth == BOGO_PATH else "debit card")})
     for pth, t, s_, kw in (("/calendar/", "Calendar", "Which offer to book on which day", "week plan calendar"),
                            ("/best-card-for-movie-tickets/", "Best card for movie tickets", "Grouped by benefit", "best credit card"),
-                           (site.guide, "How card offers work", "Caps, minimums, limits", "guide how"),
+                           (site.guide, "Card offer not working?", "Spend, code, app, limits", "guide how not working applied"),
                            ("/agents/", "Use FDFS from an assistant or agent", "MCP server and data feeds", "mcp ai agent assistant api json")):
         if pth and pth in live_paths:
             items.append({"t": t, "s": s_, "u": pth, "k": kw})
@@ -3041,7 +3041,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
         more += [f'<li><a href="{pth}">{E(lab)}</a></li>' for pth, lab in site.days
                  if any(DAY[k].lower() in pth for k in day_keys(o)) or "any" in o.days]
     if site.guide:
-        more.append(f'<li><a href="{site.guide}">How card offers work</a></li>')
+        more.append(f'<li><a href="{site.guide}">Offer not working? What to check</a></li>')
     more.append('<li><a href="/">Every offer that passes our checks</a></li>')
     alt = alternatives_section(site, o) if not live else ""
     ou = site.base + path
@@ -3438,7 +3438,7 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
     more = (f'<li><a href="/bank/{c["bank_slug"]}/">All {E(site.bank_name(issuer))} offers</a></li>'
             + "".join(f'<li><a href="{p}">{E(nm)}</a></li>' for p, nm in sib)
             + '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>'
-            + (f'<li><a href="{site.guide}">How card offers work</a></li>' if site.guide else ""))
+            + (f'<li><a href="{site.guide}">Card offer not working?</a></li>' if site.guide else ""))
     secs += (f'<section class="wrap block" aria-labelledby="h-mo"><div class="sec-head"><h2 id="h-mo">More</h2></div>'
              f'<ul class="links">{more}</ul></section>')
     title = fit_title_n([f"{short} movie ticket offers: BookMyShow & District (checked {dm})",
@@ -3688,14 +3688,31 @@ def shared_quota(q: str) -> bool:
     return bool(re.search(r"\bfirst\s+(?:[\d,]+|come)|\blimited\b", q, re.I))
 
 
-def guide_sections(site: "Site", offers: list) -> list:
-    """[(id, question, answer html)] - a section only when a live offer gives it a real, quoted example."""
-    movie = sorted([o for o in offers if o.is_movie and o.quotes], key=lambda o: o.id)
-    out = []
+def guide_codes(movie: list) -> list:
+    """[offer link, what to do] for each offer whose terms give a code to enter or an offer name to pick (decision 214)."""
+    rows = []
+    for o in movie:
+        how = o.raw.get("how_to_redeem") or {}
+        if o.code and first_span(o, "code"):
+            do = f"Enter <strong>{E(o.code)}</strong>"
+        elif how.get("method") == "pick_offer" and how.get("label") and first_span(o, "how_to_redeem"):
+            do = f"Pick “{E(how['label'])}”"
+        else:
+            continue
+        rows.append([f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(app_name(o)), do])
+    return rows
 
+
+def guide_sections(site: "Site", offers: list, today: date | None = None) -> list:
+    """[(id, question, answer html)], in the order to check when an offer doesn't apply (decision 214). A section appears
+    only when a live offer's terms give it a real, quoted example; every number comes from the offers, never typed."""
+    movie = sorted([o for o in offers if o.is_movie and o.quotes], key=lambda o: o.id)
+    if not movie:
+        return []
+    out = []
     used: set = set()
 
-    def ex(pairs, n=2):
+    def ex(pairs, n=1):
         """Up to n examples, preferring quotes no earlier section has shown (each quote once on the page if possible)."""
         pairs = [(o, q) for o, q in pairs if q]
         pairs = [x for x in pairs if x[1] not in used] + [x for x in pairs if x[1] in used]
@@ -3706,97 +3723,133 @@ def guide_sections(site: "Site", offers: list) -> list:
                 used.add(q)
                 html_ += guide_example(o, q)
         return html_
-    bogo = [o for o in movie if o.kind == "bogo"]
-    if bogo:
-        out.append(("bogo", "How does buy 1 get 1 on movie tickets work?",
-                    "<p>You buy two tickets in one booking with the named card, and the app takes the price of one ticket off, "
-                    "up to the cap. If the ticket costs more than the cap, you pay the difference. The terms we've read don't "
-                    "say a third or fourth ticket is free.</p>" + ex([(o, first_span(o, "value") or first_span(o, "kind")) for o in bogo])))
-    pt = [o for o in movie if o.raw.get("cap_type") == "per_ticket"]
-    pm = [o for o in movie if o.raw.get("cap_type") == "per_month"]
-    if pt or pm:
-        out.append(("caps", "What does \"up to ₹…\" mean?",
-                    "<p>The cap is the most the bank takes off. Some terms cap each free ticket; others cap the whole month. "
-                    "Read which: a monthly cap can run out in one booking.</p>"
-                    + ex([(o, first_span(o, "value")) for o in pt], 1) + ex([(o, first_span(o, "value")) for o in pm], 1)))
-    mt = [(o, code_quote(o, "min_tickets")) for o in movie if code_quote(o, "min_tickets")]
-    if mt:
-        out.append(("min", "Do I need to buy 2 tickets?",
-                    "<p>For a 2nd-ticket offer, yes: both tickets must be in the same booking. Some terms say so outright.</p>" + ex(mt)))
-    ml = [(o, code_quote(o, "monthly_limit")) for o in movie if code_quote(o, "monthly_limit")]
+
+    def by(code):
+        return [(o, code_quote(o, code)) for o in movie if code_quote(o, code)]
+
+    def some(n, one, many):
+        return f"{n} of the {len(movie)} offers we list {one if n == 1 else many}."
+
+    sg = by("spend_gate")
+    if sg:
+        tbl = after = ""
+        if today:
+            dated, undated = PLAN.spend_groups(movie, today)
+            now, nxt = month_start(today), month_start(today, 1)
+            rows = [[", ".join(f'<a href="{offer_path(o.id)}">{E(who(o))}</a>' for o in os_),
+                     f"₹{amount:,}" if amount else "See the terms", E(dm_range(*w0)) if w0 else "No spend rule yet",
+                     E(dm_range(*w1))] for _b, amount, w0, w1, os_ in dated]
+            if rows:
+                tbl = table(rows, ["Card", "Spend needed", f"To book in {now:%B}", f"To book in {nxt:%B}"],
+                            "Card spend each offer needs, and the dates that count", [x[4][0] for x in dated])
+            if undated:
+                after = (f"<p>These terms don't give dates: {E(PLAN._undated_line(undated))}. Ask the bank which months it "
+                         f"is counting.</p>")
+        wv = [(o, first_span(o, "conditions:new_card_spend_waiver")) for o in movie
+              if first_span(o, "conditions:new_card_spend_waiver")]
+        out.append(("spend", "What does “spends criteria not met” mean?",
+                    "<p>The bank wants a set amount spent on the card first, and it doesn't count this card as there yet. "
+                    "Where the terms count earlier months, paying more now won't rescue this month's booking, but it can "
+                    f"count for a later one. {some(len(sg), 'needs card spend first', 'need card spend first')}</p>" + tbl + after + ex(sg)
+                    + ("<p>Is the card new? Some terms skip this rule for the first few months.</p>" + ex(wv) if wv else "")))
+    ml = by("monthly_limit")
     if ml:
         cal = [(o, q) for o, q in ml if "calendar month" in q.lower()]
-        out.append(("monthly", "How many times a month can I use it, and when does it reset?",
-                    "<p>Terms often limit each card to a number of uses a month. \"Calendar month\" means the count starts again "
-                    "on the first day of each month, not a rolling month from your last booking. Where the terms only say \"a month\", they don't say "
-                    "when it resets.</p>" + ex(cal + [x for x in ml if x not in cal])))
-    # Decision 199: only a limit shared by every cardholder is a quota ("first 2,000", "first come", "limited").
-    # A per-card monthly maximum ("Maximum discount per card per month is capped at INR 500") is a cap, not a quota.
-    qu = [(o, q) for o, q in ((o, code_quote(o, "quota")) for o in movie) if q and shared_quota(q)]
-    if qu:
-        out.append(("quota", "Why does it say the offer is over when I have the card?",
-                    "<p>Some offers stop after a fixed number of users or bookings, for the day or the month. Once that count "
-                    "is reached, the offer stops for everyone until it resets, even with the right card.</p>" + ex(qu)))
-    bd = [(o, code_quote(o, "booking_day")) for o in movie if code_quote(o, "booking_day")]
-    sd = [(o, code_quote(o, "show_day")) for o in movie if code_quote(o, "show_day")]
+        out.append(("month", "Have you used it already this month?",
+                    f"<p>Each card gets a set number of uses a month, and a booking you made earlier counts. "
+                    f"{some(len(ml), 'has a monthly limit', 'have a monthly limit')} "
+                    "If the terms say “calendar month”, you get a fresh start on the first day of the month. If they only "
+                    "say “a month”, they don't say when it starts again.</p>" + ex(cal + [x for x in ml if x not in cal])))
+    codes = guide_codes(movie)
+    if codes:
+        out.append(("code", "Did you enter the code or pick the offer?",
+                    "<p>Paying with the right card isn't always enough. For these offers you also have to enter a code or "
+                    "choose the offer in the list before you pay. Check that the price has dropped, then pay.</p>"
+                    + table(codes, ["Card", "App", "What to do"], "Offers that need a code or a choice before you pay")))
+    ao = by("app_only")
+    apps = join_and(sorted({app_name(o) for o in movie}, key=lambda a: (a != "BookMyShow", a)))
+    if ao:
+        out.append(("app", "Are you booking in the right app?",
+                    f"<p>An offer works only on the app its terms name ({E(apps)}). Some leave out the "
+                    f"website too, so open the app on your phone. {some(len(ao), 'is for the app only', 'are for the app only')}</p>" + ex(ao)))
+    bd, sd = by("booking_day"), by("show_day")
     if bd or sd:
         out.append(("days", "Does the booking day or the show day count?",
                     "<p>It depends on the wording. \"Booked on a Saturday\" means the day you pay; the show can be later. "
                     "\"Shows on a Saturday\" means the day the film plays. If the terms say neither, we mark the days as not stated."
-                    + "".join(f' See <a href="{pth}">{E(lab)}</a>.' for pth, lab in site.days) + "</p>"
-                    + ex(bd + sd, 3)))
-    fails = []
-    sg = [(o, code_quote(o, "spend_gate")) for o in movie if code_quote(o, "spend_gate")]
-    if sg:
-        fails.append(("A minimum spend first", "The card must have spent a set amount in earlier months.", sg))
-    ao = [(o, code_quote(o, "app_only")) for o in movie if code_quote(o, "app_only")]
-    if ao:
-        fails.append(("App only", "Booking on the website doesn't count.", ao))
-    cq = [(o, first_span(o, "code")) for o in movie if o.code and first_span(o, "code")]
-    if cq:
-        fails.append(("A code to apply", "Without the code, the price stays the same.", cq))
-    bq = [(o, code_quote(o, "bins")) for o in movie if code_quote(o, "bins")]
-    if bq:
-        fails.append(("Only some card numbers", "Only cards whose first digits (the BIN) are listed qualify.", bq))
-    if qu:
-        fails.append(("The quota ran out", "Later bookers miss out until it resets.", qu[:1]))
-    if ml:
-        fails.append(("This month's uses are spent", "The card has already used its limit this month.", ml[:1]))
-    if fails:
-        out.append(("fail", "Why did my card offer fail at checkout?",
-                    "<p>These are the reasons the terms we've checked give, each with a real example.</p>" + "".join(
-                        f"<h3>{E(h)}</h3><p>{E(t)}{PLAN.SPEND_LINK if p is sg else ''}</p>" + ex(p, 1) for h, t, p in fails)))
+                    + (" By day: " + ", ".join(f'<a href="{pth}">{E(lab)}</a>' for pth, lab in site.days) + "." if site.days else "")
+                    + "</p>" + ex(bd) + ex(sd)))
+    mt = by("min_tickets")
+    if mt:
+        out.append(("min", "Do I need to buy 2 tickets?",
+                    "<p>For a 2nd-ticket offer, yes: put both tickets in the same booking. Some terms say so outright.</p>" + ex(mt)))
     fp = [(o, first_span(o, "conditions:full_payment_on_card")) for o in movie if first_span(o, "conditions:full_payment_on_card")]
     nw = [(o, first_span(o, "conditions:no_wallet")) for o in movie if first_span(o, "conditions:no_wallet")]
     if fp or nw:
         out.append(("wallet", "Can I pay partly with a wallet or another card?",
-                    "<p>Not where the terms exclude it. Some say the whole amount must go on the named card, and that paying "
-                    "with the card through a wallet doesn't count.</p>" + ex(fp[:1] + nw[:1])))
+                    "<p>Not where the terms rule it out. Pay the whole amount with the named card, straight from the card and "
+                    "not through a wallet.</p>" + ex(fp) + ex(nw)))
+    bq = by("bins")
+    if bq:
+        out.append(("bins", "Is it exactly the card in the offer?",
+                    "<p>An offer covers the cards it names, not every card from that bank. This one goes further and lists the "
+                    "first digits a card number must start with.</p>" + ex(bq)))
+    # Decision 199: only a limit shared by every cardholder is a quota ("first 2,000", "first come", "limited").
+    # A per-card monthly maximum ("Maximum discount per card per month is capped at INR 500") is a cap, not a quota.
+    qu = [(o, q) for o, q in by("quota") if shared_quota(q)]
+    if qu:
+        out.append(("quota", "Why does it say the offer is over when I have the card?",
+                    "<p>Some offers stop for everyone after a fixed number of bookings in a day or a month. It isn't "
+                    f"about your card. Try again once the count restarts, and book early in that period. "
+                    f"{some(len(qu), 'has a shared limit like this', 'have a shared limit like this')}</p>" + ex(qu)))
+    bogo = [o for o in movie if o.kind == "bogo"]
+    pt = [o for o in bogo if o.raw.get("cap_type") == "per_ticket" and re.fullmatch(r"up to ₹[\d,]+", cap(o))]
+    if bogo:
+        eg = ""
+        if pt:
+            c = int(re.sub(r"\D", "", cap(pt[0])))
+            eg = (f" With {E(who(pt[0]))} ({E(cap(pt[0]))}), a second ticket that costs ₹{c + 150:,} still leaves you ₹150 "
+                  "to pay.")
+        out.append(("bogo", "Why did I still pay for the second ticket?",
+                    f"<p>\"2nd ticket free\" has a limit. You pay whatever the ticket costs above it.{eg}</p>"
+                    + ex([(o, first_span(o, "value") or first_span(o, "kind")) for o in (pt or bogo)])))
+    pm = [o for o in movie if o.raw.get("cap_type") == "per_month"]
+    if pm:
+        out.append(("caps", "Why was the discount smaller the second time?",
+                    "<p>Some limits cover the whole month, not each booking. The first booking can use most of it.</p>"
+                    + ex([(o, first_span(o, "value")) for o in pm])))
     return out
 
 
 def page_guide(site: "Site", offers: list, now: datetime) -> Page | None:
-    secs = guide_sections(site, offers)
+    """Decision 214: the page for someone whose card offer didn't apply at checkout."""
+    secs = guide_sections(site, offers, now.astimezone(IST).date())
     if not secs:
         return None
     toc = "".join(f'<li><a href="#g-{i}">{E(q)}</a></li>' for i, q, _ in secs)
     prose = "".join(f'<h2 id="g-{i}">{E(q)}</h2>{a}' for i, q, a in secs)
-    n = len({o.id for o in offers if o.is_movie})
-    answer = (f"<strong>A card offer works only if every condition in its terms holds:</strong> the card, the app, the day, "
-              f"the number of tickets, this month's uses and the quota. Below, each rule with real quotes from the "
-              f"{n} offers that pass our checks, each dated.")
-    body = (f'<section class="wrap block" aria-labelledby="h-toc"><div class="sec-head"><h2 id="h-toc">Questions</h2></div>'
+    # a table sits outside the prose column, as on every other page
+    blocks = prose.replace('<div class="tbl-wrap">', '</div><div class="tbl-wrap">').replace("</table></div>", '</table></div><div class="prose guide">')
+    ids = {i for i, _, _ in secs}
+    first = [w for k, w in (("spend", "card spend"), ("month", "uses left this month"), ("code", "the code"),
+                            ("app", "the right app"), ("min", "both tickets in one booking")) if k in ids]
+    answer = (f"<strong>Card offer didn't apply?{' Check ' + join_and(first) + '.' if first else ''}</strong> "
+              f"Here's what each problem means, which cards have that rule and what to do.")
+    banks = "".join(f'<li><a href="/bank/{s}/">{E(site.bank_name(n))} offers</a></li>' for s, n in site.banks
+                    if any(o.is_movie and o.is_bank and o.slug == s for o in offers))
+    body = (f'<section class="wrap block" aria-labelledby="h-toc"><div class="sec-head"><h2 id="h-toc">What went wrong?</h2></div>'
             f'<ol class="plain toc">{toc}</ol></section>'
-            f'<section class="wrap block"><div class="prose guide">{prose}</div></section>'
-            '<section class="wrap block"><div class="prose"><p>Every quote above is from a bank\'s own terms page, read and '
-            're-read by us; each links to its offer and shows the date we checked it. <a href="/how-we-check/">How we check</a> · '
-            '<a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></p></div></section>')
+            f'<section class="wrap block"><div class="prose guide">{blocks}</div></section>'
+            '<section class="wrap block" aria-labelledby="h-gb"><div class="sec-head"><h2 id="h-gb">Still stuck? Read your card\'s rules</h2></div>'
+            f'<ul class="links">{banks}</ul><div class="prose"><p>Each page has the bank\'s own words, a link to its terms and the '
+            'date we checked. If every rule is met, ask the bank: it decides who qualifies. <a href="/how-we-check/">How we check</a></p></div></section>')
     key = prose + answer
-    return Page(GUIDE_PATH, fit_title(["How card offers on movie tickets work", "How movie card offers work"]),
-                "Caps, minimum tickets, monthly limits and resets, booking day vs show day, and why card offers fail at "
-                "checkout, each with a quote from the live terms and the date we checked it.",
-                "How card offers on movie tickets <em>work.</em>", answer, body,
-                [("Offers", "/"), ("How card offers work", GUIDE_PATH)], "Updated", now, key, css=P2_CSS)
+    return Page(GUIDE_PATH, fit_title(["Movie card offer not working? What to check before you pay", "Movie card offer not working? What to check",
+                                       "Card offer not working?"]),
+                "Movie card offer not applied on BookMyShow or District? Check the card spend, this month's uses, the code, "
+                "the app and the day, from the banks' own terms.",
+                "Card offer not working? <em>Check these.</em>", answer, body,
+                [("Offers", "/"), ("Card offer not working?", GUIDE_PATH)], "Updated", now, key, css=P2_CSS)
 
 
 P2_CSS = ('.rc-grid{display:grid;gap:var(--s-4)}.rc-grid .receipt{max-width:none}.rc-l{font-weight:600}'
@@ -4244,8 +4297,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
         + "".join(f"- [{nm} movie ticket offers]({base}{pth}): that card's checked offers on each app, the deciding clause quoted\n"
                   for pth, nm, _ in site.cards)
         + "".join(f"- [{lab}]({base}{pth}): offers whose terms name that booking day, plus every-day offers\n" for pth, lab in site.days)
-        + (f"- [How card offers on movie tickets work]({base}{site.guide}): caps, minimums, monthly limits, booking vs show day, "
-           f"why offers fail at checkout, with dated quotes\n" if site.guide else "")
+        + (f"- [Movie card offer not working? What to check]({base}{site.guide}): card spend, monthly uses, codes, app, booking vs show day, "
+           f"tickets and caps, with dated quotes from the banks' terms\n" if site.guide else "")
         + "".join(f"- [{who(o)} on {app_name(o)}: {what_full(o)}]({base}{offer_path(o.id)}): every term, the exact quotes, change history\n"
                   for o in sorted(offers, key=lambda x: x.id))
         + SCREENS.llms_lines(base, site.screens)
