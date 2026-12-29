@@ -68,7 +68,7 @@ class HubAnswer(Plan):
         out, _ = self.make(fx, name="hub184")
         t = page(out, "/bookmyshow-offers/")
         ans = visible(re.search(r'<p class="s-a">.*?</p>', t, re.S).group(0))
-        self.assertIn(f"{n} movie offers on BookMyShow pass our checks", ans)
+        self.assertIn(f"{n} card offers on BookMyShow, checked against the banks' terms", ans)   # decision 213 wording
         self.assertIn(f"and {n - 3} more, listed below", ans)
         self.assertEqual(len(re.findall(r"<tr data-checked", t)), n)   # the table still lists every offer
 

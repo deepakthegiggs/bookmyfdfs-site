@@ -1951,7 +1951,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
             for c in changes[:4]) + f'</ol><p><a class="more" href="/changes/">All changes {icon("arrow")}</a></p>') if changes else \
             '<p class="log-one">No changes recorded yet.</p>'
     body = f'''<section class="wrap block" id="offers" aria-labelledby="h-offers">
-<div class="sec-head"><h2 id="h-offers">Offers that pass our checks</h2><p class="meta" role="status" data-status>Showing <span data-count>{len(movie)}</span> of {len(movie)}</p></div>
+<div class="sec-head"><h2 id="h-offers">Every offer we checked</h2><p class="meta" role="status" data-status>Showing <span data-count>{len(movie)}</span> of {len(movie)}</p></div>
 <p class="newn" data-new hidden></p>
 {find}
 <form class="filters" id="ff" data-filter aria-label="Filter offers" onsubmit="return false">{rows[0]}{sheet}</form>
@@ -1988,7 +1988,7 @@ def page_home(site: Site, offers: list[Offer], changes: list, today: date, warn:
     og = og_hub("home", "Movie ticket offers", movie)
     kind, shown_at, note = read_stamp(offers, today, lambda o: site.bank_name(o.issuer) if o.is_bank else who(o)) \
         if offers else ("Checked", stamp, "")
-    return Page("/", title, desc, "Movie ticket offers, checked at the <em>source.</em>", answer, body,
+    return Page("/", title, desc, "Movie ticket offers on your card, checked at the <em>source.</em>", answer, body,
                 [("Offers", "/")], kind, shown_at, key, hero=hero, css=HOME_CSS + filter_css, og=og, stamp_note=note,
                 js=(SPOT_JS if spots else "") + (feed_js(movie, site.meta) if movie or spots else "") + (NEW_JS if movie else "")
                 + (home_js() if movie or spots else "") + ("\n" + PLAN.page_js(movie, site.plan_gone) if movie else ""))
@@ -2069,9 +2069,9 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     desc = (f"{over}: {len(movie)} {name} {b1g1}movie ticket offer{'s' if len(movie) > 1 else ''} on {join_and(apps_l)}, checked {d}. "
             + ". ".join(bits) + "." + common) if movie else f"{name}: no movie ticket offer passes our checks on {d}."
     rows = [[f'<a href="#{E(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(key_condition(o, today)),
-             E(fmt_day(o.valid_to)) if o.valid_to else "Not stated",
+             E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
              ext(o.source_url, E(domain(o.source_url)))] for o in movie + events]
-    tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Key condition", "Ends", "Terms"], f"{E(name)} offers, checked {fmt_stamp(stamp)}",
+    tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "What you need", "Ends", "Terms"], f"{E(name)} offers, checked {fmt_stamp(stamp)}",
                 movie + events)
     spend_html = PLAN.spend_line(movie, today)   # decision 211
     # decision 206: when 3 or more offers on one app each name one card, and that card has a page, they are one line with the
@@ -2156,7 +2156,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
     stamp = stamp_of(movie)
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
     sections = ""
-    head = ["Card or pass", "Where", "Benefit", "Cap", "Key condition", "Ends", "Terms"]
+    head = ["Card", "Where", "Benefit", "Cap", "What you need", "Ends", "Terms"]
 
     card_of: dict = {}
     for pth, _, b in site.cards:
@@ -2167,7 +2167,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
     def row(o):
         href = card_of.get(o.id) or f"/bank/{o.slug}/#{o.id}"
         return [f'<a href="{E(href)}">{E(who(o))}</a>' if o.is_bank else E(who(o)), E(where(o)), E(what(o)),
-                E(cap(o)), E(key_condition(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "Not stated",
+                E(cap(o)), E(key_condition(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
                 ext(o.source_url, E(domain(o.source_url)))]
     cards = sorted([o for o in movie if o.category != "membership"], key=lambda o: (-cap_num(o), o.id))
     groups: dict = {}
@@ -2263,7 +2263,7 @@ def offer_row(o: Offer, today: date, with_app=False, link_card=True) -> list:
     row = [name] + ([E(where(o))] if with_app else []) + [
         E(what(o)), E(cap(o)), E(day_rule(o, today)[1] if link_card else re.sub(r" · (?:next )?[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}$", "", day_rule(o, today)[1])),
         E(key_col(o, today) if link_card else re.sub(r" \(next: \d{1,2} [A-Z][a-z]{2}\)", "", key_col(o, today))),
-        E(fmt_day(o.valid_to)) if o.valid_to else "Not stated", ext(o.source_url, E(domain(o.source_url)))]
+        E(fmt_day(o.valid_to)) if o.valid_to else "No end date", ext(o.source_url, E(domain(o.source_url)))]
     return row
 
 
@@ -2275,7 +2275,7 @@ def key_col(o: Offer, today: date) -> str:
     return key_condition(o, today, days=False)
 
 
-ROW_HEAD = ["Card or pass", "Benefit", "Cap", "Days", "Key condition", "Ends", "Terms"]
+ROW_HEAD = ["Card", "Benefit", "Cap", "Days", "What you need", "Ends", "Terms"]
 
 
 def spot_rows(spots: list) -> str:
@@ -2366,11 +2366,10 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
     # decision 184: as on bank pages (decision 178), the ticket names the top 3 by cap and points to the table, which
     # lists every offer; 9 (District) or 45 (BookMyShow) offers in one paragraph was a wall on a phone
     shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
-    answer = (f"<strong>{n} movie offer{'s' if n != 1 else ''} on {E(app)} pass{'es' if n == 1 else ''} our checks on {d}.</strong> "
-              f"{E('; '.join(shown))}." if movie else
+    # decision 213 copy standard: say what the reader gets and what to do, in their words
+    answer = (f"<strong>{n} card offer{'s' if n != 1 else ''} on {E(app)}, checked against the banks' terms on {d}.</strong> "
+              f"Biggest first: {E('; '.join(shown))}. Find your card below, then pay with it on {E(app)}." if movie else
               f"<strong>No movie offer on {E(app)} passes our checks on {d}.</strong>")
-    if top and cap_num(top):
-        answer += f" Highest cap: ₹{cap_num(top):,} ({E(who(top))})."
     body = ""
     if movie:
         body += (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">{E(app)} offers compared</h2>'
@@ -2419,7 +2418,7 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)}: {what(o)}, {cap(o)}",
               "url": f"{site.base}{path}#{o.id}"} for i, o in enumerate(movie)]
     kind, shown_at, note = list_stamp(site, offers, today)
-    return Page(path, title, desc, f"{E(app)} movie ticket offers, <em>checked.</em>", answer, body,
+    return Page(path, title, desc, f"{E(app)} offers on your bank card, <em>checked.</em>", answer, body,
                 [("Offers", "/"), (f"{app} offers", path)], kind, shown_at, key_ + "|".join(kinds), og=og, stamp_note=note,
                 extra_ld=[{"@type": "ItemList", "name": f"{app} movie ticket offers", "itemListElement": items}] if items else [],
                 js=SPOT_JS if spots else "")
@@ -2522,7 +2521,7 @@ def weekly_pages(site: "Site", offers: list, changes: list, hist: Path, now: dat
             f'<li class="log-i"><span class="tag">{E(c["label"])} · {E(fmt_day(_d(c["date"])))}</span><p>{E(c["text"])}</p></li>'
             for c in wk) + "</ol>") if wk else '<p class="log-one">Nothing new, changed or ended this week.</p>'
         rows = [offer_row(o, today if current else asof.astimezone(IST).date(), with_app=True, link_card=current) for o in movie]
-        head = ["Card or pass", "Where"] + ROW_HEAD[1:]
+        head = ["Card", "Where"] + ROW_HEAD[1:]
         tbl = table(rows, head, f"Movie offers {'that pass' if current else 'that passed'} our checks, week of {E(label)}",
                     movie if current else None)
         nav = []
@@ -3541,7 +3540,7 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
                f'and a "{day} shows" offer works if you book earlier. Each row says which day its terms count.</p></div></section>')
     rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(basis_text(o)),
              E(key_col(o, today)), ext(o.source_url, E(domain(o.source_url)))] for o in named + every]
-    tbl = table(rows, ["Card or pass", "Where", "Benefit", "Cap", "Which day counts", "Key condition", "Terms"],
+    tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Which day counts", "What you need", "Terms"],
                 f"Movie offers that work on a {day}, checked {fmt_stamp(stamp)}", named + every)
     body = (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">Every offer that works on a {day}</h2>'
             f'<p class="meta">{day}-only first, then every day; highest cap first</p></div>{tbl}'
@@ -3575,7 +3574,7 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
 # while it has rows (anti-doorway, decision 144), and its answer counts what the terms say, nothing more.
 BOGO_PATH = "/buy-1-get-1-movie-tickets/"
 DEBIT_PATH = "/debit-card-movie-offers/"
-SLICE_HEAD = ["Card", "Where", "Benefit", "Cap", "Days", "Key condition", "Ends", "Terms"]
+SLICE_HEAD = ["Card", "Where", "Benefit", "Cap", "Days", "What you need", "Ends", "Terms"]
 
 
 def slice_sets(site: "Site", offers: list) -> dict:
@@ -3586,7 +3585,7 @@ def slice_sets(site: "Site", offers: list) -> dict:
 
 def slice_row(o: Offer, today: date) -> list:
     return [f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(day_rule(o, today)[1]),
-            E(key_col(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "Not stated", ext(o.source_url, E(domain(o.source_url)))]
+            E(key_col(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date", ext(o.source_url, E(domain(o.source_url)))]
 
 
 def slice_facts(rows: list, today: date) -> list:
@@ -3636,7 +3635,7 @@ def page_slice(site: "Site", path: str, rows: list, today: date, warn: list) -> 
     else:
         noun, short = "debit card movie ticket offer", "Debit card movie ticket offers"
         h1 = "Debit card movie ticket offers, <em>checked.</em>"
-        lead = f"<strong>{n} debit card offer{'s' if n != 1 else ''} on movie tickets pass our checks on {d}</strong>: {E(apps)}, from {E(join_and(banks))}."
+        lead = f"<strong>{n} debit card offer{'s' if n != 1 else ''} on movie tickets, checked against the banks' terms on {d}</strong>: {E(apps)}, from {E(join_and(banks))}."
         how = ("<p>These offers are for the bank's debit card, not its credit card of the same name: the terms name the debit "
                "card. Pay with that card on the app named in the row.</p>")
         crumb = "Debit card movie offers"

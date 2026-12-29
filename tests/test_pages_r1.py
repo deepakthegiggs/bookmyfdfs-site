@@ -63,7 +63,7 @@ class Hubs(Plan):
         self.assertEqual(sorted(re.findall(r'<article class="offer" id="([^"]+)"', t)), bms)
         self.assertEqual(len(re.findall(r"<tr data-checked", t)), len(bms))              # rows carry the freshness guard
         ans = visible(re.search(r'<p class="s-a">.*?</p>', t, re.S).group(0))
-        self.assertIn(f"{len(bms)} movie offers on BookMyShow pass our checks on 25 Nov 2026", ans)
+        self.assertIn(f"{len(bms)} card offers on BookMyShow, checked against the banks' terms on 25 Nov 2026", ans)   # decision 213 wording
         self.assertNotIn("Axis", ans)
         self.assertNotIn("HDFC", ans)                                                   # a spotted lead never in the answer
         spots = re.findall(r'<li class="spot sp-row" id="spot-([^"]+)"', t)
