@@ -6,6 +6,8 @@
 
 - [Offers](https://bookmyfdfs.in/): every offer that passes our checks
 - [Best credit card for movie tickets](https://bookmyfdfs.in/best-card-for-movie-tickets/): grouped by benefit type, with the ordering rule
+- [Buy 1 get 1 movie tickets](https://bookmyfdfs.in/buy-1-get-1-movie-tickets/): every checked offer of this kind, with caps, days and spend rules
+- [Debit card movie offers](https://bookmyfdfs.in/debit-card-movie-offers/): every checked offer of this kind, with caps, days and spend rules
 - [AU Bank offers](https://bookmyfdfs.in/bank/au/): Yes: 2 AU Bank buy 1 get 1 movie ticket offers on BookMyShow and District, checked 29 Dec 2026. Laksya: 2nd ticket free up to ₹250 (code AULAKSHYA250). Royale Debit: 2nd ticket free up to ₹250.
 - [Axis Bank offers](https://bookmyfdfs.in/bank/axis/): Yes: 11 Axis Bank movie ticket offers on BookMyShow and District, checked 29 Dec 2026. Burgundy Private Debit: 2nd ticket free up to ₹650. Olympus: 2nd ticket free up to ₹650. Burgundy Debit: 2nd ticket free up to ₹500.
 - [Bandhan Bank offers](https://bookmyfdfs.in/bank/bandhan/): Yes: 2 Bandhan Bank buy 1 get 1 movie ticket offers on BookMyShow, checked 29 Dec 2026. Elite Debit: 2nd ticket free up to ₹500. Mastercard Platinum Plus Debit: 2nd ticket free up to ₹350.
@@ -70,7 +72,7 @@
 - [Offers on Friday](https://bookmyfdfs.in/offers-on/friday/): offers whose terms name that booking day, plus every-day offers
 - [Offers on Saturday](https://bookmyfdfs.in/offers-on/saturday/): offers whose terms name that booking day, plus every-day offers
 - [Offers on Sunday](https://bookmyfdfs.in/offers-on/sunday/): offers whose terms name that booking day, plus every-day offers
-- [How card offers on movie tickets work](https://bookmyfdfs.in/guide/how-movie-card-offers-work/): caps, minimums, monthly limits, booking vs show day, why offers fail at checkout, with dated quotes
+- [Movie card offer not working? What to check](https://bookmyfdfs.in/guide/how-movie-card-offers-work/): card spend, monthly uses, codes, app, booking vs show day, tickets and caps, with dated quotes from the banks' terms
 - [AU Laksya on District: 2nd ticket free](https://bookmyfdfs.in/offer/au-laksya-district-bogo/): every term, the exact quotes, change history
 - [AU Royale Debit on BookMyShow: 2nd ticket free](https://bookmyfdfs.in/offer/au-royale-debit-bms-bogo/): every term, the exact quotes, change history
 - [Axis Burgundy Debit on BookMyShow: 2nd ticket free](https://bookmyfdfs.in/offer/axis-burgundy-debit-bms-bogo/): every term, the exact quotes, change history
@@ -126,6 +128,31 @@
 - [RBL Bank Platinum Advantage on BookMyShow: 20% off](https://bookmyfdfs.in/offer/rbl-platinum-advantage-20pct-bms/): every term, the exact quotes, change history
 - [RBL Bank Platinum Maxima on BookMyShow: 2nd ticket free](https://bookmyfdfs.in/offer/rbl-platinum-maxima-bogo100-bms/): every term, the exact quotes, change history
 - [SBI Card AURUM on BookMyShow: 4 free tickets a month](https://bookmyfdfs.in/offer/sbicard-aurum-bms-complimentary/): every term, the exact quotes, change history
+- [Find your card](https://bookmyfdfs.in/cards/): every card we know by name, with its movie ticket offer or the date we read that it has none
+- [HDFC Bank cards](https://bookmyfdfs.in/cards/hdfc-bank/): 94 cards by name, 1 with a checked movie offer
+- [HDFC Infinia movie offer](https://bookmyfdfs.in/cards/hdfc-bank/infinia/): No movie ticket offer on the bank's page for this card, read 29 Dec 2026. Also gift vouchers for PVR (10% off and 5X reward points) and Cinepolis (7.5% off and 5X reward points) until 31 Jan 2027.
+- [SBI Card cards](https://bookmyfdfs.in/cards/sbi-card/): 115 cards by name, 1 with a checked movie offer
+- [State Bank of India cards](https://bookmyfdfs.in/cards/state-bank-of-india/): 15 cards by name, 0 with a checked movie offer
+- [ICICI Bank cards](https://bookmyfdfs.in/cards/icici/): 55 cards by name, 15 with a checked movie offer
+- [Axis Bank cards](https://bookmyfdfs.in/cards/axis/): 83 cards by name, 11 with a checked movie offer
+- [Kotak Mahindra Bank cards](https://bookmyfdfs.in/cards/kotak/): 42 cards by name, 0 with a checked movie offer
+- [IDFC FIRST Bank cards](https://bookmyfdfs.in/cards/idfc-first/): 38 cards by name, 6 with a checked movie offer
+- [RBL Bank cards](https://bookmyfdfs.in/cards/rbl-bank/): 44 cards by name, 29 with a checked movie offer
+- [IndusInd Bank cards](https://bookmyfdfs.in/cards/indusind/): 30 cards by name, 4 with a checked movie offer
+- [YES BANK cards](https://bookmyfdfs.in/cards/yes-bank/): 7 cards by name, 0 with a checked movie offer
+- [AU Small Finance Bank cards](https://bookmyfdfs.in/cards/au/): 42 cards by name, 2 with a checked movie offer
+- [Federal Bank cards](https://bookmyfdfs.in/cards/federal-bank/): 14 cards by name, 0 with a checked movie offer
+- [BOBCARD cards](https://bookmyfdfs.in/cards/bobcard/): 31 cards by name, 0 with a checked movie offer
+- [Bank of Baroda cards](https://bookmyfdfs.in/cards/bank-of-baroda/): 21 cards by name, 0 with a checked movie offer
+- [Canara Bank cards](https://bookmyfdfs.in/cards/canara-bank/): 26 cards by name, 0 with a checked movie offer
+- [Punjab National Bank cards](https://bookmyfdfs.in/cards/pnb/): 16 cards by name, 0 with a checked movie offer
+- [Union Bank of India cards](https://bookmyfdfs.in/cards/union-bank-of-india/): 25 cards by name, 0 with a checked movie offer
+- [American Express cards](https://bookmyfdfs.in/cards/american-express/): 6 cards by name, 0 with a checked movie offer
+- [HSBC cards](https://bookmyfdfs.in/cards/hsbc/): 9 cards by name, 1 with a checked movie offer
+- [Standard Chartered cards](https://bookmyfdfs.in/cards/standard-chartered/): 16 cards by name, 0 with a checked movie offer
+- [DBS Bank cards](https://bookmyfdfs.in/cards/dbs/): 8 cards by name, 1 with a checked movie offer
+- [Bank of India cards](https://bookmyfdfs.in/cards/bank-of-india/): 23 cards by name, 0 with a checked movie offer
+- [Indian Bank cards](https://bookmyfdfs.in/cards/indian-bank/): 30 cards by name, 0 with a checked movie offer
 - [Premium screens for Avengers: Doomsday and Dune: Part Three](https://bookmyfdfs.in/screens/): before release, reports gave India's IMAX screens to Dune: Part Three, not Doomsday. 35 IMAX screens, Infinity Vision cinemas, 4DX, Dolby Cinema and more, each with the report that names it
 - [Mumbai IMAX and premium screens](https://bookmyfdfs.in/screens/mumbai/): 9 IMAX screens, 5 Infinity Vision cinemas for Doomsday, where to sit, card offers for two tickets
 - [Delhi NCR IMAX and premium screens](https://bookmyfdfs.in/screens/delhi-ncr/): 8 IMAX screens, 7 Infinity Vision cinemas for Doomsday, where to sit, card offers for two tickets
