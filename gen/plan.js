@@ -142,7 +142,7 @@ if (grid && window.FDFS) {
     play(m, 1);
     try { var u = new URLSearchParams(location.search); if (sort === 'use') u.delete('sort'); else u.set('sort', sort);
       var q = u.toString(); history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (x) {}
-    tell(SORT[sort][1]);
+    tell('Sorted by ' + SORT[sort][0].toLowerCase() + '. ' + SORT[sort][1]);
   });
   order();
 }
