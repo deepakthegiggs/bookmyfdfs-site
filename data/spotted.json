@@ -1,5 +1,23 @@
 [
  {
+  "id": "state-bank-of-india-pvr-debit-card",
+  "issuer": "State Bank of India",
+  "kind": "card",
+  "platform": "pvr",
+  "headline": "State Bank of India Debit card: Buy 1 Get 1 movie ticket free at LUXE or INSIGNIA",
+  "quote": "Buy 1 ticket, get 1 free at LUXE or INSIGNIA, up to ₹800 off",
+  "source_url": "https://avhishek.in/movie-offers",
+  "source_name": "avhishek.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2027-03-31",
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "kotak-bank-pvr-kotak-bank-cards-magicpvrinox",
   "issuer": "Kotak Bank",
   "kind": "card",
@@ -85,7 +103,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-30T03:22:27+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -103,7 +121,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-30T03:22:27+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -193,7 +211,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-30T02:57:03+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -283,7 +301,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-30T02:57:03+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -301,7 +319,7 @@
   "valid_to": "2026-12-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-30T03:22:27+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -320,24 +338,6 @@
   "code": null,
   "confidence": "medium",
   "spotted_at": "2026-12-28T04:25:08+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
-  "id": "bookmyshow-club5",
-  "issuer": "BookMyShow",
-  "kind": "code",
-  "platform": "bookmyshow",
-  "headline": "BookMyShow: Extra 5% OFF On Movie Tickets",
-  "quote": "Get an extra 5% OFF on movie tickets at selected partner cinemas. Maximum discount is capped at Rs 100. Coupon code valid on movie tickets only.",
-  "source_url": "https://www.grabon.in/bookmyshow-coupons/",
-  "source_name": "grabon.in",
-  "source_kind": "aggregator",
-  "source_date": null,
-  "valid_to": "2026-12-31",
-  "code": "CLUB5",
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -625,7 +625,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "high",
-  "spotted_at": "2026-12-28T04:25:08+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -1008,7 +1008,7 @@
   "source_date": "2026-11-25",
   "valid_to": "2026-12-31",
   "code": null,
-  "spotted_at": "2026-12-30T03:22:27+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "YES Private and Private Prime; also 50% off events up to ₹1,000/month."
  },
  {
@@ -1104,7 +1104,7 @@
   "source_date": "2026-11-07",
   "valid_to": "2026-11-30",
   "code": null,
-  "spotted_at": "2026-12-30T03:22:27+05:30",
+  "spotted_at": "2026-12-31T04:12:09+05:30",
   "notes": "Quote joins the article's table cells (card | offer). Offers listed as valid until 30 Nov 2026."
  },
  {
