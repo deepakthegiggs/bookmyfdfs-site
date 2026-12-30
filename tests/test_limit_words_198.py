@@ -21,7 +21,7 @@ class MonthCapWords(unittest.TestCase):
     def test_plain_words_on_both_rows(self):
         seen = 0
         for o in offers():
-            if g.month_cap(o) and not o.monthly_limit:
+            if g.month_cap(o) and not g.often(o):
                 seen += 1
                 for text in (g.limit_text(o), P._this("month", o)):
                     self.assertIn(PLAIN, text, o.id)

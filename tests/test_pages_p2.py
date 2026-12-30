@@ -184,10 +184,13 @@ class Built(Base):
         self.assertIn('href="/how-we-check/">How we check</a>', t)
         self.assertRegex(v, r"\d+ checked offers on BookMyShow and District\. Stated caps run from ₹200 to ₹750")
         self.assertNotRegex(v, r"(?i)apply now")
-        # rows follow the stated order: highest cap first, whatever the app
+        # rows follow the stated order (decision 218): easiest to use first, whatever the app
         sec = re.search(r'<h2 id="h-2nd-ticket-free">.*?</table>', t, re.S).group(0)
         caps = [int(x.replace(",", "")) for x in re.findall(r'data-l="Cap"><span>up to ₹([\d,]+)', sec)]
-        self.assertEqual(caps, sorted(caps, reverse=True))
+        now, rows = g.load(ROOT / "tests/fixtures/offers-d86d5dc.json")
+        rows = [o for o in rows if o.is_movie and o.category != "membership" and o.kind == "bogo" and g.publishable(o, now, {})[0]
+                and g.freshness(o, now) == "fresh"]
+        self.assertEqual(caps, [g.cap_num(o) for o in sorted(rows, key=g.use_order)])
         self.assertIn('href="/card/hsbc-premier/"', sec)
 
     # ---------------------------------------------------------------- markup, links, crawl, budget, wording

@@ -149,6 +149,27 @@ def offers_for(b: dict, c: dict, offers: list) -> tuple[list, list, list]:
     return (own, [o for o in mine if o.variants_scope == "all"], [o for o in mine if o.variants_scope == "unstated"])
 
 
+def said(o, today: date) -> str:
+    """One offer in one line: what you save, on which app, what to do first, how often, and an end that is near
+    ('2nd ticket free, up to ₹250 on District: use the card once the month before; once a month')."""
+    gate, often = g.gate_short(o, today), g.often(o)
+    end = g.ends_text(o.valid_to, today).partition(" ·")[0] if o.valid_to and (o.valid_to - today).days <= g.CD_DAYS else ""
+    if end == "Last day":
+        end = "today is the last day"
+    more = [x for x in (gate, g.low(often) if often else "", g.low(end) if end else "") if x]
+    return f"{g.what(o)}, {g.cap(o)} on {g.app_name(o)}" + (f": {'; '.join(more)}" if more else "")
+
+
+def gone_for(site, b: dict, c: dict) -> list:
+    """Decision 218: the last checked offers for this very card that we no longer show, the latest end first."""
+    if c["s"] not in ("credit", "debit"):
+        return []
+    ks = keys(b, c)
+    own = [o for o in getattr(site, "gone_offers", []) if o.is_bank and o.is_movie and o.issuer in b["issuers"]
+           and o.instrument == c["s"] and o.variants_scope == "listed" and any(offer_keys(b, o, v) & ks for v in o.variants)]
+    return sorted(own, key=lambda o: (o.valid_to or date.min, o.checked_at, o.id), reverse=True)
+
+
 def day(iso_: str) -> str:
     return g.fmt_day(date.fromisoformat(iso_))
 
@@ -172,25 +193,43 @@ def answer(site, b: dict, c: dict, offers: list, today: date) -> dict:
     here = f"{bank_path(b['id'])}#{anchor(c)}"
     tail = ""
     if every and not own:
-        o = max(every, key=g.cap_num)
+        o = min(every, key=g.use_order)
         tail = f" {b['short']}'s offer for every {c['s']} card counts: {g.what(o)}, {g.cap(o)} on {g.app_name(o)}."
     if maybe and not own and not every:
         o = maybe[0]
-        tail = f" {b['short']} also has an offer for select {c['s']} cards and doesn't list which."
+        tail = (f" {b['short']}'s offer for select {c['s']} cards has no usable day left before it ends on {g.fmt_day(o.valid_to)}."
+                if g.no_day_left(o, today) else f" {b['short']} also has an offer for select {c['s']} cards and doesn't list which.")
+    if not own and not every and not maybe and c["s"] in ("credit", "debit"):   # decision 218: the bank-wide offer that just ended
+        old = [o for o in getattr(site, "gone_offers", []) if o.is_bank and o.is_movie and o.issuer in b["issuers"] and o.instrument == c["s"]
+               and o.variants_scope in ("all", "unstated") and o.valid_to and o.valid_to < today]
+        if old:
+            o = max(old, key=lambda o: (o.valid_to, o.id))
+            tail = f" {b['short']}'s offer for {'every' if o.variants_scope == 'all' else 'select'} {c['s']} card{'' if o.variants_scope == 'all' else 's'} ended {g.fmt_day(o.valid_to)}."
     vs = vouchers_for(b, c, today)
     if vs:
         tail += f" Also {voucher_text(vs)}."
     if own:
-        rows = sorted(own, key=lambda o: (-g.cap_num(o), o.id))
-        text = "; ".join(f"{g.what(o)}, {g.cap(o)} on {g.app_name(o)}" for o in rows)
+        rows = sorted(own, key=g.use_order)
+        text = ". ".join(t[:1].upper() + t[1:] for t in (said(o, today) for o in rows))
         paths = [p for o in rows for v in o.variants if offer_keys(b, o, v) & keys(b, c)
                  for p in [g.card_path_of(o, v)] if g.site_card_name(site, p)]
         return {"state": "checked", "text": f"{text[:1].upper()}{text[1:]}.{tail}", "u": (paths or [g.offer_path(rows[0].id)])[0], "rows": rows}
     if every:
-        o = max(every, key=g.cap_num)
-        return {"state": "checked", "text": f"{g.what(o)[:1].upper()}{g.what(o)[1:]}, {g.cap(o)} on {g.app_name(o)}, on every {b['short']} {c['s']} card.",
+        o = min(every, key=g.use_order)
+        t = said(o, today)
+        return {"state": "checked", "text": f"{t[:1].upper()}{t[1:]}. It covers every {b['short']} {c['s']} card.",
                 "u": g.offer_path(o.id), "rows": every}
     u = own_path(b, c) if c.get("page") else here
+    gone = gone_for(site, b, c)
+    read = max(c.get("none", ""), c.get("points", ""))
+    if gone and read <= gone[0].checked_at.astimezone(g.IST).date().isoformat():      # decision 218: say it ended and when, never "spotted" or "not checked", which reads as if it might still work
+        o = gone[0]
+        was = f"{g.what(o)}, {g.cap(o)} on {g.app_name(o)}"
+        over = bool(o.valid_to and o.valid_to < today)
+        text = (f"Ended {g.fmt_day(o.valid_to)}: {was}. We'll show a new one once the bank publishes its terms." if over else
+                f"Not shown now: {was}. We couldn't confirm it on the bank's page again after {day(o.checked_at.astimezone(g.IST).date().isoformat())}.")
+        paths = [p for v in o.variants for p in [g.card_path_of(o, v)] if offer_keys(b, o, v) & keys(b, c) and p in site.gone_paths]
+        return {"state": "ended", "text": f"{text}{tail}", "u": (paths or [g.offer_path(o.id)])[0], "rows": gone}
     if "seen" in c and (not c.get("seen_to") or date.fromisoformat(c["seen_to"]) >= today):
         on = f" on {g.join_and(c['seen'])}" if c["seen"] else ""
         return {"state": "spotted", "text": f"Spotted: the bank describes a movie offer{on}. We haven't confirmed its terms yet.{tail}", "u": u}
@@ -207,6 +246,8 @@ def row_text(c: dict, a: dict) -> str:
     if a["state"] == "spotted":
         first = f"On {g.join_and(c['seen'])}." if c["seen"] else ""
         return " ".join(x for x in (first, rest.partition("terms yet.")[2].strip()) if x)
+    if a["state"] == "ended":
+        return a["text"]
     if a["state"] in ("none", "points"):
         return " ".join(x for x in ("Points or cashback on the spend only." if a["state"] == "points" else "", f"Read {day(c[a['state']])}.", rest) if x)
     return rest if a["state"] == "open" else a["text"]
@@ -224,7 +265,7 @@ def bank_rows(site, b: dict, offers: list, today: date) -> list:
     """[(card, answer)] for a bank: its own list plus any card an offer names that the list misses."""
     rows = [(c, answer(site, b, c, offers, today)) for c in b["cards"]]
     have = {(k, c["s"]) for c in b["cards"] for k in keys(b, c)}
-    for o in sorted(offers, key=lambda o: o.id):
+    for o in sorted(offers + getattr(site, "gone_offers", []), key=lambda o: o.id):
         if o.is_bank and o.is_movie and o.issuer in b["issuers"] and o.variants_scope == "listed":
             for v in o.variants:
                 mine = {(k, o.instrument) for k in offer_keys(b, o, v)}
@@ -239,7 +280,7 @@ def all_banks(site, d: dict, offers: list) -> list:
     """The banks with a card list, then banks we know only from their checked offers (no page here, only in the search)."""
     have = {i for b in d["banks"] for i in b["issuers"]}
     out = list(d["banks"])
-    for o in sorted(offers, key=lambda o: o.issuer):
+    for o in sorted(offers + getattr(site, "gone_offers", []), key=lambda o: o.issuer):
         if o.is_bank and o.is_movie and o.issuer not in have:
             have.add(o.issuer)
             out.append({"id": o.slug, "name": site.bank_name(o.issuer), "short": o.issuer, "issuers": [o.issuer], "cards": [], "bare": True})
@@ -327,7 +368,7 @@ def vouchers_block(b: dict, today: date) -> str:
 def bank_page(site, b: dict, offers: list, today: date):
     E = g.E
     rows = bank_rows(site, b, offers, today)
-    by = {s: [(c, a) for c, a in rows if a["state"] == s] for s in ("checked", "spotted", "none", "points", "open")}
+    by = {s: [(c, a) for c, a in rows if a["state"] == s] for s in ("checked", "ended", "spotted", "none", "points", "open")}
     n, nc = len(rows), len(by["checked"])
     none = by["none"] + by["points"]
     path = bank_path(b["id"])
@@ -335,6 +376,9 @@ def bank_page(site, b: dict, offers: list, today: date):
     first = (f"<strong>{nc} of the {n} {E(b['name'])} cards on this list {'has' if nc == 1 else 'have'} a movie ticket offer we checked.</strong>"
              if nc else f"<strong>None of the {n} {E(b['name'])} cards on this list has a movie ticket offer we have checked yet.</strong>")
     bits = []
+    if by["ended"]:
+        k = len(by["ended"])
+        bits.append(f"{k} had an offer that we no longer show")
     if by["spotted"]:
         k = len(by["spotted"])
         bits.append(f"{k} more {'has' if k == 1 else 'have'} an offer on the bank's page that we haven't confirmed yet")
@@ -353,6 +397,7 @@ def bank_page(site, b: dict, offers: list, today: date):
                 f'<p class="meta">{len(items)} card{"s" if len(items) != 1 else ""}</p></div>'
                 + (f'<div class="prose"><p>{intro}</p></div>' if intro else "") + f'<ul class="cl">{"".join(li(c, a, True) for c, a in items)}</ul></section>')
     secs += sec("h-c", "Cards with a movie ticket offer", by["checked"], f'Checked against the bank\'s terms. <a href="{bp}">See every condition</a>.' if bp else "")
+    secs += sec("h-g", "Offers we no longer show", by["ended"], "Each link shows what the terms said, and current offers to use instead.")
     secs += sec("h-s", "Spotted, not confirmed yet", by["spotted"], "The bank's own page describes a movie benefit. Read its terms before you rely on it.")
     secs += vouchers_block(b, today)
     secs += sec("h-n", "Cards with no movie ticket offer", none, "We read the bank's page for each of these cards on the date shown.")
@@ -481,7 +526,7 @@ def search_items(site, d: dict | None, offers: list, today: date) -> list:
     for b in d["banks"]:
         items.append({"t": f"{b['name']} cards", "s": "Every card on the bank's list", "u": bank_path(b["id"]), "k": f"{b['name']} {b['short']} all cards list".lower()})
         for c, a in bank_rows(site, b, offers, today):
-            if a["state"] in ("none", "points") or c.get("page"):
-                items.append({"t": called(b, c), "s": "No movie ticket offer" if a["state"] in ("none", "points") else "See what we know",
+            if a["state"] in ("none", "points", "ended") or c.get("page"):
+                items.append({"t": called(b, c), "s": "No movie ticket offer" if a["state"] in ("none", "points") else "Offer no longer shown" if a["state"] == "ended" else "See what we know",
                               "u": a["u"], "k": f"{b['name']} {' '.join(c.get('aka', []))}".lower()})
     return items

@@ -50,9 +50,10 @@ class Rebrand134(Base):
         cfg = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
         now, offers = g.load(ROOT / "tests/fixtures/offers-d86d5dc.json")
         movie = [o for o in offers if g.publishable(o, now, cfg)[0] and o.is_movie]
-        top = max([o for o in movie if g.freshness(o, now) == "fresh"], key=lambda o: (g.cap_num(o), o.id))
-        self.assertEqual(ans, f"{len(movie)} checked movie offers · highest cap ₹{g.cap_num(top):,} "
-                              f"({g.short_card(top)}, {g.app_name(top)})")
+        fresh = [o for o in movie if g.freshness(o, now) == "fresh"]
+        self.assertEqual(ans, f"{len(movie)} checked movie offers · {g.easy_line(fresh)}")
+        free = [o for o in fresh if o.kind == "bogo"]          # decision 218: counts a visitor can act on, each true of the data
+        self.assertIn(f"2nd ticket free on {len(free)}, {sum(not g.spend_gate(o.quota_note) for o in free)} with no card spend first", ans)
 
     def test_what_is_fdfs_is_one_short_band(self):
         out, _, _ = self.build()

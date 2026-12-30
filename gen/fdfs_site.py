@@ -81,7 +81,7 @@ BANKS = (
     ("rbl", "RBL Bank", "RBL", r"\brbl\b", ("rbl",)),
     ("yes", "YES Bank", "YES", r"^yes\b", ("yes bank", "yesbank", "yes")),
     ("au", "AU Bank", "AU", r"^au\b|\bau small", ("au", "au bank", "au small finance")),
-    ("bob", "BOBCARD", "BOB", r"bobcard|bank of baroda|\bbob\b", ("bob", "bobcard", "baroda", "bank of baroda")),
+    ("bob", "Bank of Baroda, BOBCARD", "BOB", r"bobcard|bank of baroda|\bbob\b", ("bob", "bobcard", "baroda", "bank of baroda")),
     ("sc", "Standard Chartered", "SC", r"standard chartered|stanchart", ("sc", "stanchart", "standard chartered")),
     ("bandhan", "Bandhan Bank", "BB", r"\bbandhan", ("bandhan",)),   # decision 178
     ("dbs", "DBS Bank", "DBS", r"\bdbs\b", ("dbs",)),
@@ -252,9 +252,17 @@ def iso(t: datetime) -> str:
     return t.astimezone(IST).isoformat(timespec="seconds")
 
 
+# The card as its holder knows it, where the terms' own words repeat the bank or leave out half the name (decision 218).
+CARD_NAMES = {("Axis", "IndiGo Axis Bank Premium"): "IndiGo Premium", ("SBI Card", "PSB SBI Card ELITE"): "PSB ELITE",
+              ("Kotak", "Infinity Metal"): "811 Infinity Metal", ("DBS", "Visa Infinite"): "Treasures Visa Infinite", ("IndusInd", "PIONEER Infinite"): "Pioneer Infinite",
+              ("BOBCARD", "HPCL ENERGIE"): "HPCL Energie", ("BOBCARD", "ETERNA"): "Eterna"}
+
+
 def clean_variant(issuer: str, v: str) -> str:
     """'FIRST Classic' under issuer 'IDFC FIRST' reads 'Classic': drop words the issuer name already ends with
     (26 Nov: labels read 'IDFC FIRST FIRST Classic'). Display only; the published data keeps the terms' words."""
+    if (issuer, v) in CARD_NAMES:
+        return CARD_NAMES[issuer, v]
     iw, vw = issuer.split(), v.split()
     for n in range(min(len(iw), len(vw) - 1), 0, -1):
         if [w.lower() for w in iw[-n:]] == [w.lower() for w in vw[:n]]:
@@ -285,7 +293,8 @@ def mid(s: str) -> str:
 
 
 def app_name(o: Offer) -> str:
-    return PLATFORM.get(o.platform, o.platform.replace("chain:", "").title())
+    p = o.platform.replace("chain:", "")
+    return PLATFORM.get(o.platform, p if p.isupper() else p.title())
 
 
 def where(o: Offer) -> str:
@@ -316,7 +325,7 @@ def what(o: Offer) -> str:
 
 
 def cap(o: Offer) -> str:
-    t = o.cap_text or ""
+    t = plain(o).get("cap") or o.cap_text or ""
     t = re.sub(r"₹(\d{4,})", lambda m: f"₹{int(m.group(1)):,}", t)
     return t or "cap: see terms"
 
@@ -331,7 +340,67 @@ def cap_tail(o: Offer) -> str:
 
 def cap_num(o: Offer) -> int:
     v = o.value
-    return int(v.get("free_cap") or v.get("cap") or v.get("flat") or 0)
+    return int(plain(o).get("most") or v.get("free_cap") or v.get("cap") or v.get("flat") or 0)
+
+
+# ---------------------------------------------------------------- decision 218: plain words and a useful order
+def plain(o: Offer) -> dict:
+    """What a cardholder needs to know, written by us from the bank's words and kept with the offer's record: first (what
+    to do first), before (it has to be done before the day you book), often, limited, who, rare, unclear, also, unsaid."""
+    return o.raw.get("plain") or {}
+
+
+def often(o: Offer) -> str | None:
+    """How often it works: our plain words when the count needs them ("4 free tickets a quarter"), else the monthly limit."""
+    return plain(o).get("often") or (times(o.monthly_limit) if o.monthly_limit else None)
+
+
+def low(t: str) -> str:
+    return t[0].lower() + t[1:]
+
+
+def needs(o: Offer) -> list:
+    """The plain conditions beyond the spend rule, the day and the ticket count, in the order they stop people."""
+    p = plain(o)
+    return [x for x in (p.get("who"), p.get("first"), p.get("limited"), "Check how to claim it" if p.get("unclear") else None) if x]
+
+
+TWO_SEATS = 400    # the order compares offers on the same booking: two tickets at this price
+
+
+def off_two(o: Offer) -> int:
+    """Rupees off two Rs 400 tickets, from the offer's own value and cap. For the order only: never shown as a saving."""
+    v, total, n = o.value, 2 * TWO_SEATS, o.kind
+    limit = int(plain(o).get("most") or v.get("cap") or v.get("free_cap") or total)
+    if n == "complimentary":
+        each = min(int(v.get("free_cap") or TWO_SEATS), TWO_SEATS)
+        return min(each * min(int(v.get("free_tickets") or 1), 2), int(plain(o).get("most") or total))
+    if n == "bogo":
+        return min(limit, TWO_SEATS)
+    if n == "pct":
+        return min(int(total * (v.get("pct") or 0) / 100), limit)
+    if n == "flat":
+        return min(int(v.get("flat") or 0), total)
+    return 0
+
+
+RANK_DAY: date | None = None    # the build's day, set by build(); without it the day the offer was checked
+
+
+def ease(o: Offer) -> int:
+    """0: nothing to do first, any day, nothing that runs out, a card anyone can apply for. 1: one of those applies.
+    2: hard to use at all (an invite-only card, no day left before it ends, or the bank doesn't say how to claim it)."""
+    p, day = plain(o), RANK_DAY or (o.checked_at.astimezone(IST).date() if o.checked_at else date.min)
+    if p.get("rare") or p.get("unclear") or no_day_left(o, day):
+        return 2
+    return int(bool(spend_gate(o.quota_note) or p.get("before") or p.get("limited") or p.get("who") or o.requires_purchase
+                    or (day_keys(o) and "any" not in o.days) or o.value.get("period") in ("quarter", "year")))
+
+
+def use_order(o: Offer) -> tuple:
+    """Decision 218, the one order every list uses: easiest to use, then most off two Rs 400 tickets, then the cap.
+    Blind to the app and the bank."""
+    return (ease(o), -off_two(o), -cap_num(o), who(o).lower(), o.id)
 
 
 def next_day(today: date, key: str) -> date:
@@ -534,6 +603,9 @@ def gate(o: Offer, today: date) -> str | None:
     g = spend_gate(o.quota_note, today)
     if g:
         return g
+    n = needs(o)
+    if n:
+        return "; ".join([n[0]] + [low(x) for x in n[1:]])
     if o.min_tickets and o.min_tickets >= 2:
         return f"Buy {o.min_tickets}+ tickets in one booking"
     return None
@@ -580,6 +652,8 @@ def _gate_short(o: Offer, today: date) -> str | None:
     g = spend_gate(o.quota_note, today)
     if g:
         return g[0].lower() + g[1:]
+    if needs(o):
+        return "; ".join(low(x) for x in needs(o))
     if o.min_tickets and o.min_tickets >= 2:
         return f"for {o.min_tickets}+ tickets in one booking"
     return None
@@ -589,17 +663,18 @@ def cond_chips(o: Offer, today: date) -> list:
     """One row of condition chips: [(css class, text, extra attrs)]. The chip that trips people up is 'c-key'."""
     out = []
     k, t = day_rule(o, today)
-    if not (o.category == "events" and k == "none"):
+    if k != "none":
         out.append((f"today today-{k}" + (" c-key" if o.day_basis == "booking" and k == "wait" else ""), t, ""))
     if o.day_basis == "booking" and "any" in o.show_days and k == "wait":
         out.append(("", "Show can be any day", ""))
     out.append(("c-app", where(o).split(" · ")[0], ""))
     if o.category == "events":
         out.append(("c-key", "Live events, not movies", ""))
-    if o.min_tickets and o.min_tickets >= 2 and not o.requires_purchase:
-        out.append(("", f"Min {o.min_tickets} tickets", ""))
-    if o.monthly_limit:
-        out.append(("", times(o.monthly_limit), ""))
+    if o.min_tickets and o.min_tickets >= 2 and not o.requires_purchase and not needs(o) and not plain(o).get("often"):
+        out.append(("", f"Min {o.min_tickets} tickets", ""))   # "2nd ticket free" already says 2; the room goes to the harder rule
+    out += [("c-key", x, "") for x in needs(o)]
+    if often(o):
+        out.append(("", often(o), ""))
     if o.requires_purchase:
         m = re.search(r"\((\d+)\)\s+discounted tickets", o.quota_note or "")
         out.append(("c-key", f"Paid pass · {m.group(1)} tickets off per pass" if m else "Paid pass needed", ""))
@@ -607,6 +682,8 @@ def cond_chips(o: Offer, today: date) -> list:
         g = spend_gate(o.quota_note, today)
         if g:
             out.append(("c-key", g, ""))
+    if k == "none" and o.category != "events":
+        out.append(("today today-none", t, ""))
     out.append((end_cls(o.valid_to, today), ends_text(o.valid_to, today), f' data-end="{o.valid_to.isoformat()}"' if o.valid_to else ""))
     return out
 
@@ -624,13 +701,15 @@ def end_cls(valid_to: date | None, today: date) -> str:
     return "c-end" + (" cd" if n is not None and 0 <= n <= CD_DAYS else "") + (" cd0" if n == 0 else "")
 
 
-CARD_CHIPS = 3
+CARD_CHIPS = 3          # 4 when the offer has plain conditions of its own (decision 218)
 
 
 def chip_rank(c: tuple) -> int:
     """Decision 149: the decisive conditions first: the day, the minimum, the gate (spend, paid pass, not movies),
     then the monthly limit, the end date, the show-day note. The app is in the value line, not a chip."""
     cls, text, _ = c
+    if "today-none" in cls:
+        return 2.5                    # decision 218: "Days not stated" never pushes out a condition that stops people
     if "today" in cls:
         return 0
     if "cd" in cls.split():
@@ -648,7 +727,7 @@ def chip_rank(c: tuple) -> int:
 
 def card_chips(o: Offer, today: date) -> list:
     """At most CARD_CHIPS chips on a card, decisive ones first; the rest are in Details (terms_lines)."""
-    keep = sorted([c for c in cond_chips(o, today) if "c-app" not in c[0]], key=chip_rank)[:CARD_CHIPS]
+    keep = sorted([c for c in cond_chips(o, today) if "c-app" not in c[0]], key=chip_rank)[:CARD_CHIPS + bool(needs(o))]
     return sorted(keep, key=lambda c: cond_chips(o, today).index(c))   # shown in the reading order
 
 
@@ -658,13 +737,12 @@ def key_condition(o: Offer, today: date, days: bool = True) -> str:
     g = gate(o, today)
     d = day_limit(o, today=today) if days else None
     if d:
-        then = g or (times(o.monthly_limit) if o.monthly_limit else None)
+        then = g or often(o)
         return f"{d}; {then[0].lower() + then[1:]}" if then else d
     if g:
-        return g
-    if o.monthly_limit:
-        return times(o.monthly_limit)
-    return "See the terms for conditions"
+        # how often belongs in this column too: "buy 2+ tickets" alone says nothing new about a 2nd-ticket-free offer
+        return f"{g}; {low(often(o))}" if (needs(o) or g.startswith("Buy ")) and often(o) and not spend_gate(o.quota_note) else g
+    return often(o) or "See the terms for conditions"
 
 
 def tickets_line(o: Offer) -> str | None:
@@ -686,13 +764,16 @@ def terms_lines(o: Offer, warn: list) -> list[str]:
         out.append(f"Cards: {', '.join(o.variants)}")
     elif o.variants_scope == "unstated":
         out.append("Selected cards (the terms don't list which)")
-    if o.monthly_limit:
-        out.append(times(o.monthly_limit))
+    if often(o):
+        out.append(often(o))
     if o.min_tickets:
         out.append(f"Minimum {o.min_tickets} tickets in one booking")
     if "any" in o.days:
         out.append("Any day of the week")
-    if o.quota_note:
+    if plain(o):      # decision 218: our plain words here; the bank's own are quoted below and on the offer's page
+        g = spend_gate(o.quota_note)
+        out += ([g] if g else []) + needs(o) + plain(o).get("also", []) + ([plain(o)["unsaid"]] if plain(o).get("unsaid") else [])
+    elif o.quota_note:
         out.append(o.quota_note.rstrip("."))
     for c in o.conditions:
         if c in CONDITIONS:
@@ -1762,14 +1843,14 @@ def page_spotted(spots: list, now: datetime, base: str, archive: list | None = N
 
 # ---------------------------------------------------------------- pages
 
-ORDER_NOTE = "Sorted by most recent check, then soonest end date. The same rule for every app."
+ORDER_NOTE = f"Easiest to use first, then the most off two \u20b9{TWO_SEATS} tickets. The same rule for every bank and app."
 
 
 def home_order(o: Offer) -> tuple:
-    """L4 (decision 140): the home list's one ordering rule, app-blind. Freshest evidence (the IST day it was checked)
-    first, then the soonest stated end date (no end date last), then the label. ORDER_NOTE says exactly this."""
-    day = o.checked_at.astimezone(IST).date() if o.checked_at else date.min
-    return (-day.toordinal(), o.valid_to or date.max, who(o).lower(), o.id)
+    """The home list's one ordering rule, blind to the app (decision 140) and the bank. Decision 218: every offer here was
+    read in the last day or so, so "most recent check" no longer helped anyone choose; the order is now use_order, and
+    ORDER_NOTE says exactly this."""
+    return use_order(o)
 
 
 def short_card(o: Offer) -> str:
@@ -1816,18 +1897,29 @@ def search_example(movie: list, today: date | None = None) -> str:
     return "sat bms"
 
 
+def easy_line(movie: list) -> str:
+    """'2nd ticket free on 52, 24 with no card spend first' (decision 218): what a visitor can act on. A single
+    highest cap named one card few people hold, and at worst a dinner offer's cap that no ticket reaches."""
+    free = [o for o in movie if what(o) == "2nd ticket free"]
+    easy = [o for o in free if not spend_gate(o.quota_note) and not plain(o).get("before")]
+    if not free:
+        return ""
+    return f"2nd ticket free on {len(free)}" + (", with no card spend first" if len(easy) == len(free) else
+                                                 f", {len(easy)} with no card spend first" if easy else "")
+
+
 def hero_verdict(site: Site, movie: list) -> str:
-    """'5 checked movie offers · highest cap ₹750 (HSBC Premier, BookMyShow)', from the data; two lines on a phone.
-    The top pick is a fresh offer only (D4); with none fresh, the line is just the count."""
+    """'88 checked movie offers · 2nd ticket free on 52, 24 with no card spend first', from the data; two lines on a phone.
+    Fresh offers only behind the clause (D4); with none fresh, the line is just the count."""
     n = len(movie)
     head = f"<strong>{n} checked movie offer{'s' if n != 1 else ''}</strong>"
-    fresh = [o for o in movie if freshness(o, site.now) == "fresh" and cap_num(o)]
-    if not fresh:
+    fresh = [o for o in movie if freshness(o, site.now) == "fresh"]
+    line = easy_line(fresh)
+    if not line:
         return head + "."
-    top = max(fresh, key=lambda o: (cap_num(o), o.id))
+    old = min(fresh, key=lambda o: (o.checked_at, o.id))
     # the freshness guard hides this clause on a visit 7+ days after the check (it reads data-sat-hero, the hero's hook)
-    return head + (f"<span data-sat-hero{fresh_attrs(top)}> · highest cap ₹{cap_num(top):,} "
-                   f"({E(short_card(top))}, {E(app_name(top))})</span>")
+    return head + f"<span data-sat-hero data-checked=\"{iso(old.checked_at)}\"> · {E(line)}</span>"
 
 
 HOME_CSS = '.sp-home{border:1.5px dashed var(--spot);border-radius:var(--r-3)}.sp-home>.spot{padding:var(--s-3) var(--s-4);border:0;border-bottom:1px dashed var(--line);border-radius:0;gap:0}.sp-home>.spot:last-of-type{border-bottom:0}.sp-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s-2);font-size:var(--t-sm)}.sp-home .sp-who{font-weight:700}.sp-home .sp-h{color:var(--text-2)}.sp-home .sp-src{flex-basis:100%;font-size:var(--t-xs);color:var(--text-3)}.what.what-band{padding-block:var(--s-8)}.what-band .what-in{gap:var(--s-2)}.what-band .what-h{font-size:var(--t-lg)}.what-band .what-a{margin:0;font-size:var(--t-md);color:var(--text-2)}.what-l{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}.what-l a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.find{grid-template-columns:minmax(0,1fr) auto;align-items:center}.find .fbtn{min-height:48px}.changes-band{padding-block:0 var(--s-8)}.band-h{font:700 var(--t-xs)/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:var(--s-2)}@media (max-width:519px){.hero:not(.hero-sm) .s-a{font-size:1rem}}.js .fbtn{display:inline-flex}.js .filters>.frow{flex:1 1 0}@media (min-width:720px){.fsheet[open]{inset:0;margin:auto;max-width:560px;height:fit-content;max-height:85vh;border-radius:20px}}.fsheet .wallet{padding-bottom:var(--s-2)}.fsheet .bybank{margin:var(--s-2) 0 0}' + (   # decision 149: home-only rules stay off the shared sheet
@@ -2009,7 +2101,7 @@ def site_card_name(site: "Site", path: str) -> str:
 def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: date, warn: list) -> Page:
     name = site.bank_name(offers[0].issuer)
     short = offers[0].issuer
-    movie = sorted([o for o in offers if o.is_movie], key=lambda o: (-cap_num(o), o.id))
+    movie = sorted([o for o in offers if o.is_movie], key=use_order)
     events = [o for o in offers if not o.is_movie]
     apps_l = sorted({app_name(o) for o in movie}, key=lambda a: a != "BookMyShow")
     stamp = stamp_of(offers)
@@ -2021,7 +2113,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         parts = []
         for o in movie:
             g = gate_short(o, today)
-            extra = f" ({g})" if g else (f" ({times(o.monthly_limit).lower()})" if o.monthly_limit else "")
+            extra = f" ({g})" if g else (f" ({low(often(o))})" if often(o) else "")
             v = "get" if who(o).endswith("cards") else "gets"
             verb = f"{v} the 2nd ticket free" if what(o) == "2nd ticket free" else f"{v} {what(o)}"
             parts.append(f"{mid(who(o)) if parts else who(o)} {verb}{cap_tail(o)}{extra}")
@@ -2032,7 +2124,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
             end = " No end date is stated."
         else:
             end = ""
-        # decision 178: a long list reads as a wall inside the ticket; the answer names the top 3 (by cap) and points
+        # decision 178: a long list reads as a wall inside the ticket; the answer names the first 3 (easiest to use, decision 218) and points
         # to the table below for the rest, which lists every offer
         shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
         # decision 209: every offer here names days and none is left before it ends: the bank still lists it, nobody can use it
@@ -2143,7 +2235,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     return p
 
 
-BEST_ORDER = ("Grouped by benefit type. Within a group: highest stated cap first, then the card name. "
+BEST_ORDER = (f"Grouped by benefit type. Within a group: easiest to use first, then the most off two \u20b9{TWO_SEATS} tickets. "
               "The app is never part of the order.")
 
 
@@ -2179,7 +2271,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
         return [f'<a href="{E(href)}">{E(who(o))}</a>' if o.is_bank else E(who(o)), E(where(o)), E(what(o)),
                 E(cap(o)), E(key_condition(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
                 ext(o.source_url, E(domain(o.source_url)))]
-    cards = sorted([o for o in movie if o.category != "membership"], key=lambda o: (-cap_num(o), o.id))
+    cards = sorted([o for o in movie if o.category != "membership"], key=use_order)
     groups: dict = {}
     for o in cards:                                   # decision 145: one group per benefit type, apps side by side
         groups.setdefault(KIND_GROUP.get(o.kind, o.kind.title()), []).append(o)
@@ -2191,7 +2283,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
         hid = "h-" + re.sub("[^a-z0-9]+", "-", h.lower()).strip("-")
         sections += (f'<section class="wrap block" aria-labelledby="{hid}">'
                      f'<div class="sec-head"><h2 id="{hid}">{E(h)}</h2></div><p class="verdict">{E(best_verdict(groups[kind]))}</p>'
-                     f'{table([row(o) for o in groups[kind]], head, E(h) + ", highest cap first", groups[kind])}</section>')
+                     f'{table([row(o) for o in groups[kind]], head, E(h) + ", easiest to use first", groups[kind])}</section>')
     mem = [o for o in movie if o.category == "membership"]
     if mem:
         sections += (f'<section class="wrap block" aria-labelledby="h-mem"><div class="sec-head"><h2 id="h-mem">Paid memberships</h2></div>'
@@ -2205,7 +2297,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
         g = gate_short(o, today)
         parts.append(f"{who(o)} on {app} ({what(o)}, {cap(o)}{'; ' + g if g else ''})")
     answer = (f"<strong>It depends on the app.</strong> Of the {len(movie)} movie offers we could confirm from official terms on {d}, "
-              f"the highest caps are {E(join_and(parts))}." if parts else
+              f"the easiest to use that take the most off are {E(join_and(parts))}." if parts else
               f"Of the {len(movie)} movie offers we could confirm from official terms on {d}, only a paid membership passes our checks.")
     listed = {o.issuer.lower() for o in movie}
     missing = [b for b in (site.cfg.get("not_yet_listed") or []) if b.lower() not in listed]
@@ -2213,7 +2305,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
     kinds = {}
     for o in gated:
         g = gate(o, today)
-        k = "a spend gate" if g.startswith("Needs ₹") else \
+        k = "a spend gate" if g.startswith("Needs ₹") else "another condition, such as limited tickets or an account you must hold" if needs(o) else \
             f"a {g.split()[3].rstrip('.,(')}-only booking" if g.startswith("Book on") else \
             "a paid pass" if g.startswith("Paid pass") else "a minimum ticket count"
         kinds[k] = kinds.get(k, 0) + 1
@@ -2226,7 +2318,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
         (f'<section class="wrap block"><p class="notyet"><strong>Not on this list yet:</strong> {E(", ".join(missing))} and others. '
          f'We add a card only once its official terms pass our checks.</p></section>' if missing else "") + \
         '''<section class="wrap block"><div class="prose"><h2>How this list works</h2>
-<p>Every row is an offer we read on the bank's own terms page or the app's published policy page, then re-read to confirm. Rows are grouped by benefit type and sorted by the cap, whatever the app. Best card depends on where and when you book: here's every checked card offer, grouped by benefit type. We don't rank them; pick the one that fits. A higher cap only helps if your ticket costs more than the cap, and every offer has its own days and limits.</p>
+<p>Every row is an offer we read on the bank's own terms page or the app's published policy page, then re-read to confirm. Rows are grouped by benefit type and listed easiest to use first, whatever the app or bank. Best card depends on where and when you book: here's every checked card offer, grouped by benefit type. We don't score them; pick the one that fits the card you hold. A higher cap only helps if your ticket costs more than the cap, and every offer has its own days and limits.</p>
 <p>We have no affiliate links and no paid placements. <a href="/disclosures/">Disclosures</a> · <a href="/how-we-check/">How we check</a></p></div></section>'''
     key = facts(movie) + "".join(key_condition(o, today) for o in movie) + ",".join(missing) + BEST_ORDER   # grouping is content
     title = fit_title([f"Best credit card for movie tickets, by benefit (checked {d})",
@@ -2281,7 +2373,7 @@ def key_col(o: Offer, today: date) -> str:
     """Key condition for a table that already has a Days column: never the booking day twice."""
     g_ = gate(o, today)
     if g_ and g_.startswith("Book on"):
-        return times(o.monthly_limit) if o.monthly_limit else "See the terms"
+        return often(o) or "See the terms"
     return key_condition(o, today, days=False)
 
 
@@ -2328,9 +2420,9 @@ def app_desc(site: "Site", app: str, d: str, movie: list) -> str:
 
     n = len(movie)
     s1 = f"{n} {app} movie ticket offer{'s' if n != 1 else ''}, terms checked {d}."
-    top = movie[0]
-    s2 = ""
-    if cap_num(top):
+    top = max(movie, key=cap_num)
+    s2 = full_stop(easy_line(movie)) if easy_line(movie) else ""
+    if not s2 and cap_num(top):
         tied = list(dict.fromkeys(name(o) for o in movie if cap_num(o) == cap_num(top) and what(o) == what(top)))
         s2 = f"Top cap: {what(top)}{cap_tail(top)} ({join_and(tied)})."
     names = list(dict.fromkeys(name(o) for o in movie))
@@ -2338,7 +2430,7 @@ def app_desc(site: "Site", app: str, d: str, movie: list) -> str:
     if len(names) > 1:
         head = " ".join(x for x in (s1, s2) if x)
         for c in (f"From {join_and(names)}.",
-                  f"{len(names)} banks, compared by cap and days." if all(o.is_bank for o in movie) else ""):
+                  f"{len(names)} banks, compared by what you need." if all(o.is_bank for o in movie) else ""):
             if c and len(f"{head} {c}") <= DESC_MAX:
                 s3 = c
                 break
@@ -2363,7 +2455,7 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
              ended: list | None = None) -> Page:
     slug, app = APPS[key]
     path = hub_path(key)
-    movie = sorted([o for o in offers if o.is_movie], key=lambda o: (-cap_num(o), o.id))
+    movie = sorted([o for o in offers if o.is_movie], key=use_order)
     events = [o for o in offers if not o.is_movie]
     stamp = stamp_of(offers)
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
@@ -2373,17 +2465,17 @@ def page_app(site: "Site", key: str, offers: list, spots: list, changes: list, t
         g_ = gate_short(o, today)
         parts.append(f"{who(o)}: {what(o)}, {cap(o)}" + (f" ({g_})" if g_ else ""))
     top = movie[0] if movie else None
-    # decision 184: as on bank pages (decision 178), the ticket names the top 3 by cap and points to the table, which
+    # decision 184: as on bank pages (decision 178), the ticket names the first 3 and points to the table, which
     # lists every offer; 9 (District) or 45 (BookMyShow) offers in one paragraph was a wall on a phone
     shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
     # decision 213 copy standard: say what the reader gets and what to do, in their words
     answer = (f"<strong>{n} card offer{'s' if n != 1 else ''} on {E(app)}, checked against the banks' terms on {d}.</strong> "
-              f"Biggest first: {E('; '.join(shown))}. Find your card below, then pay with it on {E(app)}." if movie else
+              f"Easiest to use first: {E('; '.join(shown))}. Find your card below, then pay with it on {E(app)}." if movie else
               f"<strong>No movie offer on {E(app)} passes our checks on {d}.</strong>")
     body = ""
     if movie:
         body += (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">{E(app)} offers compared</h2>'
-                 f'<p class="meta">Highest cap first</p></div>'
+                 f'<p class="meta">Easiest to use first</p></div>'
                  + table([offer_row(o, today) for o in movie], ROW_HEAD, f"{E(app)} movie offers, checked {fmt_stamp(stamp)}", movie)
                  + '</section>')
         if key == "bms":   # decision 213: "bookmyshow coupon code" is a common search; answer it from the terms we hold
@@ -2439,7 +2531,7 @@ def page_bank_app(site: "Site", slug: str, key: str, offers: list, today: date, 
     app_slug, app = APPS[key]
     name, short = site.bank_name(offers[0].issuer), offers[0].issuer
     path = f"/bank/{slug}/{app_slug}/"
-    movie = sorted([o for o in offers if o.is_movie], key=lambda o: (-cap_num(o), o.id))
+    movie = sorted([o for o in offers if o.is_movie], key=use_order)
     stamp = stamp_of(offers)
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
     parts = [f"{who(o)}: {what(o)}, {cap(o)}" + (f" ({gate_short(o, today)})" if gate_short(o, today) else "") for o in movie]
@@ -2520,7 +2612,7 @@ def weekly_pages(site: "Site", offers: list, changes: list, hist: Path, now: dat
         added = sum(1 for c in wk if c["type"] in ("first_check", "added"))
         chg = sum(1 for c in wk if c["type"] == "changed")
         ended = sum(1 for c in wk if c["type"] == "removed")
-        movie = sorted(shown_, key=lambda o: (-cap_num(o), o.id))
+        movie = sorted(shown_, key=use_order)
         caps = sorted({cap_num(o) for o in movie if cap_num(o)})
         rng = (f"₹{caps[0]:,}–₹{caps[-1]:,}" if len(caps) > 1 else f"₹{caps[0]:,}") if caps else ""
         tail = (f" {added} first checked or new, {chg} changed, {ended} ended or withdrawn." if wk
@@ -2548,7 +2640,7 @@ def weekly_pages(site: "Site", offers: list, changes: list, hist: Path, now: dat
                 f'<section class="wrap block" aria-labelledby="h-wc"><div class="sec-head"><h2 id="h-wc">What changed</h2>'
                 f'<a class="more" href="/changes/">All changes {icon("arrow")}</a></div>{changes_html}</section>'
                 f'<section class="wrap block" aria-labelledby="h-wo"><div class="sec-head"><h2 id="h-wo">The offers, compared</h2>'
-                f'<p class="meta">Highest cap first</p></div>{tbl}{spot_line}</section>'
+                f'<p class="meta">Easiest to use first</p></div>{tbl}{spot_line}</section>'
                 + (f'<nav class="wrap block week-nav" aria-label="Other weeks">{" ".join(nav)}</nav>' if nav else "")
                 + (related_links(site, path) if current else ""))
         h1 = f"Movie ticket offers this week: {E(label)}" if current else f"Movie ticket offers, week of {E(label)}"
@@ -2636,8 +2728,11 @@ def trust_pages(site: Site, offers: list[Offer], now: datetime, spotted: bool = 
 <li><strong>Extract with a quote.</strong> Every fact (the cap, the days, the limit, the end date, the code) must come with the exact sentence from the page that states it. No quote, no fact.</li>
 <li><strong>Verify in code.</strong> Code checks that each quote is really on the page and really says that fact: the amount, the day, the limit. A fact that fails is dropped.</li>
 <li><strong>Re-read to confirm.</strong> A second, fresh read must still contain every quote. If two pages disagree, or the page contradicts itself, the offer is held back.</li>
-<li><strong>Date it.</strong> Each offer shows when it was last checked, in IST. An offer not re-checked for 7 days is no longer shown as valid.</li>
+<li><strong>Read what the page leaves out.</strong> Some conditions sit on another page of the same bank. A person reads those, and the offer's page shows the bank's words, the link and the day we read them.</li>
+<li><strong>Date it.</strong> Each offer shows when it was last checked, in IST. If a bank's page can't be read one night, the offer keeps its older check date. After 7 days without a new check it is no longer shown as valid.</li>
 <li><strong>Expire it.</strong> On its end date, an offer stops being shown as valid and moves to the <a href="/changes/">changes log</a>.</li></ol>
+<h2>How the lists are ordered</h2>
+<p>Easiest to use first: no card spend to reach, any day of the week, nothing that runs out, and a card anyone can apply for. Then the offers with one such condition. Last come invite-only cards, offers with no usable day left, and offers whose bank doesn't say how to claim them. Within each group, the offer that takes the most off two ₹400 tickets comes first. The bank and the app never change the order.</p>
 <h2>What "checked" does and doesn't mean</h2>
 <p>"Checked" means the official terms said this on that date and time. It doesn't mean the bank or the app verified anything for us, that the offer will work for your card, or that its quota hasn't run out that day. Spend gates and first-come quotas can't be checked from outside.</p>
 <h2>Open data</h2>
@@ -2850,13 +2945,15 @@ def month_cap(o: Offer) -> str | None:
 
 def limit_text(o: Offer) -> str:
     bits = []
-    if o.monthly_limit:
-        bits.append(times(o.monthly_limit))
-    rest = quota_rest(o.quota_note)
+    if often(o):
+        bits.append(often(o))
+    rest = plain(o).get("limited") if plain(o) else quota_rest(o.quota_note)
     if rest:
         bits.append(rest)
     mc = month_cap(o)
-    if mc and not o.monthly_limit:
+    if mc and not o.monthly_limit and often(o) and "₹" not in often(o):
+        bits.insert(1, mc[0].upper() + mc[1:])
+    if mc and not often(o):
         bits.insert(0, f"Benefit {mc}. The terms don't say how many bookings a month")  # decision 198: plain words
     return ". ".join(bits) if bits else "Not stated in the terms"
 
@@ -2870,7 +2967,9 @@ def min_text(o: Offer) -> str:
 
 
 def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
-    rows = [("Benefit", what(o)), ("Cap", cap(o)), ("Cards", cards_text(o)), ("Where", where(o)), ("Days", days_plain(o, today)),
+    pl = plain(o)
+    rows = [("Benefit", what(o)), ("Cap", cap(o)), ("Cards", cards_text(o) + (f". {pl['who']}" if pl.get("who") else ""))] \
+        + ([("Do this first", pl["first"])] if pl.get("first") else []) + [("Where", where(o)), ("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Valid", validity_text(o)), ("Limit or quota", limit_text(o)),
             ("Minimum tickets", min_text(o))]
     if o.raw.get("max_benefit_per_booking"):
@@ -2885,14 +2984,24 @@ def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
     other = [CONDITIONS[c] for c in o.conditions if c in CONDITIONS] + [f"Not valid: {x}" for x in o.excludes]
     if any(c.startswith("bins:") for c in o.conditions):
         other.append("Only cards whose first digits (BIN) are listed in the terms")
+    other += pl.get("also", [])
     if other:
         rows.append(("Other conditions", ". ".join(other)))
+    if pl.get("unsaid"):
+        rows.append(("What we don't know", pl["unsaid"]))
     dl = "".join(f'<div class="rc-r"><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows)
-    terms = " · ".join(ext(u, E(domain(u)) + icon("out"), sr="official terms") for u in o.terms_urls or [o.source_url])
+    terms = " · ".join(ext(u, E(domain(u)) + icon("out"), sr="official terms")
+                       for u in dict.fromkeys((o.terms_urls or [o.source_url]) + other_pages(o)))
     return (f'<div class="receipt"><p class="rc-h"><span>FDFS · offer receipt</span><span>{E(offer_slug(o.id))}</span></p>'
             f'<dl class="rc">{dl}</dl>'
             f'<p class="rc-f">Checked by {E(checked_by(o, site.cfg))} · <time datetime="{iso(o.checked_at)}">{E(fmt_stamp(o.checked_at))}</time></p>'
             f'<p class="rc-f">Terms: {terms}</p></div>')
+
+
+def other_pages(o: Offer) -> list:
+    """Decision 218: the bank's other pages a person read for this offer (a condition or a date its checked page leaves out)."""
+    more = list((o.raw.get("quote_sources") or {}).values()) + [u for _, u in plain(o).get("proof", [])]
+    return [u for u in dict.fromkeys(more) if u not in (o.terms_urls or [o.source_url])]
 
 
 def quotes_html(o: Offer) -> str:
@@ -2908,10 +3017,14 @@ def quotes_html(o: Offer) -> str:
             lab = field_label(k)
             if lab not in groups[gk]:
                 groups[gk].append(lab)
+    for q, src in plain(o).get("proof", []):
+        groups.setdefault((q.strip(), src), ["What you need"])
+    read = plain(o).get("read")
+    by_us = {u: f"read by our team on {fmt_day(_d(read))} · " for u in other_pages(o)} if read else {}
     if not groups:
         return '<p class="log-one">The record has no stored quote. Read the terms page.</p>'
     return '<ul class="qs">' + "".join(
-        f'<li><blockquote class="o-quote"><p>“{E(q)}”</p><cite>Supports: {E(", ".join(labs))} · '
+        f'<li><blockquote class="o-quote"><p>“{E(q)}”</p><cite>Supports: {E(", ".join(labs))} · {E(by_us.get(src, ""))}'
         f'{ext(src, E(domain(src)))}</cite></blockquote></li>' for (q, src), labs in groups.items()) + "</ul>"
 
 
@@ -2988,7 +3101,7 @@ def offer_desc(o: Offer, name: str, today: date) -> str:
     else:
         g = (gate(o, today) or "").rstrip(".")
         days = "any day" if "any" in o.days else (join_and([f"{DAY[k]}s" for k in keys]) if keys else "")
-    bits = [b for b in (g, times(o.monthly_limit).lower() if o.monthly_limit else "", days) if b]
+    bits = [b for b in (g, low(often(o)) if often(o) else "", days) if b]
     if bits:
         s = ", ".join(bits)
         out.append(s[0].upper() + s[1:] + ".")
@@ -3012,6 +3125,10 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     hist = offer_history(o.id, changes)
     if live:
         kc = key_condition(o, today)
+        if often(o) and low(often(o)) not in kc.lower():      # decision 218: what you save, where, what to do first, how often
+            kc = f"{kc.rstrip('.')}. {often(o)}"
+        if plain(o).get("unsaid"):
+            kc = f"{kc.rstrip('.')}. {plain(o)['unsaid']}"
         answer = (f"<strong>{E(name)}, {E(cap(o))}.</strong> {E(kc.rstrip('.'))}. {E(validity_text(o))}."
                   + (f" <span class=\"o-rc\">{E(recheck_line(o, site.now))}</span>" if status == "needs_recheck" else ""))
         h1 = f"{E(who(o))} on {E(app_name(o))}: <em>{E(what_full(o))}</em>"
@@ -3088,12 +3205,12 @@ GONE_CSS = ('.gone-badge{display:inline-block;margin:0 0 var(--s-2);padding:4px 
 def alternatives_section(site: "Site", o: Offer) -> str:
     """Current offers that replace a gone one: the same bank first, then the same app. Shown offers only."""
     live = [x for x in site.offers if x.id != o.id and x.is_movie]
-    bank = sorted([x for x in live if o.is_bank and x.is_bank and bank_id(x.issuer) == bank_id(o.issuer)], key=lambda x: (-cap_num(x), x.id))
-    app = sorted([x for x in live if x.platform == o.platform and x not in bank], key=lambda x: (-cap_num(x), x.id))
+    bank = sorted([x for x in live if o.is_bank and x.is_bank and bank_id(x.issuer) == bank_id(o.issuer)], key=use_order)
+    app = sorted([x for x in live if x.platform == o.platform and x not in bank], key=use_order)
     picks = (bank + app)[:4]
     if picks:
-        li = "".join(f'<li><a href="{offer_path(x.id)}">{E(who(x))} on {E(where(x))}: {E(what(x))}, {E(cap(x))}</a> · '
-                     f'checked {E(check_day(x))}</li>' for x in picks)
+        li = "".join(f'<li><a href="{offer_path(x.id)}">{E(who(x))} on {E(where(x))}: {E(what(x))}{E(cap_tail(x))}</a>'
+                     f'{E(" (" + gate_short(x, RANK_DAY or date.min) + ")") if RANK_DAY and gate_short(x, RANK_DAY) else ""} · checked {E(check_day(x))}</li>' for x in picks)
         inner = f'<ul class="plain">{li}</ul>'
     else:
         inner = '<p class="log-one">No checked offer from the same bank or on the same app right now. <a href="/">See every offer that passes our checks</a>.</p>'
@@ -3102,6 +3219,9 @@ def alternatives_section(site: "Site", o: Offer) -> str:
     k = app_key(o.platform)
     if k and any(p == hub_path(k) for p, _ in site.apps):
         links += f'<li><a href="{hub_path(k)}">All {E(APPS[k][1])} offers</a></li>'
+    if getattr(site, "open_spots", 0):   # decision 218: what someone can try with any card, never mixed with the checked ones
+        k = site.open_spots
+        links += f'<li><a href="/spotted/">{k} offer{"s" if k != 1 else ""} that need{"s" if k == 1 else ""} no bank card, seen on the web and not checked yet</a></li>'
     return (f'<section class="wrap block" aria-labelledby="h-alt"><div class="sec-head"><h2 id="h-alt">Current offers instead</h2>'
             f'<p class="meta">Same bank first, then the same app</p></div>{inner}'
             + (f'<ul class="links">{links}</ul>' if links else "") + '</section>')
@@ -3131,7 +3251,7 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
     """Decision 203: a bank's or a card's page after its last checked offer went. Same address, an honest "not now", what
     the last offers were and how each one went, then current offers. bank_slug is set for a bank page."""
     is_bank = bool(bank_slug)
-    mine = sorted(mine, key=lambda o: (not o.is_movie, -cap_num(o), o.id))
+    mine = sorted(mine, key=lambda o: (not o.is_movie, use_order(o)))
     movie = [o for o in mine if o.is_movie]
     lead = movie or mine
     ended = [o for o in lead if o.valid_to and o.valid_to < today]
@@ -3264,7 +3384,11 @@ APP_ORDER = ("bms", "district")          # equal treatment: fixed, alphabetical 
 
 
 def variant_name(v: str) -> str:
-    return v.title() if v.isupper() else v
+    """'MY ZONE' reads 'My Zone'; names the bank itself always writes in capitals stay so (decision 218)."""
+    return " ".join(w if w in KEEP_CAPS else w.title() for w in v.split(" ")) if v.isupper() else v
+
+
+KEEP_CAPS = {"HPCL", "PSB", "SWYP", "LUXURA", "EA₹N"}
 
 
 # decision 177: card names that a bank uses for both a credit and a debit card ("ICICI Sapphiro"). card_products()
@@ -3365,16 +3489,21 @@ def check_day(o: Offer) -> str:
 
 def mini_receipt(site: "Site", o: Offer, today: date, card_link: str = "") -> str:
     """One offer on a card or weekday page: the benefit, the facts that decide it, the quoted clause, the dated check."""
-    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o)), ("Days", days_plain(o, today)),
+    pl = plain(o)
+    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o))] + [(k, v) for k, v in (
+        ("Do this first", pl.get("first")), ("Who can hold it", pl.get("who"))) if v] + [("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Minimum tickets", min_text(o)), ("Monthly limit", limit_text(o))]
     g = spend_gate(o.quota_note, today)
     if g:
         rows += [("Spend rule", g), ("Which spend counts", spend_counts(o, today))]
     rows.append(("Valid", validity_text(o)))
+    if pl.get("unsaid"):
+        rows.append(("What we don't know", pl["unsaid"]))
     dl = "".join(f'<div class="rc-r"><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows)
     dc = deciding_clause(o)
+    src = next((u for k, u in (o.raw.get("quote_sources") or {}).items() if dc and o.quotes.get(k) == dc[1]), o.source_url)
     quote = (f'<blockquote class="o-quote"><p>“{E(dc[1])}”</p><cite>{E(dc[0])}, in the terms · '
-             f'{ext(o.source_url, E(domain(o.source_url)))}</cite></blockquote>') if dc else ""
+             f'{ext(src, E(domain(src)))}</cite></blockquote>') if dc else ""
     links = [f'<a href="{offer_path(o.id)}">Every term and the history</a>']
     if any(s == o.slug for s, _ in site.banks):
         links.append(f'<a href="/bank/{o.slug}/">All {E(site.bank_name(o.issuer))} offers</a>')
@@ -3400,7 +3529,7 @@ CARD_TITLE_MAX = 65     # the site-wide title guard; the full owner pattern is t
 
 def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Page:
     path = f"/card/{slug}/"
-    mine = sorted(c["offers"], key=lambda o: (APP_ORDER.index(o.platform) if o.platform in APP_ORDER else 9, -cap_num(o), o.id))
+    mine = sorted(c["offers"], key=lambda o: (APP_ORDER.index(o.platform) if o.platform in APP_ORDER else 9, use_order(o)))
     stamp = stamp_of(mine)
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
     short, name, issuer = c["short"], c["name"], c["issuer"]
@@ -3413,7 +3542,7 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
     parts = []
     for o in mine:
         g = gate_short(o, today)
-        extra = f" ({g})" if g else (f" ({times(o.monthly_limit).lower()})" if o.monthly_limit else "")
+        extra = f" ({g})" if g else (f" ({low(often(o))})" if often(o) else "")
         parts.append(f"on {where(o)}, {what(o)}, {cap(o)}{extra}")
     none_on = [APPS[k][1] for k in APP_ORDER if not by_app[k]]
     over = f"Yes, but no day is left to use {'it' if n == 1 else 'them'}" if mine and all(no_day_left(o, today) for o in mine) else "Yes"
@@ -3456,7 +3585,7 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
                          f"{short} offers: BookMyShow & District ({dm})",
                          f"{short} movie offers (checked {dm})", f"{short} movie ticket offers"], CARD_TITLE_MAX)
     desc = (f"{name}: {n} checked movie ticket offer{'s' if n != 1 else ''}. "
-            + " ".join(f"{app_name(o)}: {what(o)}, {cap(o)}" + (f", {times(o.monthly_limit).lower()}" if o.monthly_limit else "")
+            + " ".join(f"{app_name(o)}: {what(o)}, {cap(o)}" + (f", {low(often(o))}" if often(o) else "")
                        + (" (no day left before it ends)" if no_day_left(o, today) else "") + "." for o in mine)
             + (f" {join_and(none_on)}: none checked." if none_on else "") + f" From the bank's terms, checked {d}.")
     items = [{"@type": "ListItem", "position": i + 1, "name": f"{who(o)} on {where(o)}: {what(o)}, {cap(o)}",
@@ -3523,8 +3652,8 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
     else:
         over = []
     over = sorted([o for o in over if k in day_keys(o) or not day_keys(o)], key=lambda o: (o.valid_to, o.id))
-    every = sorted([o for o in movie if "any" in o.days], key=lambda o: (-cap_num(o), o.id))
-    named = sorted(named, key=lambda o: (-cap_num(o), o.id))
+    every = sorted([o for o in movie if "any" in o.days], key=use_order)
+    named = sorted(named, key=use_order)
     unstated = sorted([o for o in movie if not day_keys(o) and "any" not in o.days], key=lambda o: o.id)
     stamp = stamp_of(named + every)
     d = fmt_day(stamp.astimezone(IST).date())
@@ -3553,7 +3682,7 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Which day counts", "What you need", "Terms"],
                 f"Movie offers that work on a {day}, checked {fmt_stamp(stamp)}", named + every)
     body = (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">Every offer that works on a {day}</h2>'
-            f'<p class="meta">{day}-only first, then every day; highest cap first</p></div>{tbl}'
+            f'<p class="meta">{day}-only first, then every day; easiest to use first</p></div>{tbl}'
             + (f'<p class="log-one">Not counted here, because the terms end before {day}, {fmt_dm(next_day(today, k))}: '
                + "; ".join(f'<a href="{offer_path(o.id)}">{E(who(o))} on {E(where(o))}</a> (ends {E(fmt_dm(o.valid_to))})' for o in over)
                + ".</p>" if over else "") + "</section>" + explain
@@ -3598,6 +3727,10 @@ def slice_row(o: Offer, today: date) -> list:
             E(key_col(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date", ext(o.source_url, E(domain(o.source_url)))]
 
 
+def top_cap(rows: list) -> Offer:
+    return max(rows, key=lambda o: (cap_num(o), o.id))
+
+
 def slice_facts(rows: list, today: date) -> list:
     """Counts from the terms themselves: who needs 2+ tickets, a monthly limit, card spend, or a set day."""
     two = sum(1 for o in rows if (o.min_tickets or 0) >= 2)
@@ -3618,7 +3751,7 @@ def slice_facts(rows: list, today: date) -> list:
 
 
 def page_slice(site: "Site", path: str, rows: list, today: date, warn: list) -> Page:
-    rows = sorted(rows, key=lambda o: (-cap_num(o), o.id))
+    rows = sorted(rows, key=use_order)
     stamp = stamp_of(rows)
     d, dm = fmt_day(stamp.astimezone(IST).date()), fmt_dm(stamp.astimezone(IST).date())
     n = len(rows)
@@ -3640,7 +3773,7 @@ def page_slice(site: "Site", path: str, rows: list, today: date, warn: list) -> 
         titles = [f"Buy 1 get 1 movie ticket offers: {n} cards checked ({dm})", f"Buy 1 get 1 movie ticket offers ({dm})",
                   "Buy 1 get 1 movie ticket offers"]
         desc = (f"{n} buy 1 get 1 movie ticket offers on {join_and(list(by_app))}, checked against the banks' terms on {d}. "
-                f"Highest cap: {cap(rows[0])} ({who(rows[0])}).")
+                f"{full_stop(easy_line(rows))}" if easy_line(rows) else f"Highest cap: {cap(top_cap(rows))} ({who(top_cap(rows))}).")
         og_name, og_title = "bogo", "Buy 1 get 1 movie tickets"
     else:
         noun, short = "debit card movie ticket offer", "Debit card movie ticket offers"
@@ -3652,13 +3785,13 @@ def page_slice(site: "Site", path: str, rows: list, today: date, warn: list) -> 
         titles = [f"Debit card movie ticket offers: {n} checked ({dm})", f"Debit card movie ticket offers ({dm})",
                   "Debit card movie ticket offers"]
         desc = (f"{n} debit card offers on movie tickets, from {join_and(banks)}, checked against the banks' terms on {d}. "
-                f"Highest cap: {cap(rows[0])} ({who(rows[0])}).")
+                f"{full_stop(easy_line(rows))}" if easy_line(rows) else f"Highest cap: {cap(top_cap(rows))} ({who(top_cap(rows))}).")
         og_name, og_title = "debit", "Debit card movie offers"
     shown = top + ([f"{n - ANSWER_TOP} more, listed below"] if n > ANSWER_TOP else [])
-    answer = lead + f" Highest caps: {E(join_and(shown))}." + (f" {E(join_and(fx)).capitalize()}." if fx else "")
+    answer = lead + f" Easiest to use first: {E(join_and(shown))}." + (f" {E(join_and(fx)).capitalize()}." if fx else "")
     tbl = table([slice_row(o, today) for o in rows], SLICE_HEAD, f"{E(short)}, checked {fmt_stamp(stamp)}", rows)
     body = (f'<section class="wrap block" aria-labelledby="h-cmp"><div class="sec-head"><h2 id="h-cmp">Every {E(noun)} we checked</h2>'
-            f'<p class="meta">Highest cap first</p></div>{tbl}</section>'
+            f'<p class="meta">Easiest to use first</p></div>{tbl}</section>'
             f'<section class="wrap block" aria-labelledby="h-how"><div class="sec-head"><h2 id="h-how">How these offers work</h2></div>'
             f'<div class="prose">{how}<p>Each row links to the offer\'s own page, with the terms quoted word for word and the time we read them. '
             f'Offers that need card spend first say which months count on the <a href="/calendar/#spend">calendar</a>.</p></div></section>'
@@ -4115,6 +4248,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     now, offers_all = load(data)
     meta = {k: v for k, v in json.loads(Path(data).read_text(encoding="utf-8")).items() if k in FEED_TOP}
     today = now.astimezone(IST).date()
+    global RANK_DAY
+    RANK_DAY = today
     warn: list[str] = []
     offers, held = [], []
     for o in offers_all:
@@ -4146,12 +4281,14 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
                     key=order.index)
         if len(ks) >= 2:
             site.bank_apps[slug] = ks
+    site.gone_offers, site.open_spots = [], sum(1 for x in spots if x.bank == "none")
     site.plan_offers = [o for o in offers if not no_day_left(o, today)] or offers   # decision 211: an example someone can still use
     site.plan_gone = {i: r for i, (r, _) in last_published(hist, cfg).items() if i not in {o.id for o in offers}}
     site.offers = offers
     cards = card_products(offers)
     site.cards = [(f"/card/{s_}/", c["name"], c["bank_slug"]) for s_, c in sorted(cards.items())]
-    gone_banks, gone_cards = gone_groups(offers, [o for o in map(norm, site.plan_gone.values()) if o.checked_at])
+    site.gone_offers = [o for o in map(norm, site.plan_gone.values()) if o.checked_at]
+    gone_banks, gone_cards = gone_groups(offers, site.gone_offers)
     site.gone_paths = {f"/bank/{s_}/" for s_ in gone_banks} | {f"/card/{s_}/" for s_ in gone_cards}
     wsets = weekday_sets(offers)
     site.days = [(day_path(k), f"Offers on {DAY[k]}") for k in sorted(wsets, key=DAY_IDX.get)]
@@ -4274,6 +4411,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
                                                      "min_tickets", "monthly_limit", "quota_note", "requires_purchase", "cities",
                                                      "code", "excludes", "valid_from", "valid_to", "source_url", "terms_urls",
                                                      "quotes", "checked_at")},
+                       **({"what_you_need": key_condition(o, today), "how_often": often(o), "good_to_know": plain(o).get("also", []),
+                           "not_known": plain(o).get("unsaid")} if plain(o) else {}),   # decision 218: our plain words, additive
                        "label": who(o), "checked_by": checked_by(o, cfg), "url": base + offer_path(o.id),
                        "check_method": "manual" if manual_recorded(o) else "automated"}
                       for o in sorted(offers, key=lambda x: x.id)]}

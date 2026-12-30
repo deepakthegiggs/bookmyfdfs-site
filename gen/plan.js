@@ -7,7 +7,7 @@
 var d = document, PL = window.FDFS_PLAN || {o: {}, g: {}}, KEY = 'fdfs.saved.v1', mem = null, ok = 1,
   RM = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches,
   qn = /[?&]fdfs_now=(\d+)/.exec(location.search), NOW = qn ? +qn[1] : Date.now(),
-  SORT = {recent: ['Most recently checked', 'Sorted by most recent check, then soonest end date. The same rule for every app.'],
+  SORT = {use: ['Easiest to use', 'Easiest to use first, then the most off two ₹400 tickets. The same rule for every bank and app.'],
     ends: ['Soonest end date', 'The nearest end date in the terms first. Offers with no end date come last.'],
     cap: ['Highest stated cap', 'Highest rupee cap in the terms first. A cap is the most an offer can take off, not what you’ll get. Offers without one come after, marked “Cap not stated”.']};
 function $(s, r) { return (r || d).querySelector(s); }
@@ -115,11 +115,11 @@ function toggle(id) {
 }
 
 /* ---- home: the Saved view and the sort control, inserted just above the offer grid ---- */
-var grid = $('#offers .grid'), view = 0, sort = 'recent', bar = null, panel = null, idx = {};
+var grid = $('#offers .grid'), view = 0, sort = 'use', bar = null, panel = null, idx = {};
 function rerender() { if (window.FDFS && FDFS.render) FDFS.render(); }
 if (grid && window.FDFS) {
   $$('article.offer', grid).forEach(function (el, i) { idx[el.id] = i; });
-  var s0 = /[?&]sort=(recent|ends|cap)\b/.exec(location.search);
+  var s0 = /[?&]sort=(use|ends|cap)\b/.exec(location.search);
   if (s0) sort = s0[1];
   bar = d.createElement('div');
   bar.className = 'pbar';
@@ -140,9 +140,9 @@ if (grid && window.FDFS) {
     var m = snap();
     order();
     play(m, 1);
-    try { var u = new URLSearchParams(location.search); if (sort === 'recent') u.delete('sort'); else u.set('sort', sort);
+    try { var u = new URLSearchParams(location.search); if (sort === 'use') u.delete('sort'); else u.set('sort', sort);
       var q = u.toString(); history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (x) {}
-    tell('Sorted by ' + SORT[sort][0].toLowerCase() + '. ' + SORT[sort][1]);
+    tell(SORT[sort][1]);
   });
   order();
 }

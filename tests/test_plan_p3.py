@@ -175,7 +175,7 @@ class Rules(Site):
         js = P.PLAN_JS_SRC
         self.assertNotRegex(js, r"(?i)cheaper|better value|estimat|inputmode|type=.number")
         labels = re.findall(r"(\w+): \['([^']+)'", js)
-        self.assertEqual(labels, [("recent", "Most recently checked"), ("ends", "Soonest end date"), ("cap", "Highest stated cap")])
+        self.assertEqual(labels, [("use", "Easiest to use"), ("ends", "Soonest end date"), ("cap", "Highest stated cap")])
         self.assertNotRegex(js, r"data-app|\.app\b|platform", "no sort or filter by app in plan.js")
 
     def test_sort_data_is_the_stated_cap_and_end(self):
@@ -356,7 +356,7 @@ setTimeout(function(){r.say=txt(d.querySelector('[data-p3-say]'));done(r)},100)}
         movie = sorted(MOVIE, key=g.home_order)
         self.assertEqual(res["label"], "Sort")
         self.assertEqual(res["desc"], "sort-h")
-        self.assertEqual(res["opts"], ["Most recently checked", "Soonest end date", "Highest stated cap"])
+        self.assertEqual(res["opts"], ["Easiest to use", "Soonest end date", "Highest stated cap"])
         self.assertEqual(res["recent"], [o.id for o in movie], "the default is the server's order")
         self.assertEqual(res["h0"], g.ORDER_NOTE)
         self.assertTrue(res["noteHidden"], "one visible line says the active rule")

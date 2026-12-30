@@ -384,7 +384,8 @@ function summary(o, now, note) {
   const out = {
     id: o.id, offer: str(o.label) ? o.label : o.issuer, issuer: o.issuer, app: appName(o), deal: dealText(o),
     benefit: o.value, cap: o.cap_text, days: falsy(o.days) ? "not stated in the terms" : o.days, day_basis: o.day_basis,
-    min_tickets: o.min_tickets, monthly_limit: o.monthly_limit, conditions: o.quota_note,
+    min_tickets: o.min_tickets, monthly_limit: o.monthly_limit, conditions: str(o.what_you_need) ? o.what_you_need : o.quota_note,
+    how_often: o.how_often, good_to_know: o.good_to_know, not_known: o.not_known,
     requires_purchase: o.requires_purchase, code: o.code, valid_to: o.valid_to,
     days_left: end !== null ? Math.round((end - istDay(now)) / 86400000) : null,
     ends: end !== null ? null : (str(o.validity_note) ? o.validity_note : "no end date in the terms"), checked_at: o.checked_at,

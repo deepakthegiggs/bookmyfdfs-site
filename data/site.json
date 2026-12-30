@@ -15,7 +15,9 @@
     "new_this_week": false
   },
   "issuer_names": {
-    "Axis": "Axis Bank"
+    "Axis": "Axis Bank",
+    "BOBCARD": "BOBCARD",
+    "Bank of Baroda": "Bank of Baroda"
   },
   "manual_hosts": [
     "district.in"

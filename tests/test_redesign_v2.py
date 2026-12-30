@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,12 +175,19 @@ class Platforms(R1):
         got = re.findall(r'<article class="offer" id="([^"]+)"', grid)
         offers = [g.norm(o) for o in BASE["offers"] if o["category"] != "events"]
         self.assertEqual(got, [o.id for o in sorted(offers, key=g.home_order)])
-        # the rule itself: newer check day first, then the soonest stated end, no end date last
-        a = g.norm({"id": "a", "issuer": "X", "checked_at": "2026-11-25T10:00:00+05:30", "valid_to": "2026-12-31"})
-        b = g.norm({"id": "b", "issuer": "X", "checked_at": "2026-11-25T23:00:00+05:30", "valid_to": None})
-        c = g.norm({"id": "c", "issuer": "X", "checked_at": "2026-11-24T10:00:00+05:30", "valid_to": "2026-11-26"})
-        d = g.norm({"id": "d", "issuer": "X", "checked_at": "2026-11-25T09:00:00+05:30", "valid_to": "2026-12-01"})
-        self.assertEqual([o.id for o in sorted([a, b, c, d], key=g.home_order)], ["d", "a", "b", "c"])
+        # the rule itself (decision 218): nothing extra to do, then one condition, then hard to use; inside a group the
+        # most off two Rs 400 tickets, so a high cap on a small percentage never leads
+        def o(i, kind="bogo", value=None, **kw):
+            return g.norm({"id": i, "issuer": "X", "category": "card", "instrument": "credit", "kind": kind,
+                           "value": value or {"free_cap": 250}, "checked_at": "2026-11-25T10:00:00+05:30", **kw})
+        rows = [o("invite", value={"free_cap": 750}, plain={"rare": True, "who": "Invite-only card"}),
+                o("pct", "pct", {"pct": 10, "cap": 1000}), o("bogo"), o("big", value={"free_cap": 500}),
+                o("spend", value={"free_cap": 750}, quota_note="you need to spend INR 25,000 in the previous 3 months"),
+                o("sat", days=["sat"], day_basis="booking"), o("over", days=["sat"], day_basis="booking", valid_to="2026-11-26"),
+                o("unclear", plain={"unclear": True})]
+        with mock.patch.object(g, "RANK_DAY", None):
+            self.assertEqual([x.id for x in sorted(rows, key=g.home_order)],
+                             ["big", "bogo", "pct", "spend", "sat", "invite", "over", "unclear"])
 
     def test_app_is_not_part_of_the_order(self):
         """Swap every offer's app: the order of ids must not move."""

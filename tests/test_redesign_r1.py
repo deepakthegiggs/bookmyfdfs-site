@@ -158,7 +158,7 @@ class Cards(R1):
         self.assertIn('body:has(#bank-hsbc:checked) .offer:not([data-bank="hsbc"])', t)      # CSS radios still filter
         self.assertEqual(len(re.findall(r'<article class="offer"', t)), len(VERIFIED))
         self.assertIn('<link rel="canonical" href="https://bookmyfdfs.in/">', t)
-        self.assertRegex(t, r"5 checked movie offers</strong><span data-sat-hero[^>]*> · highest cap ₹750")   # crawlers: static answer
+        self.assertRegex(t, r"5 checked movie offers</strong><span data-sat-hero[^>]*> · 2nd ticket free on 5, 3 with no card spend first")   # crawlers: static answer
 
     def test_accessible_controls(self):
         t = (self.site() / "index.html").read_text()
@@ -446,7 +446,7 @@ class Hero(Browser):
         res = self.run_js(out, """load('/?fdfs_now=%d',390,function(f,d,w){var a=d.querySelector('#answer .s-a'),r={s0:txt(a)};
 d.querySelector('button.day[data-day=sat]').click();r.sat=txt(a);d.querySelector('button.day[data-day=mon]').click();r.mon=txt(a);
 d.querySelector('[data-clear]').click();r.all=txt(a);done(r)});""" % NOW)
-        self.assertTrue(res["s0"].startswith("5 checked movie offers · highest cap ₹750"), res["s0"])
+        self.assertTrue(res["s0"].startswith("5 checked movie offers · 2nd ticket free on 5, 3 with no card spend first"), res["s0"])
         self.assertEqual(res["sat"], "Booking Sat 28 Nov: 5 checked offers. Highest cap ₹750 (HSBC Premier Mastercard). "
                                      "Plus 5 spotted, not yet verified.")
         self.assertTrue(res["mon"].startswith("Booking Mon 30 Nov: 4 checked offers."))

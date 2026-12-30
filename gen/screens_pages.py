@@ -343,7 +343,7 @@ def bogo_rows(offers: list, today: date) -> list:
     out = []
     for k, app in (("bms", "BookMyShow"), ("district", "District")):
         b = sorted([o for o in offers if o.is_movie and o.kind == "bogo" and o.platform == k and g.cap_num(o) > 0],
-                   key=lambda o: (-g.cap_num(o), o.id))
+                   key=lambda o: (g.ease(o) == 2, -g.cap_num(o), o.id))   # decision 218: never leads with an invite-only card
         for i, o in enumerate(b):
             gt = g.gate_short(o, today)
             bank = g.bank_id(o.issuer) if o.is_bank else "none"

@@ -23,7 +23,7 @@ class FakeSite:
 
 def offer(issuer, cap=250, kind="bogo"):
     return SimpleNamespace(issuer=issuer, variants=["Wealth"], variants_scope="listed", category="card",
-                           instrument="credit", raw={}, kind=kind, value={"free_cap": cap},
+                           instrument="credit", raw={}, quota_note=None, kind=kind, value={"free_cap": cap},
                            cap_text=f"up to ₹{cap}", platform="district", is_movie=True, is_bank=True)
 
 
@@ -31,22 +31,30 @@ class AppDesc(unittest.TestCase):
     def test_short_sentences_name_top_cap_and_banks(self):
         rows = [offer("IDFC FIRST", 500), offer("Axis", 300), offer("AU", 200)]
         d = g.app_desc(FakeSite(), "District", "7 Dec 2026", rows)
-        self.assertEqual(d, "3 District movie ticket offers, terms checked 7 Dec 2026. Top cap: 2nd ticket free up to ₹500 "
-                            "(IDFC FIRST Bank). From IDFC FIRST Bank, Axis Bank and AU Bank.")
+        self.assertEqual(d, "3 District movie ticket offers, terms checked 7 Dec 2026. 2nd ticket free on 3, with no card "
+                            "spend first. From IDFC FIRST Bank, Axis Bank and AU Bank.")
         self.assertLessEqual(len(d), g.DESC_MAX)
         self.assertNotIn("Film · Deals", d)
 
     def test_tied_top_caps_name_every_bank_once(self):
-        rows = [offer("HSBC", 750), offer("ICICI", 750), offer("ICICI", 750), offer("Axis", 250)]
+        """Where no offer gives the 2nd ticket free, the snippet still names the top cap."""
+        rows = [offer(b, c, "flat") for b, c in (("HSBC", 750), ("ICICI", 750), ("ICICI", 750), ("Axis", 250))]
+        for i, o in enumerate(rows):
+            o.id, o.value = str(i), {"flat": o.value["free_cap"]}
         d = g.app_desc(FakeSite(), "BookMyShow", "7 Dec 2026", rows)
-        self.assertIn("Top cap: 2nd ticket free up to ₹750 (HSBC and ICICI Bank).", d)
+        self.assertIn("Top cap: ₹750 off up to ₹750 (HSBC and ICICI Bank).", d)
 
     def test_many_banks_fall_back_to_a_count_and_stay_whole(self):
         rows = [offer(f"Bank{i} Long Name", 500 - i) for i in range(10)]
         d = g.app_desc(FakeSite(), "BookMyShow", "7 Dec 2026", rows)
-        self.assertTrue(d.endswith("10 banks, compared by cap and days."), d)
+        self.assertTrue(d.endswith("10 banks, compared by what you need."), d)
         self.assertLessEqual(len(d), g.DESC_MAX)
         self.assertEqual(g.meta_desc(d), d)
+
+    def test_offers_that_need_card_spend_are_not_counted_as_easy(self):
+        rows = [offer("Axis"), offer("AU")]
+        rows[0].quota_note = "you need to spend INR 25,000 in the previous 3 months"
+        self.assertIn("2nd ticket free on 2, 1 with no card spend first.", g.app_desc(FakeSite(), "District", "7 Dec 2026", rows))
 
     def test_no_offers(self):
         self.assertEqual(g.app_desc(FakeSite(), "District", "7 Dec 2026", []),

@@ -99,7 +99,7 @@ class Answers(unittest.TestCase):
     def test_every_card_and_select_cards(self):
         every, some = offer(card_variants=[], variants_scope="all"), offer(card_variants=[], variants_scope="unstated")
         s, b, c = site([every]), bank("hdfc-bank"), card("hdfc-bank", "Infinia Metal Edition")
-        self.assertIn("on every HDFC credit card", C.answer(s, b, c, [every], T)["text"])
+        self.assertIn("covers every HDFC credit card", C.answer(s, b, c, [every], T)["text"])
         a = C.answer(s, b, c, [some], T)
         self.assertEqual(a["state"], "none")
         self.assertIn("select credit cards and doesn't list which", a["text"])

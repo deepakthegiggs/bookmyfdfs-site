@@ -28,7 +28,7 @@ def _css(name: str) -> str:
 CAL_CSS = _css("plan-calendar.css")     # /calendar/ only
 BP_CSS = _css("plan-checklist.css")     # offer pages and /calendar/ (the checklist)
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
-SORTS = (("recent", "Most recently checked"), ("ends", "Ends soonest"), ("cap", "Highest stated cap"))
+SORTS = (("use", "Easiest to use"), ("ends", "Ends soonest"), ("cap", "Highest stated cap"))
 
 
 def plan_js() -> str:
@@ -92,6 +92,9 @@ def _redeem(o) -> str | None:
     h = o.raw.get("how_to_redeem") or {}
     if isinstance(h, dict) and h.get("method") == "pick_offer" and h.get("label"):
         return f"pick “{h['label']}” in the offers list"
+    how = next((x for x in g.plain(o).get("also", []) if g.re.search(r"\b(?:pick|use code)\b", x, g.re.I)), None)   # decision 218
+    if how:
+        return g.low(how)
     return None
 
 
@@ -120,7 +123,9 @@ def _this(key: str, o) -> str:
         return g.basis_text(o)
     if key == "month":
         if o.monthly_limit:
-            return g.times(o.monthly_limit)
+            return g.often(o)
+        if g.often(o):
+            return g.limit_text(o)
         mc = g.month_cap(o)  # decision 197: a monthly cap is a monthly limit on the benefit
         # decision 198: same plain words as the limit row; never "no limit", which reads as a promise
         return f"The benefit is {mc}. The terms don't say how many bookings a month" if mc else "No monthly limit stated in the terms"
@@ -138,7 +143,7 @@ def _example(key: str, o) -> str:
         t = g.basis_text(o).split(".")[0]
         return t[0].lower() + t[1:]
     if key == "month":
-        return g.times(o.monthly_limit).lower()
+        return g.low(g.often(o))
     if key == "pay":
         return "full payment on the card" if "full_payment_on_card" in o.conditions else "not with wallet payments"
     if key == "min":
@@ -429,9 +434,9 @@ def calendar_page(site, offers: list, today: date):
     nod = _list([(o, until(o), "") for o in c["nodays"]], 6, "cl-ul cl-list") if c["nodays"] else ""
     first_next = (today.replace(day=1) + timedelta(days=32)).replace(day=1)
     over = lambda o: f" Ends {g.fmt_dm(o.valid_to)}, before the next restart." if not g.runs_on(o, first_next) else ""
-    mq = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.times(o.monthly_limit).lower())}. '
+    mq = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.low(g.often(o)))}. '
                  f'<q>{g.E(q)}</q>{g.E(over(o))}</li>' for o, q in c["resets"])
-    roll = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.times(o.monthly_limit).lower())}.</li>'
+    roll = "".join(f'<li><a href="{g.offer_path(o.id)}">{g.E(_short(o))}</a>: {g.E(g.low(g.often(o)))}.</li>'
                    for o in c["rolling"])
     body = (f'<section class="wrap block" aria-labelledby="h-cal"><div class="sec-head"><h2 id="h-cal">The next 7 days</h2>'
             f'<p class="meta">Dates in IST, from our check on {g.E(g.fmt_day(site.now.astimezone(g.IST).date()))}</p></div>'

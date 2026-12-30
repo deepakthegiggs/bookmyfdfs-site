@@ -22,6 +22,7 @@ def offer(**kw):
             "quota_note": None, "conditions": [], "excludes": [], "quotes": {}, "source_url": "https://example.bank.in/t"}
     rows = json.loads((ROOT / "data/offers.json").read_text())["offers"]
     r = copy.deepcopy(rows[0])
+    r.pop("plain", None)
     r.update(base)
     r.update(kw)
     return g.norm(r)
