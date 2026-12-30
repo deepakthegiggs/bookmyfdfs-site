@@ -3018,7 +3018,7 @@ def quotes_html(o: Offer) -> str:
             if lab not in groups[gk]:
                 groups[gk].append(lab)
     for q, src in plain(o).get("proof", []):
-        groups.setdefault((q.strip(), src), ["What you need"])
+        groups.setdefault((q.strip(), src), ["The offer and its rules"])
     read = plain(o).get("read")
     by_us = {u: f"read by our team on {fmt_day(_d(read))} · " for u in other_pages(o)} if read else {}
     if not groups:
