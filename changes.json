@@ -2,6 +2,106 @@
  "attribution": "FDFS (bookmyfdfs.in)",
  "changes": [
   {
+   "at": "2026-12-31T05:53:26+05:30",
+   "date": "2026-12-31",
+   "id": "sc-simply-cash-bms-bogo",
+   "issuer": "Standard Chartered",
+   "label": "New",
+   "text": "Standard Chartered Simply Cash on BookMyShow: 2nd ticket free, up to ₹500.",
+   "type": "added",
+   "who": "Standard Chartered Simply Cash"
+  },
+  {
+   "at": "2026-12-31T05:53:06+05:30",
+   "date": "2026-12-31",
+   "id": "sc-digismart-inox-bogo",
+   "issuer": "Standard Chartered",
+   "label": "New",
+   "text": "Standard Chartered DigiSmart on INOX: 2nd ticket free, up to ₹200.",
+   "type": "added",
+   "who": "Standard Chartered DigiSmart"
+  },
+  {
+   "at": "2026-12-31T05:52:45+05:30",
+   "date": "2026-12-31",
+   "id": "sc-beyond-bms-bogo",
+   "issuer": "Standard Chartered",
+   "label": "New",
+   "text": "Standard Chartered Beyond on BookMyShow: 2nd ticket free, up to ₹1,000.",
+   "type": "added",
+   "who": "Standard Chartered Beyond"
+  },
+  {
+   "at": "2026-12-31T05:47:52+05:30",
+   "date": "2026-12-31",
+   "id": "rbl-pinnacle-debit-bms-bogo",
+   "issuer": "RBL Bank",
+   "label": "New",
+   "text": "RBL Bank Pinnacle Debit on BookMyShow: 2nd ticket free, up to ₹200.",
+   "type": "added",
+   "who": "RBL Bank Pinnacle Debit"
+  },
+  {
+   "at": "2026-12-31T05:47:30+05:30",
+   "date": "2026-12-31",
+   "id": "rbl-insignia-debit-bms-bogo",
+   "issuer": "RBL Bank",
+   "label": "New",
+   "text": "RBL Bank Insignia Preferred Banking Debit on BookMyShow: 2nd ticket free, up to ₹400.",
+   "type": "added",
+   "who": "RBL Bank Insignia Preferred Banking Debit"
+  },
+  {
+   "at": "2026-12-31T05:45:54+05:30",
+   "date": "2026-12-31",
+   "id": "idfc-private-bms-750off",
+   "issuer": "IDFC FIRST",
+   "label": "New",
+   "text": "IDFC FIRST Private on BookMyShow: ₹750 off, per booking.",
+   "type": "added",
+   "who": "IDFC FIRST Private"
+  },
+  {
+   "at": "2026-12-31T05:48:36+05:30",
+   "date": "2026-12-31",
+   "id": "hdfc-harley-diners-bms-bogo",
+   "issuer": "HDFC Bank",
+   "label": "New",
+   "text": "HDFC Bank Harley-Davidson Diners Club on BookMyShow: 2nd ticket free, up to ₹250.",
+   "type": "added",
+   "who": "HDFC Bank Harley-Davidson Diners Club"
+  },
+  {
+   "at": "2026-12-31T05:49:02+05:30",
+   "date": "2026-12-31",
+   "id": "bob-easemytrip-debit-bms-250",
+   "issuer": "Bank of Baroda",
+   "label": "New",
+   "text": "Bank of Baroda EaseMyTrip Debit on BookMyShow: ₹250 off, on 2 tickets.",
+   "type": "added",
+   "who": "Bank of Baroda EaseMyTrip Debit"
+  },
+  {
+   "at": "2026-12-31T05:44:08+05:30",
+   "date": "2026-12-31",
+   "id": "au-royale-debit-bms-bogo",
+   "issuer": "AU",
+   "label": "Changed",
+   "text": "AU Royale Debit on BookMyShow: min tickets, valid to changed. Now: 2nd ticket free, up to ₹250.",
+   "type": "changed",
+   "who": "AU Royale Debit"
+  },
+  {
+   "at": "2026-12-31T05:50:58+05:30",
+   "date": "2026-12-31",
+   "id": "au-ivy-debit-bms-bogo",
+   "issuer": "AU",
+   "label": "New",
+   "text": "AU Ivy Debit on BookMyShow: 2nd ticket free, up to ₹500.",
+   "type": "added",
+   "who": "AU Ivy Debit"
+  },
+  {
    "at": "2026-12-01T14:30:58+05:30",
    "date": "2026-12-01",
    "id": "indusind-tiger-bms-complimentary",
