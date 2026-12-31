@@ -253,6 +253,14 @@ def row_text(c: dict, a: dict) -> str:
     return rest if a["state"] == "open" else a["text"]
 
 
+def bank_cards(name: str, n: int = 2) -> str:
+    """'HDFC Bank cards', but 'SBI Cards' and 'BOBCARD credit cards': a name that already ends in Card doesn't say it twice."""
+    many = "s" if n != 1 else ""
+    if name == "BOBCARD":
+        return f"{name} credit card{many}"
+    return f"{name}{many}" if name.endswith(" Card") else f"{name} card{many}"
+
+
 def called(b: dict, c: dict) -> str:
     """The card's name as someone would say it: 'ICICI Coral credit card', 'SBI Card ELITE'."""
     if c.get("call"):
@@ -308,7 +316,7 @@ def script_tag() -> str:
 def find_box(b: dict | None = None) -> str:
     """The search box. Without JavaScript the form opens /cards/, where every bank's list is a link."""
     E = g.E
-    lab = (f"Find your {b['short']} card" + (", for example Infinia" if b["id"] == "hdfc-bank" else "")) if b else "Find your card, for example HDFC Infinia"
+    lab = (f"Find your {bank_cards(b['short'], 1)}" + (", for example Infinia" if b["id"] == "hdfc-bank" else "")) if b else "Find your card, for example HDFC Infinia"
     data = f' data-bank="{b["id"]}"' if b else ""
     return (f'<form class="fc" action="{HUB}" role="search" data-fc="fc-q"{data}><label for="fc-q">{E(lab)}</label>'
             f'<input id="fc-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80">'
@@ -334,7 +342,7 @@ def bank_section(site, issuer: str) -> str:
     b = for_bank(getattr(site, "cards_list", None), issuer)
     if not b:
         return ""
-    return (f'<section class="wrap block" aria-labelledby="h-fc"><div class="sec-head"><h2 id="h-fc">Have a different {g.E(b["short"])} card?</h2>'
+    return (f'<section class="wrap block" aria-labelledby="h-fc"><div class="sec-head"><h2 id="h-fc">Have a different {g.E(bank_cards(b["short"], 1))}?</h2>'
             f'<a class="more" href="{bank_path(b["id"])}">All {len(b["cards"])} cards</a></div>{find_box(b)}'
             + "".join(f'<p><a href="{own_path(b, c)}">Does {g.E(c.get("call") or c["n"])} have a movie offer?</a></p>' for c in b["cards"] if c.get("page"))
             + f"</section>{script_tag()}")
@@ -373,8 +381,8 @@ def bank_page(site, b: dict, offers: list, today: date):
     none = by["none"] + by["points"]
     path = bank_path(b["id"])
     bp = next((f"/bank/{o.slug}/" for o in offers if o.is_bank and o.issuer in b["issuers"] and any(s == o.slug for s, _ in site.banks)), None)
-    first = (f"<strong>{nc} of the {n} {E(b['name'])} cards on this list {'has' if nc == 1 else 'have'} a movie ticket offer we checked.</strong>"
-             if nc else f"<strong>None of the {n} {E(b['name'])} cards on this list has a movie ticket offer we have checked yet.</strong>")
+    first = (f"<strong>{nc} of the {n} {E(bank_cards(b['name']))} on this list {'has' if nc == 1 else 'have'} a movie ticket offer we checked.</strong>"
+             if nc else f"<strong>None of the {n} {E(bank_cards(b['name']))} on this list has a movie ticket offer we have checked yet.</strong>")
     bits = []
     if by["ended"]:
         k = len(by["ended"])
@@ -411,15 +419,15 @@ def bank_page(site, b: dict, offers: list, today: date):
             + '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li>'
             + "".join(f'<li><a href="{p}">{E(lab)}</a></li>' for p, lab in site.slices))
     secs += (f'<section class="wrap block" aria-labelledby="h-mo"><div class="sec-head"><h2 id="h-mo">More</h2></div><ul class="links">{more}</ul></section>')
-    title = g.fit_title_n([f"{b['name']} cards: which have a movie ticket offer?", f"{b['name']} cards with a movie offer", f"{b['short']} cards with a movie offer"], 65)
+    title = g.fit_title_n([f"{bank_cards(b['name'])}: which have a movie ticket offer?", f"{bank_cards(b['name'])} with a movie offer", f"{bank_cards(b['short'])} with a movie offer"], 65)
     names = [c["n"] for c, _ in by["checked"]][:4]
-    desc = (f"All {n} {b['name']} cards we found, and whether each has a movie ticket offer. "
+    desc = (f"All {n} {bank_cards(b['name'])} we found, and whether each has a movie ticket offer. "
             + (f"Checked offers: {g.join_and(names + ([f'{nc - 4} more'] if nc > 4 else []))}. " if names else "")
             + "Find your card by name, including cards with no offer.")
     # the shown dates are content here: a card re-read on a new day is news to its holder
     k = json.dumps([[c["n"], c["s"], a["text"]] for c, a in rows], ensure_ascii=False) + json.dumps([v for v in b.get("vouchers", []) if date.fromisoformat(v["to"]) >= today], sort_keys=True)
-    return g.Page(path, title, desc, f"Does your {E(b['name'])} card have a movie ticket offer?", ans, secs + script_tag(),
-                  [("Offers", "/"), ("Find your card", HUB), (f"{b['name']} cards", path)], "Updated", site.now, k, css=CSS)
+    return g.Page(path, title, desc, f"Does your {E(bank_cards(b['name'], 1))} have a movie ticket offer?", ans, secs + script_tag(),
+                  [("Offers", "/"), ("Find your card", HUB), (bank_cards(b['name']), path)], "Updated", site.now, k, css=CSS)
 
 
 def hub_page(site, d: dict, offers: list, today: date):
@@ -480,7 +488,7 @@ def card_page(site, b: dict, c: dict, offers: list, today: date):
     # the same bank's cards that do have a checked ticket offer: what someone with two cards should use instead
     sib = [(x, y) for x, y in bank_rows(site, b, offers, today) if y["state"] == "checked" and x is not c]
     if sib:
-        secs += (f'<section class="wrap block" aria-labelledby="h-s"><div class="sec-head"><h2 id="h-s">{E(b["short"])} cards that do have a ticket offer</h2></div>'
+        secs += (f'<section class="wrap block" aria-labelledby="h-s"><div class="sec-head"><h2 id="h-s">{E(bank_cards(b["short"]))} that do have a ticket offer</h2></div>'
                  f'<ul class="cl">{"".join(li(x, y) for x, y in sib)}</ul></section>')
     ways = "".join(f'<li><a href="{p}">{E(n)} offers</a></li>' for p, n in site.apps) + "".join(f'<li><a href="{p}">{E(lab)}</a></li>' for p, lab in site.slices)
     secs += (f'<section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Have another card?</h2></div>'
@@ -494,7 +502,7 @@ def card_page(site, b: dict, c: dict, offers: list, today: date):
     desc = re.sub(r"<[^>]+>", "", ans)
     k = json.dumps([a["text"], vs, [[x["n"], y["text"]] for x, y in sib]], ensure_ascii=False, sort_keys=True)
     return g.Page(path, title, desc, f"Does {E(call)} have a <em>movie ticket offer?</em>", ans, secs + script_tag(),
-                  [("Offers", "/"), ("Find your card", HUB), (f"{b['name']} cards", bank_path(b["id"])), (call, path)],
+                  [("Offers", "/"), ("Find your card", HUB), (bank_cards(b['name']), bank_path(b["id"])), (call, path)],
                   "Updated", site.now, k, css=g.OFFER_CSS + g.P2_CSS + CSS)
 
 
@@ -511,7 +519,7 @@ def llms_lines(base: str, site, d: dict | None, offers: list, today: date) -> st
     out = f"- [Find your card]({base}{HUB}): every card we know by name, with its movie ticket offer or the date we read that it has none\n"
     for b in d["banks"]:
         rows = bank_rows(site, b, offers, today)
-        out += f"- [{b['name']} cards]({base}{bank_path(b['id'])}): {len(rows)} cards by name, {sum(a['state'] == 'checked' for _, a in rows)} with a checked movie offer\n"
+        out += f"- [{bank_cards(b['name'])}]({base}{bank_path(b['id'])}): {len(rows)} cards by name, {sum(a['state'] == 'checked' for _, a in rows)} with a checked movie offer\n"
         for c in b["cards"]:
             if c.get("page"):
                 out += f"- [{c.get('call') or c['n']} movie offer]({base}{own_path(b, c)}): {answer(site, b, c, offers, today)['text']}\n"
@@ -524,7 +532,7 @@ def search_items(site, d: dict | None, offers: list, today: date) -> list:
         return []
     items = [{"t": "Find your card", "s": "Every card by name, with or without an offer", "u": HUB, "k": "my card list which card no offer"}]
     for b in d["banks"]:
-        items.append({"t": f"{b['name']} cards", "s": "Every card on the bank's list", "u": bank_path(b["id"]), "k": f"{b['name']} {b['short']} all cards list".lower()})
+        items.append({"t": bank_cards(b['name']), "s": "Every card on the bank's list", "u": bank_path(b["id"]), "k": f"{b['name']} {b['short']} all cards list".lower()})
         for c, a in bank_rows(site, b, offers, today):
             if a["state"] in ("none", "points", "ended") or c.get("page"):
                 items.append({"t": called(b, c), "s": "No movie ticket offer" if a["state"] in ("none", "points") else "Offer no longer shown" if a["state"] == "ended" else "See what we know",

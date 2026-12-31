@@ -2205,7 +2205,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
               and card_path_of(o, v) not in linked]   # once each: PNB's LUXURA has a RuPay and a Visa offer (decision 217)
         linked.update(card_path_of(o, v) for v in o.variants)
         which.append(E(s) + (f" Card page: {', '.join(cl)}." if cl else ""))
-    others = (f"Other {short} cards: not in these terms."
+    others = (f"Other {CARDS.bank_cards(short)}: not in these terms."
               if all(o.variants_scope == "listed" for o in offers) else "")
     lis = "".join(f"<li>{s}</li>" for s in which) + (f"<li>{E(others)}</li>" if others else "")
     which_html = named_html + (f'<ul class="plain">{lis}</ul>' if lis else "")
@@ -2222,7 +2222,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
                                                     for o in movie[:3])
                + f". Checked {d} from the bank's terms.") if movie else f"{name} offers, checked {d}."
     body = share_row(share_t, site.base + path) + f'''<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">Conditions at a glance</h2></div>{tbl}{spend_html}</section>
-<section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(short)} cards?</h2></div><div class="which">{which_html}</div></section>
+<section class="wrap block" aria-labelledby="h-w"><div class="sec-head"><h2 id="h-w">Which {E(CARDS.bank_cards(short))}?</h2></div><div class="which">{which_html}</div></section>
 {CARDS.bank_section(site, short)}<section class="wrap block" aria-labelledby="h-o"><div class="sec-head"><h2 id="h-o">Each offer, with its terms</h2></div><div class="grid">{cards}</div></section>
 <section class="wrap block" aria-labelledby="h-h"><div class="sec-head"><h2 id="h-h">History</h2><a class="more" href="/changes/">All changes {icon("arrow")}</a></div><ol class="log">{hist_html}</ol></section>
 {f'<section class="wrap block" aria-labelledby="h-r"><div class="sec-head"><h2 id="h-r">More offers</h2></div><ul class="links">{related}</ul></section>' if related else ""}'''
@@ -2784,6 +2784,22 @@ TRACKED = ("value", "cap_text", "days", "day_basis", "show_days", "monthly_limit
            "code", "platform", "channel", "quota_note", "requires_purchase", "card_variants", "variants_scope")
 
 
+CHANGED_WORD = {"value": "benefit", "cap_text": "cap", "day_basis": "booking or show day", "min_tickets": "minimum tickets",
+                "valid_to": "end date", "channel": "app or website", "quota_note": "quota or spend rule", "card_variants": "cards",
+                "variants_scope": "cards", "platform": "app", "requires_purchase": "paid pass"}   # the rest read as they are
+
+
+def changed_words(o: Offer, keys: list) -> str:
+    """What changed, in a visitor's words, with the end date itself: 'minimum tickets and end date (31 Dec 2026)'."""
+    out = []
+    for k in keys:
+        w = CHANGED_WORD.get(k, k.replace("_", " "))
+        w += (f" ({fmt_day(o.valid_to)})" if o.valid_to else " (none stated now)") if k == "valid_to" else ""
+        if w not in out:
+            out.append(w)
+    return join_and(out)
+
+
 def changes_from_history(hist_dir: Path, cfg: dict | None = None) -> list[dict]:
     snaps = sorted(p for p in Path(hist_dir).glob("*.json") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", p.name))
     out, prev = [], None
@@ -2819,7 +2835,7 @@ def changes_from_history(hist_dir: Path, cfg: dict | None = None) -> list[dict]:
                 if diffs:
                     o = norm(cur[i])
                     out.append(rec(i, o, "changed", "Changed",
-                                   f"{who(o)} on {where(o)}: {', '.join(k.replace('_', ' ') for k in diffs)} changed. Now: {what(o)}, {cap(o)}.",
+                                   f"{who(o)} on {where(o)}: {changed_words(o, diffs)} changed. Now: {what(o)}, {cap(o)}.",
                                    o.checked_at or at))
         prev = cur
     out.sort(key=lambda c: (c["date"], c["id"]), reverse=True)

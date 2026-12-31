@@ -184,6 +184,19 @@ class Built(unittest.TestCase):
         s = json.loads((self.out / "search.json").read_text(encoding="utf-8"))["items"]
         self.assertTrue(any("Infinia" in x["t"] and x["u"] == "/cards/hdfc-bank/infinia/" for x in s))
 
+    def test_an_issuer_named_card_never_reads_card_card(self):
+        self.assertEqual([C.bank_cards("SBI Card"), C.bank_cards("SBI Card", 1), C.bank_cards("HDFC Bank")],
+                         ["SBI Cards", "SBI Card", "HDFC Bank cards"])
+        for p in self.out.rglob("index.html"):
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r"(?:SBI Card|BOBCARD) cards?\b", str(p))
+        self.assertIn("Does your SBI Card have a movie ticket offer?", html.unescape(self.read("cards/sbi-card")))
+        self.assertIn("Find your BOBCARD credit card", self.read("cards/bobcard"))
+
+    def test_changes_say_what_changed_in_plain_words(self):
+        o = offer(valid_to="2026-12-31", card_variants=["Infinia"])
+        self.assertEqual(g.changed_words(o, ["min_tickets", "valid_to"]), "minimum tickets and end date (31 Dec 2026)")
+        self.assertEqual(g.changed_words(offer(), ["valid_to", "card_variants", "variants_scope"]), "end date (none stated now) and cards")
+
     def test_script_and_index_stay_small(self):
         import gzip
         self.assertLess(len(gzip.compress((self.out / "assets/cards.js").read_bytes())), 2048)

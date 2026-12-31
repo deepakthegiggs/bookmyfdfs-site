@@ -18,7 +18,7 @@
   {"group": "All debit cards", "s": "debit", "brand": "Cinepolis", "what": "13.5% off", "quote": "Flat 13.5% Instant Discount", "u": "https://www.hdfc.bank.in/ps/offers/cinepolis-flat-135-instant-discount-1007211", "to": "2027-01-31", "to_quote": "Valid till: 31 Jan 2027", "read": "2026-12-29"}], "cards": [
   {"n": "Infinia Metal Edition", "s": "credit", "aka": ["Infinia"], "u": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card", "none": "2026-12-29", "cap": {"quote": "SmartBuy brand vouchers now have a cap of 3,000 accelerated RPs per calendar month.", "text": "The extra points on SmartBuy gift vouchers stop at 3,000 a calendar month, across all brands.", "u": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf"}, "page": "infinia", "call": "HDFC Infinia"},
   {"n": "Diners Club Black Metal Edition", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card", "none": "2026-12-29"},
-  {"n": "Diners Club Black", "s": "credit", "aka": ["DCB"], "u": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card", "seen": ["BookMyShow"]},
+  {"n": "Diners Club Black", "s": "credit", "closed": true, "aka": ["DCB"], "u": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card", "seen": ["BookMyShow"]},
   {"n": "Diners Club Privilege", "s": "credit", "aka": ["DCP"], "u": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card", "seen": ["BookMyShow"]},
   {"n": "Regalia Gold", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card", "none": "2026-12-29"},
   {"n": "Regalia", "s": "credit", "closed": true, "u": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card", "none": "2026-12-30"},
@@ -32,7 +32,7 @@
   {"n": "Platinum Times", "s": "credit", "closed": true, "u": "https://www.hdfc.bank.in/credit-cards/platinum-times-credit-card", "seen": ["BookMyShow"]},
   {"n": "PIXEL Play", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card", "points": "2026-12-29"},
   {"n": "Freedom", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card", "points": "2026-12-29"},
-  {"n": "Millennia", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card", "seen": ["BookMyShow"]},
+  {"n": "Millennia", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card", "points": "2026-12-31"},
   {"n": "Harley-Davidson Diners Club", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/harley-davidson-diners-club-credit-card", "seen": []},
   {"n": "H-O-G Diners Club", "s": "credit", "seen": ["BookMyShow"]},
   {"n": "MoneyBack+", "s": "credit", "u": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card", "seen": ["BookMyShow"]},
