@@ -1,5 +1,23 @@
 [
  {
+  "id": "hdfc-cinepolis-times-card",
+  "issuer": "HDFC",
+  "kind": "card",
+  "platform": "cinepolis",
+  "headline": "HDFC Times Card: Flat 25% OFF on movie tickets",
+  "quote": "Flat 25% OFF On Movie Tickets @ Cinepolis | (HDFC Times Card Users)",
+  "source_url": "https://www.grabon.in/cinepolis-coupons/",
+  "source_name": "grabon.in",
+  "source_kind": "aggregator",
+  "source_date": null,
+  "valid_to": "2027-01-31",
+  "code": null,
+  "confidence": "medium",
+  "spotted_at": "2027-01-01T02:29:37+05:30",
+  "notes": "found by google/gemini-2.5-flash-lite:online",
+  "found_by": "discovery"
+ },
+ {
   "id": "state-bank-of-india-pvr-debit-card",
   "issuer": "State Bank of India",
   "kind": "card",
@@ -342,24 +360,6 @@
   "found_by": "discovery"
  },
  {
-  "id": "pvr-cinemas-pvr",
-  "issuer": "PVR Cinemas",
-  "kind": "chain",
-  "platform": "pvr",
-  "headline": "PVR Cinemas: Flat Rs 100 OFF on Movie Tickets",
-  "quote": "PVR Cinemas offers an incredible offer where you get Rs 100 discount on your movie ticket booking. Please follow the landing page for more details to get this amazing offer. This offer is applicable on both Web and App.",
-  "source_url": "https://www.couponzeta.in/pvrcinemas-coupons",
-  "source_name": "couponzeta.in",
-  "source_kind": "aggregator",
-  "source_date": "2026-12-14",
-  "valid_to": null,
-  "code": null,
-  "confidence": "medium",
-  "spotted_at": "2026-12-16T14:36:28+05:30",
-  "notes": "found by google/gemini-2.5-flash-lite:online",
-  "found_by": "discovery"
- },
- {
   "id": "pvr-cinemas-pvr-pvrnew50",
   "issuer": "PVR Cinemas",
   "kind": "chain",
@@ -391,7 +391,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-26T02:39:20+05:30",
+  "spotted_at": "2027-01-01T02:29:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -697,7 +697,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-17T03:46:50+05:30",
+  "spotted_at": "2027-01-01T02:29:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -715,7 +715,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "low",
-  "spotted_at": "2026-12-31T05:53:53+05:30",
+  "spotted_at": "2027-01-01T02:29:37+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -960,7 +960,7 @@
   "source_date": "2026-07-13",
   "valid_to": null,
   "code": null,
-  "spotted_at": "2026-12-23T01:59:18+05:30",
+  "spotted_at": "2027-01-01T02:29:37+05:30",
   "notes": "Quote joins heading and line. Min 2 tickets, once per card per month. Older than 60 days."
  },
  {
