@@ -26,7 +26,7 @@ def desc(out: Path, slug: str) -> str:
 
 
 def answer(out: Path, slug: str) -> str:
-    return html.unescape(re.search(r"<strong>Yes\.</strong>(.*?)</", page(out, slug), re.S).group(1))
+    return html.unescape(re.search(r"<strong[^>]*>Yes\.</strong>(.*?)</", page(out, slug), re.S).group(1))
 
 
 def sbi_offer(base: dict, oid: str, instrument: str) -> dict:

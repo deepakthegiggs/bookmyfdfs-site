@@ -95,6 +95,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/discover.py
 
+      # 1 Jan 2027: the evening run started at 02:29 IST, after five offers had ended at midnight, and the "nothing ended is
+      # published" check rightly stopped it. No page is read here: an offer whose last day has passed leaves the data first.
+      - name: Take out offers whose last day has passed
+        run: python3 scripts/refresh_offers.py --drop-ended
+
       - name: Build, test, publish to main, IndexNow (stops before publishing if any test fails)
         run: sh scripts/deploy.sh --branch main --push
 

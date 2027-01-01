@@ -908,6 +908,7 @@ class Site:
         self.cards_list: dict | None = None  # every card by bank (data/cards.json, decision 217)
         self.guide: str | None = None  # the pillar guide's path when it exists (decision 147)
         self.offers: list = []        # the shown offers (alternatives on gone offer pages, decision 148)
+        self.gone_day: date | None = None   # the day a missing offer's end date is judged by (1 Jan 2027, see build)
         self.gone_paths: set = set()  # bank and card pages kept after their last offer went (decision 203)
 
     def bank_name(self, issuer: str) -> str:
@@ -1050,7 +1051,7 @@ Offers change. Read the terms on the bank's or app's page before you pay. Names 
 <script>{TAIL_JS}</script>
 <script src="/assets/search.js?v={content_hash(HS_JS)[:8]}" defer></script>
 <script data-guard>{GUARD_JS}</script>
-{f"<script>{p.js}</script>" if p.js else ""}
+{f"<script>{UNTIL_JS}</script>" if "data-until=" in p.answer else ""}{f"<script>{p.js}</script>" if p.js else ""}
 {analytics}
 </body>
 </html>
@@ -1136,6 +1137,17 @@ GUARD_JS = ("(function(){var q=/[?&]fdfs_now=(\\d+)/.exec(location.search),n=q?+
             # decision 207: "Sat 26 Dec" never rolls to a date after the offer ends (the next build says none is left)
             "if(!c||!c.classList.contains('stale')&&s.toISOString().slice(0,10)<=(c.dataset.validTo||'9'))"
             "e.textContent=s.getUTCDate()+' '+s.toUTCString().slice(8,11)})})();")
+# 1 Jan 2027: HSBC's offers ended at midnight and its page said "Yes" until the next publish, hours later (the rows below
+# already said Ended). A "Yes" whose every offer has an end date now carries the last of them, and stops saying yes after it.
+UNTIL_JS = ("(function(){var q=/[?&]fdfs_now=(\\d+)/.exec(location.search),u=document.querySelector('[data-until]');"
+            "if(new Date((q?+q[1]:Date.now())+198e5).toISOString().slice(0,10)>u.dataset.until)u.textContent=u.textContent.replace(/^Yes[^.:]*/,'Not any more')})();")
+
+
+def until(offers: list) -> str:
+    last = [o.valid_to for o in offers]
+    return f' data-until="{max(last).isoformat()}"' if last and all(last) else ""
+
+
 HEAD_JS = ("(function(){var d=document.documentElement,q=/[?&]theme=(light|dark)/.exec(location.search),t=null;d.classList.add('js');"
            "try{t=localStorage.getItem('fdfs-theme')}catch(e){}if(q)t=q[1];if(t)d.setAttribute('data-theme',t)})();")
 # Shared by every page: the theme toggle; Copy (a button: it never navigates or opens anything; "✓ Copied" for 2 s,
@@ -2129,7 +2141,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         shown = parts if len(parts) <= ANSWER_TOP + 1 else parts[:ANSWER_TOP] + [f"and {len(parts) - ANSWER_TOP} more, listed below"]
         # decision 209: every offer here names days and none is left before it ends: the bank still lists it, nobody can use it
         over = f"Yes, but no day is left to use {'it' if len(movie) == 1 else 'them'}" if all(no_day_left(o, today) for o in movie) else "Yes"
-        answer = (f"<strong>{over}.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
+        answer = (f"<strong{until(movie)}>{over}.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
                   f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(shown))}.{E(end)}")
         apps_t = " & ".join(apps_l) + (" offers" if len(apps_l) > 1 else " offer")
         # decision 213: Search Console (30 Nov-27 Dec) shows people search "<bank> movie offer", "<bank> credit card
@@ -3276,6 +3288,7 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
     """Decision 203: a bank's or a card's page after its last checked offer went. Same address, an honest "not now", what
     the last offers were and how each one went, then current offers. bank_slug is set for a bank page."""
     is_bank = bool(bank_slug)
+    today = max(today, site.gone_day or today)
     mine = sorted(mine, key=lambda o: (not o.is_movie, use_order(o)))
     movie = [o for o in mine if o.is_movie]
     lead = movie or mine
@@ -3346,7 +3359,7 @@ def offer_pages(site: "Site", offers: list, changes: list, hist_dir: Path, today
         if o.checked_at is None:
             continue
         removed = [c for c in offer_history(oid, changes) if c["type"] == "removed"]
-        status = "expired" if o.valid_to and o.valid_to < today else "withdrawn"
+        status = "expired" if o.valid_to and o.valid_to < max(today, site.gone_day or today) else "withdrawn"
         pages.append(page_offer(site, o, changes, today, warn, status, removed[0]["date"] if removed else day))
     known = {p.path for p in pages}
     for path in sorted(p for p in state if p.startswith("/offer/") and p not in known):
@@ -3571,7 +3584,7 @@ def page_card(site: "Site", slug: str, c: dict, offers: list, today: date) -> Pa
         parts.append(f"on {where(o)}, {what(o)}, {cap(o)}{extra}")
     none_on = [APPS[k][1] for k in APP_ORDER if not by_app[k]]
     over = f"Yes, but no day is left to use {'it' if n == 1 else 'them'}" if mine and all(no_day_left(o, today) for o in mine) else "Yes"
-    answer = (f"<strong>{over}: {n} checked movie offer{'s' if n != 1 else ''} for the {E(name)}</strong>, {E('; '.join(parts))}."
+    answer = (f"<strong{until(mine)}>{over}: {n} checked movie offer{'s' if n != 1 else ''} for the {E(name)}</strong>, {E('; '.join(parts))}."
               + (f" On {E(join_and(none_on))}: no checked offer for this card on {d}." if none_on else ""))
     # each app gets the same block, in the same order, whether or not it has an offer
     secs = ""
@@ -4271,7 +4284,8 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
           render_og=False, spotted=None) -> dict:
     cfg = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
     now, offers_all = load(data)
-    meta = {k: v for k, v in json.loads(Path(data).read_text(encoding="utf-8")).items() if k in FEED_TOP}
+    raw = json.loads(Path(data).read_text(encoding="utf-8"))
+    meta = {k: v for k, v in raw.items() if k in FEED_TOP}
     today = now.astimezone(IST).date()
     global RANK_DAY
     RANK_DAY = today
@@ -4292,6 +4306,9 @@ def build(data: Path, hist: Path, out: Path, state_path: Path, cfg_path: Path, r
     banks = sorted({(o.slug, o.issuer) for o in offers if o.is_bank})
     site = Site(root, cfg, now, banks)
     site.meta = meta
+    # ended_by: a publish after midnight with no new read took out the offers whose last day had passed by that day. The
+    # data's own day would call them "not re-confirmed"; they ended, and the page says so.
+    site.gone_day = max(today, date.fromisoformat(raw.get("ended_by") or today.isoformat()))
     site.og_render = bool(render_og and chrome_path())
     site.css_v = content_hash(site_css(root))[:8]   # cache-busting: a new stylesheet gets a new URL
 

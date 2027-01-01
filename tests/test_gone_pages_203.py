@@ -79,6 +79,24 @@ class GonePages(Base):
         self.assertIn("Terms not re-confirmed", v)
         self.assertNotRegex(v, r"[Ee]nded on")
 
+    def test_a_publish_after_midnight_with_no_new_read_says_ended(self):
+        """1 Jan 2027, 02:29 IST: the data was read on 31 Dec, the offers ended at midnight and left the data before the build."""
+        now = {**on("2026-12-31", HSBC), "ended_by": "2027-01-01"}
+        out, *_ = self.build(now, name="late203", history={"2026-11-25": FIX, "2026-12-31": on("2026-12-31")})
+        for p in ("/bank/hsbc/", "/card/hsbc-premier/", "/offer/hsbc-premier-bms-bogo/"):
+            v = vis(read(out, p))
+            self.assertIn("ended on 31 Dec 2026", v, p)
+            self.assertNotIn("re-confirm", v, p)
+
+    def test_a_yes_stops_being_a_yes_when_its_last_offer_ends(self):
+        """The page is static between publishes: the word itself carries the day, and only when every offer has one."""
+        out, *_ = self.build(name="until203")
+        t = read(out, "/bank/hsbc/")
+        self.assertIn('<strong data-until="2026-12-31">Yes.</strong>', t)
+        self.assertEqual(t.count(g.UNTIL_JS), 1)
+        t = read(out, "/bank/axis/")                 # offers with no end date: nothing to count down to
+        self.assertNotIn("data-until", t)
+
     def test_bank_page_leaves_the_index_after_90_days(self):
         self.assertNotIn("noindex", read(self.ended("2027-03-31"), "/bank/hsbc/"))
         out = self.ended("2027-04-01")
@@ -101,6 +119,13 @@ from test_redesign_r1 import Browser  # noqa: E402
 
 
 class GoneLayout(Browser):
+    def test_yes_turns_at_midnight_in_india(self):
+        out, *_ = self.build(name="untiljs")
+        at = [int(g._dt(x).timestamp() * 1000) for x in ("2026-12-31T23:59:00+05:30", "2027-01-01T00:01:00+05:30")]
+        body = """var T=%s,r=[],k=0;function one(){if(k==T.length)return done({r:r});load('/bank/hsbc/?fdfs_now='+T[k++],390,function(f,d){
+r.push(d.querySelector('.s-a strong').textContent);one()})}one();""" % at
+        self.assertEqual(self.run_js(out, body, budget=9000)["r"], ["Yes.", "Not any more."])
+
     def test_gone_pages_never_scroll_sideways(self):
         now = on("2027-01-02", HSBC)
         out, *_ = self.build(now, name="gonelay", history={"2026-11-25": FIX, "2027-01-02": now})
