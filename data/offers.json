@@ -167,6 +167,89 @@
       "variants_scope": "listed"
     },
     {
+      "cap_text": "up to ₹250",
+      "cap_type": "per_ticket",
+      "card_variants": [
+        "Royale"
+      ],
+      "category": "card",
+      "channel": null,
+      "check_method": "auto",
+      "checked_at": "2026-12-31T00:14:08.956131+00:00",
+      "checked_by": "watchdog",
+      "checked_on": "2026-12-31",
+      "cities": [],
+      "code": null,
+      "condition_codes": [
+        {
+          "code": "monthly_limit",
+          "quote": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card"
+        }
+      ],
+      "conditions": [],
+      "day_basis": null,
+      "days": [],
+      "display_name": "AU Royale Debit Card",
+      "excludes": [],
+      "first_verified_at": "2026-12-31T00:14:08.956131+00:00",
+      "how_to_redeem": {},
+      "id": "au-royale-debit-bms-bogo",
+      "instrument": "debit",
+      "issuer": "AU",
+      "kind": "bogo",
+      "min_tickets": 2,
+      "monthly_limit": 2,
+      "network": null,
+      "per_txn_cap": null,
+      "plain": {
+        "also": [
+          "Not for cards that start 418276"
+        ],
+        "proof": [
+          [
+            "Card Number starting with 418276 is not valid for this offer",
+            "https://offers.au.bank.in/offers/offer-details/e642a7d3-8ebf-472c-9ccb-5aea45519fb9/generic/bookmyshow-?categoryType=generic&search=bookmyshow&selectedOfferIndex=2"
+          ]
+        ],
+        "read": "2027-01-01"
+      },
+      "platform": "bms",
+      "quota_note": null,
+      "quote_sources": {
+        "min_tickets": "https://offers.au.bank.in/offers/offer-details/e642a7d3-8ebf-472c-9ccb-5aea45519fb9/generic/bookmyshow-?categoryType=generic&search=bookmyshow&selectedOfferIndex=2",
+        "valid_to": "https://offers.au.bank.in/offers/offer-details/e642a7d3-8ebf-472c-9ccb-5aea45519fb9/generic/bookmyshow-?categoryType=generic&search=bookmyshow&selectedOfferIndex=2"
+      },
+      "quotes": {
+        "card_variants": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases",
+        "category": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases",
+        "display_name": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases",
+        "instrument": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases",
+        "issuer": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases",
+        "kind": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
+        "min_tickets": "Minimum two tickets need to be booked to avail the offer.",
+        "monthly_limit": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
+        "platform": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
+        "valid_to": "Valid Until: Mar 31, 2027",
+        "value": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
+        "variants_scope": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases"
+      },
+      "requires_purchase": null,
+      "show_days": [],
+      "source_kind": "official",
+      "source_url": "https://www.au.bank.in/personal-banking/debit-cards/royale-debit-card",
+      "state": "terms_verified",
+      "terms_urls": [
+        "https://www.au.bank.in/personal-banking/debit-cards/royale-debit-card"
+      ],
+      "valid_from": null,
+      "valid_to": "2027-03-31",
+      "validity_note": null,
+      "value": {
+        "free_cap": 250
+      },
+      "variants_scope": "listed"
+    },
+    {
       "cap_text": "up to ₹500",
       "cap_type": "per_ticket",
       "card_variants": [
