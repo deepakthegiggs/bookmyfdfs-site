@@ -233,6 +233,9 @@ def answer(site, b: dict, c: dict, offers: list, today: date) -> dict:
     if "seen" in c and (not c.get("seen_to") or date.fromisoformat(c["seen_to"]) >= today):
         on = f" on {g.join_and(c['seen'])}" if c["seen"] else ""
         return {"state": "spotted", "text": f"Spotted: the bank describes a movie offer{on}. We haven't confirmed its terms yet.{tail}", "u": u}
+    if c.get("seen") and c.get("seen_to"):   # decision 222: the bank's own page gave the last day, and it has passed
+        return {"state": "ended", "text": f"Ended {day(c['seen_to'])}, the last day on the bank's page: a movie offer on {g.join_and(c['seen'])}. We hadn't checked its terms.{tail}",
+                "u": u, "rows": []}
     if "none" in c:
         return {"state": "none", "text": f"No movie ticket offer on the bank's page for this card, read {day(c['none'])}.{tail}", "u": u}
     if "points" in c:
@@ -348,6 +351,21 @@ def bank_section(site, issuer: str) -> str:
             + f"</section>{script_tag()}")
 
 
+def still_listed(site, issuer: str, today: date) -> list:
+    """Decision 222: [(card, apps)] the bank's own pages still describe a movie offer for, though none of its offers passes
+    our checks now. Spotted: named, never counted or given a number."""
+    b = for_bank(getattr(site, "cards_list", None), issuer)
+    return [(c, c["seen"]) for c, a in (bank_rows(site, b, site.offers, today) if b else []) if a["state"] == "spotted" and c["seen"]]
+
+
+def still_listed_text(issuer: str, rows: list) -> str:
+    """'HSBC's own pages still describe a movie offer for Taj (BookMyShow) and TravelOne (District). We haven't confirmed those terms.'"""
+    if not rows:
+        return ""
+    names = [f"{c['n']} ({g.join_and(apps)})" for c, apps in rows[:4]] + ([f"{len(rows) - 4} more"] if len(rows) > 4 else [])
+    return f"{issuer}'s own pages still describe a movie offer for {g.join_and(names)}. We haven't confirmed those terms yet."
+
+
 def li(c: dict, a: dict, short: bool = False) -> str:
     E = g.E
     kind = f' <span>{E(SIDE_WORD[c["s"]])}{", closed to new applicants" if c.get("closed") else ""}</span>'
@@ -386,7 +404,7 @@ def bank_page(site, b: dict, offers: list, today: date):
     bits = []
     if by["ended"]:
         k = len(by["ended"])
-        bits.append(f"{k} had an offer that we no longer show")
+        bits.append(f"{k} had an offer that ended or that we no longer show")
     if by["spotted"]:
         k = len(by["spotted"])
         bits.append(f"{k} more {'has' if k == 1 else 'have'} an offer on the bank's page that we haven't confirmed yet")
@@ -405,7 +423,7 @@ def bank_page(site, b: dict, offers: list, today: date):
                 f'<p class="meta">{len(items)} card{"s" if len(items) != 1 else ""}</p></div>'
                 + (f'<div class="prose"><p>{intro}</p></div>' if intro else "") + f'<ul class="cl">{"".join(li(c, a, True) for c, a in items)}</ul></section>')
     secs += sec("h-c", "Cards with a movie ticket offer", by["checked"], f'Checked against the bank\'s terms. <a href="{bp}">See every condition</a>.' if bp else "")
-    secs += sec("h-g", "Offers we no longer show", by["ended"], "Each link shows what the terms said, and current offers to use instead.")
+    secs += sec("h-g", "Ended or no longer shown", by["ended"], "A linked card shows what the terms said, and current offers to use instead.")
     secs += sec("h-s", "Spotted, not confirmed yet", by["spotted"], "The bank's own page describes a movie benefit. Read its terms before you rely on it.")
     secs += vouchers_block(b, today)
     secs += sec("h-n", "Cards with no movie ticket offer", none, "We read the bank's page for each of these cards on the date shown.")

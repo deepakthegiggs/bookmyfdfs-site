@@ -346,8 +346,24 @@ def cap_num(o: Offer) -> int:
 # ---------------------------------------------------------------- decision 218: plain words and a useful order
 def plain(o: Offer) -> dict:
     """What a cardholder needs to know, written by us from the bank's words and kept with the offer's record: first (what
-    to do first), before (it has to be done before the day you book), often, limited, who, rare, unclear, also, unsaid."""
-    return o.raw.get("plain") or {}
+    to do first), before (it has to be done before the day you book), often, limited, who, rare, unclear, also, unsaid.
+    An offer without that record still says who can hold the card when the bank's page does (HOLDERS, decision 222)."""
+    return o.raw.get("plain") or HOLDERS.get(getattr(o, "id", "")) or {}
+
+
+# decision 222: lists start with the easiest to use, and the first offer on home was for a bank's own wealth customers. Each
+# line rests on the card's own page on the bank's site, with its words and the day a person read them. The offer's own
+# record wins as soon as it has one.
+HOLDERS = {
+    "rbl-insignia-500off-bms": {
+        "who": "Made for Insignia Preferred Banking customers", "read": "2027-01-01",
+        "proof": [["If you are an Insignia Preferred Banking Customer, please connect with your Relationship Manager to get Insignia Preferred Banking Credit Card",
+                   "https://www.rbl.bank.in/personal-banking/cards/credit-cards/insignia-preferred-banking-credit-card"]]},
+    "axis-burgundy-private-cc-bms-bogo": {
+        "who": "Burgundy Private clients only", "rare": True, "read": "2026-12-31",
+        "proof": [["The One Card can be availed only by a Burgundy Private client upon meeting the Total Relationship Value (TRV) requirement of Rs. 5 crore (excluding demat).",
+                   "https://www.axis.bank.in/burgundy-private/eligibility-criteria"]]},
+}
 
 
 def often(o: Offer) -> str | None:
@@ -827,6 +843,10 @@ def publishable(o: Offer, at: datetime, cfg: dict) -> tuple[bool, str]:
 
 def checked_by(o: Offer, cfg: dict) -> str:
     return f"{CHECKER} (terms read by our team)" if manual_source(o, cfg) else CHECKER
+
+
+def join_or(items: list) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
 
 
 def join_and(items: list) -> str:
@@ -2142,7 +2162,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
         # decision 209: every offer here names days and none is left before it ends: the bank still lists it, nobody can use it
         over = f"Yes, but no day is left to use {'it' if len(movie) == 1 else 'them'}" if all(no_day_left(o, today) for o in movie) else "Yes"
         answer = (f"<strong{until(movie)}>{over}.</strong> On {d}, {E(doms)} list{'s' if ' and ' not in doms else ''} "
-                  f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(' and '.join(apps_l))}: {E('; '.join(shown))}.{E(end)}")
+                  f"{len(movie)} movie offer{'s' if len(movie) > 1 else ''} on {E(join_and(apps_l))}: {E('; '.join(shown))}.{E(end)}")
         apps_t = " & ".join(apps_l) + (" offers" if len(apps_l) > 1 else " offer")
         # decision 213: Search Console (30 Nov-27 Dec) shows people search "<bank> movie offer", "<bank> credit card
         # movie offer" and "<bank> movie booking offer" more than "<bank> BookMyShow offer" (IndusInd: about 15 wordings,
@@ -2161,7 +2181,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
             + [f"{name} {mo} on {on_t}: {what(best)} {cap(best)}", f"{name} {mo} on {on_t}: {what(best)}",
                f"{name} {apps_t}: {what(best)}", f"{name} {mo} on {on_t}", f"{name} {apps_t}"]   # decision 174: benefit before bare name
         title = fit_title(dated + plain)
-        h1 = f"Does {E(name)} have a movie offer on {E(' or '.join(apps_l))}?"
+        h1 = f"Does {E(name)} have a movie offer on {E(join_or(apps_l))}?"
     else:
         answer = f"<strong>No movie offer from {E(name)} passes our checks on {d}.</strong> It has {len(events)} offer for live events."
         title = fit_title([f"{name} BookMyShow offers: none for movies ({dm})", f"{name} movie offers"])
@@ -3162,7 +3182,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
     hist = offer_history(o.id, changes)
     if live:
         kc = key_condition(o, today)
-        if often(o) and low(often(o)) not in kc.lower():      # decision 218: what you save, where, what to do first, how often
+        if often(o) and low(often(o)) not in low(kc):      # decision 218: what you save, where, what to do first, how often
             kc = f"{kc.rstrip('.')}. {often(o)}"
         if plain(o).get("unsaid"):
             kc = f"{kc.rstrip('.')}. {plain(o)['unsaid']}"
@@ -3311,7 +3331,9 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
     listed = "; ".join(what_l[:ANSWER_TOP]) + (f"; and {n - ANSWER_TOP} more, listed below" if n > ANSWER_TOP else "")
     answer = (f"<strong>No {word} from {E(name)} passes our checks now.</strong> " if is_bank else
               f"<strong>No movie offer for the {E(name)} passes our checks now.</strong> ") + \
-        f"{E(how)}: {E(listed)}. A new offer shows here once its terms pass."
+        f"{E(how)}: {E(listed)}. "
+    spotted = CARDS.still_listed(site, lead[0].issuer, today) if is_bank else []
+    answer += E(CARDS.still_listed_text(lead[0].issuer, spotted)) if spotted else "A new offer shows here once its terms pass."
 
     def went(o: Offer) -> str:
         return f"Ended {fmt_day(o.valid_to)}" if o.valid_to and o.valid_to < today else "Terms not re-confirmed"
@@ -3327,7 +3349,8 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
             more += f'<li><a href="{b}">{E(site.bank_name(lead[0].issuer))} offers</a></li>'
     more += '<li><a href="/best-card-for-movie-tickets/">Best card for movie tickets</a></li><li><a href="/">Every offer that passes our checks</a></li>'
     alt = alternatives_section(site, lead[0])
-    body = (alt + f'<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">What we listed before</h2></div>{tbl}</section>'
+    body = (alt + (CARDS.bank_section(site, lead[0].issuer) if is_bank else "")
+            + f'<section class="wrap block" aria-labelledby="h-t"><div class="sec-head"><h2 id="h-t">What we listed before</h2></div>{tbl}</section>'
             f'<section class="wrap block" aria-labelledby="h-hi"><div class="sec-head"><h2 id="h-hi">Change history</h2>'
             f'<a class="more" href="/changes/">All changes {icon("arrow")}</a></div>{history_html(hist)}</section>'
             f'<section class="wrap block" aria-labelledby="h-mo"><div class="sec-head"><h2 id="h-mo">More offers</h2></div>'
@@ -3337,14 +3360,14 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
                       + [f"{name} {apps_t} offers: none checked now", f"{name} offers: none checked now", f"{name} offers"])
     # the snippet leads with the name and what happened to the last offers: a meta description is cut to whole sentences
     desc = f"{name}: {how[0].lower() + how[1:]}. No {word} passes our checks now. Last listed: {listed}."
-    h1 = (f"Does {E(name)} have a {E(' or '.join(apps_l))} offer?" if is_bank else f"{E(name)} movie ticket offers")
+    h1 = (f"Does {E(name)} have a {E(join_or(apps_l))} offer?" if is_bank else f"{E(name)} movie ticket offers")
     crumbs = [("Offers", "/")]
     if not is_bank and f"/bank/{lead[0].slug}/" in more:
         crumbs.append((f"{site.bank_name(lead[0].issuer)} offers", f"/bank/{lead[0].slug}/"))
     crumbs.append((f"{name} offers" if is_bank else name, path))
     badge = f"Ended {fmt_day(last)}" if all_ended else "Not shown now"
     return Page(path, title, desc, h1, answer, body, crumbs, "Last checked", checked,
-                facts(mine) + json.dumps(hist, sort_keys=True) + how, css=GONE_CSS,
+                facts(mine) + json.dumps(hist, sort_keys=True) + how + json.dumps([[c["n"], a] for c, a in spotted]), css=GONE_CSS,
                 noindex=not is_bank or not movie or (today - last).days > GONE_INDEX_DAYS,
                 hero=f'<p class="gone-badge">{E(badge)}</p>')
 
