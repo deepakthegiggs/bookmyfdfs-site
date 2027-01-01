@@ -86,6 +86,9 @@ class FlatAmount(Base):
         self.assertNotIn("off cap: see terms", desc(out, "hsbc"))
         self.assertIn("gets ₹500 off", answer(out, "hsbc"))
         self.assertNotIn("off cap: see terms", answer(out, "hsbc"))
+        t = (out / "offer/hsbc-premier-bms-bogo/index.html").read_text()      # 1 Jan 2027: "Cap cap: see terms"
+        self.assertRegex(t, r"Cap</dt><dd[^>]*>Not stated in the terms")
+        self.assertRegex(t, r"₹500 off\.</strong>")
 
     def test_other_benefits_keep_their_cap(self):
         out, _, _ = self.build()

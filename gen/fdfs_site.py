@@ -338,6 +338,11 @@ def cap_tail(o: Offer) -> str:
     return f" {cap(o)}"
 
 
+def cap_cell(o: Offer) -> str:
+    """Beside a "Cap" label: "cap: see terms" there read "Cap cap: see terms" (1 Jan 2027)."""
+    return "Not stated in the terms" if cap(o) == "cap: see terms" else cap(o)
+
+
 def cap_num(o: Offer) -> int:
     v = o.value
     return int(plain(o).get("most") or v.get("free_cap") or v.get("cap") or v.get("flat") or 0)
@@ -2200,7 +2205,7 @@ def page_bank(site: Site, slug: str, offers: list[Offer], changes: list, today: 
     # offers are counted here, so the words are true
     desc = (f"{over}: {len(movie)} {name} {b1g1}movie ticket offer{'s' if len(movie) > 1 else ''} on {join_and(apps_l)}, checked {d}. "
             + ". ".join(bits) + "." + common) if movie else f"{name}: no movie ticket offer passes our checks on {d}."
-    rows = [[f'<a href="#{E(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(key_condition(o, today)),
+    rows = [[f'<a href="#{E(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap_cell(o)), E(key_condition(o, today)),
              E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
              ext(o.source_url, E(domain(o.source_url)))] for o in movie + events]
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "What you need", "Ends", "Terms"], f"{E(name)} offers, checked {fmt_stamp(stamp)}",
@@ -2301,7 +2306,7 @@ def page_best(site: Site, offers: list[Offer], today: date) -> Page | None:
     def row(o):
         href = card_of.get(o.id) or f"/bank/{o.slug}/#{o.id}"
         return [f'<a href="{E(href)}">{E(who(o))}</a>' if o.is_bank else E(who(o)), E(where(o)), E(what(o)),
-                E(cap(o)), E(key_condition(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
+                E(cap_cell(o)), E(key_condition(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date",
                 ext(o.source_url, E(domain(o.source_url)))]
     cards = sorted([o for o in movie if o.category != "membership"], key=use_order)
     groups: dict = {}
@@ -2395,7 +2400,7 @@ def hub_path(key: str) -> str:
 def offer_row(o: Offer, today: date, with_app=False, link_card=True) -> list:
     name = f'<a href="/bank/{o.slug}/#{E(o.id)}">{E(who(o))}</a>' if (o.is_bank and link_card) else E(who(o))
     row = [name] + ([E(where(o))] if with_app else []) + [
-        E(what(o)), E(cap(o)), E(day_rule(o, today)[1] if link_card else re.sub(r" · (?:next )?[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}$", "", day_rule(o, today)[1])),
+        E(what(o)), E(cap_cell(o)), E(day_rule(o, today)[1] if link_card else re.sub(r" · (?:next )?[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}$", "", day_rule(o, today)[1])),
         E(key_col(o, today) if link_card else re.sub(r" \(next: \d{1,2} [A-Z][a-z]{2}\)", "", key_col(o, today))),
         E(fmt_day(o.valid_to)) if o.valid_to else "No end date", ext(o.source_url, E(domain(o.source_url)))]
     return row
@@ -3025,7 +3030,7 @@ def min_text(o: Offer) -> str:
 
 def receipt(site: "Site", o: Offer, today: date, warn: list) -> str:
     pl = plain(o)
-    rows = [("Benefit", what(o)), ("Cap", cap(o)), ("Cards", cards_text(o) + (f". {pl['who']}" if pl.get("who") else ""))] \
+    rows = [("Benefit", what(o)), ("Cap", cap_cell(o)), ("Cards", cards_text(o) + (f". {pl['who']}" if pl.get("who") else ""))] \
         + ([("Do this first", pl["first"])] if pl.get("first") else []) + [("Where", where(o)), ("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Valid", validity_text(o)), ("Limit or quota", limit_text(o)),
             ("Minimum tickets", min_text(o))]
@@ -3186,7 +3191,7 @@ def page_offer(site: "Site", o: Offer, changes: list, today: date, warn: list, s
             kc = f"{kc.rstrip('.')}. {often(o)}"
         if plain(o).get("unsaid"):
             kc = f"{kc.rstrip('.')}. {plain(o)['unsaid']}"
-        answer = (f"<strong>{E(name)}, {E(cap(o))}.</strong> {E(kc.rstrip('.'))}. {E(validity_text(o))}."
+        answer = (f"<strong>{E(name)}{',' + E(cap_tail(o)) if cap_tail(o) else ''}.</strong> {E(kc.rstrip('.'))}. {E(validity_text(o))}."
                   + (f" <span class=\"o-rc\">{E(recheck_line(o, site.now))}</span>" if status == "needs_recheck" else ""))
         h1 = f"{E(who(o))} on {E(app_name(o))}: <em>{E(what_full(o))}</em>"
         stamp_kind = "Checked"
@@ -3337,7 +3342,7 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
 
     def went(o: Offer) -> str:
         return f"Ended {fmt_day(o.valid_to)}" if o.valid_to and o.valid_to < today else "Terms not re-confirmed"
-    rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(went(o)),
+    rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap_cell(o)), E(went(o)),
              E(fmt_day(o.checked_at.astimezone(IST).date()))] for o in mine]
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Status", "Last checked"], f"{E(name)}: offers we no longer show")
     ids = {o.id for o in mine}
@@ -3551,7 +3556,7 @@ def check_day(o: Offer) -> str:
 def mini_receipt(site: "Site", o: Offer, today: date, card_link: str = "") -> str:
     """One offer on a card or weekday page: the benefit, the facts that decide it, the quoted clause, the dated check."""
     pl = plain(o)
-    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap(o))] + [(k, v) for k, v in (
+    rows = [("Benefit", f"{what(o)} · {where(o)}"), ("Cap", cap_cell(o))] + [(k, v) for k, v in (
         ("Do this first", pl.get("first")), ("Who can hold it", pl.get("who"))) if v] + [("Days", days_plain(o, today)),
             ("Booking or show day", basis_text(o)), ("Minimum tickets", min_text(o)), ("Monthly limit", limit_text(o))]
     g = spend_gate(o.quota_note, today)
@@ -3738,7 +3743,7 @@ def page_weekday(site: "Site", k: str, named: list, offers: list, today: date, w
                f'<div class="prose"><p>Terms count one of two days. <strong>Booking day</strong>: the day you pay. '
                f'<strong>Show day</strong>: the day the film plays. A "book on a {day}" offer works for a show on another day, '
                f'and a "{day} shows" offer works if you book earlier. Each row says which day its terms count.</p></div></section>')
-    rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(basis_text(o)),
+    rows = [[f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap_cell(o)), E(basis_text(o)),
              E(key_col(o, today)), ext(o.source_url, E(domain(o.source_url)))] for o in named + every]
     tbl = table(rows, ["Card", "Where", "Benefit", "Cap", "Which day counts", "What you need", "Terms"],
                 f"Movie offers that work on a {day}, checked {fmt_stamp(stamp)}", named + every)
@@ -3784,7 +3789,7 @@ def slice_sets(site: "Site", offers: list) -> dict:
 
 
 def slice_row(o: Offer, today: date) -> list:
-    return [f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap(o)), E(day_rule(o, today)[1]),
+    return [f'<a href="{offer_path(o.id)}">{E(who(o))}</a>', E(where(o)), E(what(o)), E(cap_cell(o)), E(day_rule(o, today)[1]),
             E(key_col(o, today)), E(fmt_day(o.valid_to)) if o.valid_to else "No end date", ext(o.source_url, E(domain(o.source_url)))]
 
 
