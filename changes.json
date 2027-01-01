@@ -2,6 +2,246 @@
  "attribution": "FDFS (bookmyfdfs.in)",
  "changes": [
   {
+   "at": "2027-01-01T04:07:34+05:30",
+   "date": "2027-01-01",
+   "id": "sbicard-psb-elite-bms-2free",
+   "issuer": "SBI Card",
+   "label": "New",
+   "text": "SBI Card PSB ELITE on BookMyShow: 2 free tickets a month, up to ₹500 for both.",
+   "type": "added",
+   "who": "SBI Card PSB ELITE"
+  },
+  {
+   "at": "2027-01-01T04:11:08+05:30",
+   "date": "2027-01-01",
+   "id": "pnb-luxura-visa-bms-bogo",
+   "issuer": "PNB",
+   "label": "New",
+   "text": "PNB LUXURA Visa on BookMyShow: 2nd ticket free, up to ₹200.",
+   "type": "added",
+   "who": "PNB LUXURA Visa"
+  },
+  {
+   "at": "2027-01-01T04:10:05+05:30",
+   "date": "2027-01-01",
+   "id": "pnb-luxura-rupay-bms-bogo",
+   "issuer": "PNB",
+   "label": "New",
+   "text": "PNB LUXURA RuPay on BookMyShow: 2nd ticket free, up to ₹500.",
+   "type": "added",
+   "who": "PNB LUXURA RuPay"
+  },
+  {
+   "at": "2027-01-01T04:02:57+05:30",
+   "date": "2027-01-01",
+   "id": "kotak811-infinity-metal-debit-bms-bogo",
+   "issuer": "Kotak",
+   "label": "New",
+   "text": "Kotak 811 Infinity Metal Debit on BookMyShow: 2nd ticket free, up to ₹300.",
+   "type": "added",
+   "who": "Kotak 811 Infinity Metal Debit"
+  },
+  {
+   "at": "2027-01-01T04:01:45+05:30",
+   "date": "2027-01-01",
+   "id": "kotak-solitaire-district-20pct",
+   "issuer": "Kotak",
+   "label": "New",
+   "text": "Kotak Solitaire on District: 20% off, up to ₹5,000.",
+   "type": "added",
+   "who": "Kotak Solitaire"
+  },
+  {
+   "at": "2027-01-01T04:02:37+05:30",
+   "date": "2027-01-01",
+   "id": "kotak-cashbackplus-pvrinox-bogo",
+   "issuer": "Kotak",
+   "label": "New",
+   "text": "Kotak Cashback+ on PVR INOX: 2nd ticket free, up to ₹250.",
+   "type": "added",
+   "who": "Kotak Cashback+"
+  },
+  {
+   "at": "2027-01-01T04:02:06+05:30",
+   "date": "2027-01-01",
+   "id": "kotak-cashbackplus-bms-20pct",
+   "issuer": "Kotak",
+   "label": "New",
+   "text": "Kotak Cashback+ on BookMyShow: 20% off, up to ₹150.",
+   "type": "added",
+   "who": "Kotak Cashback+"
+  },
+  {
+   "at": "2027-01-01T04:05:51+05:30",
+   "date": "2027-01-01",
+   "id": "indusind-pioneer-infinite-debit-bms-bogo",
+   "issuer": "IndusInd",
+   "label": "New",
+   "text": "IndusInd Pioneer Infinite Debit on BookMyShow: 2nd ticket free, up to ₹750.",
+   "type": "added",
+   "who": "IndusInd Pioneer Infinite Debit"
+  },
+  {
+   "at": "2027-01-01T04:05:28+05:30",
+   "date": "2027-01-01",
+   "id": "indusind-celesta-bms-bogo",
+   "issuer": "IndusInd",
+   "label": "New",
+   "text": "IndusInd Celesta on BookMyShow: 2nd ticket free, up to ₹700.",
+   "type": "added",
+   "who": "IndusInd Celesta"
+  },
+  {
+   "at": "2027-01-01T04:03:33+05:30",
+   "date": "2027-01-01",
+   "id": "idfc-wow-black-district-25pct",
+   "issuer": "IDFC FIRST",
+   "label": "New",
+   "text": "IDFC FIRST WOW! Black on District: 25% off, up to ₹100.",
+   "type": "added",
+   "who": "IDFC FIRST WOW! Black"
+  },
+  {
+   "at": "2027-01-01T04:03:57+05:30",
+   "date": "2027-01-01",
+   "id": "idfc-swyp-district-25pct",
+   "issuer": "IDFC FIRST",
+   "label": "New",
+   "text": "IDFC FIRST SWYP on District: 25% off, up to ₹100.",
+   "type": "added",
+   "who": "IDFC FIRST SWYP"
+  },
+  {
+   "at": "2027-01-01T04:04:22+05:30",
+   "date": "2027-01-01",
+   "id": "idfc-power-plus-district-25pct",
+   "issuer": "IDFC FIRST",
+   "label": "New",
+   "text": "IDFC FIRST Power+ on District: 25% off, up to ₹100.",
+   "type": "added",
+   "who": "IDFC FIRST Power+"
+  },
+  {
+   "at": "2027-01-01T04:04:45+05:30",
+   "date": "2027-01-01",
+   "id": "idfc-earn-district-25pct",
+   "issuer": "IDFC FIRST",
+   "label": "New",
+   "text": "IDFC FIRST EA₹N on District: 25% off, up to ₹100.",
+   "type": "added",
+   "who": "IDFC FIRST EA₹N"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "hsbc-select-bms-saturday-bogo",
+   "issuer": "HSBC",
+   "label": "Ended",
+   "text": "Select HSBC credit cards on BookMyShow app ended on 31 Dec 2026.",
+   "type": "removed",
+   "who": "Select HSBC credit cards"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "hsbc-premier-bms-bogo",
+   "issuer": "HSBC",
+   "label": "Ended",
+   "text": "HSBC Premier Mastercard on BookMyShow app ended on 31 Dec 2026.",
+   "type": "removed",
+   "who": "HSBC Premier Mastercard"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "hsbc-allcards-bms-events-10pct",
+   "issuer": "HSBC",
+   "label": "Ended",
+   "text": "HSBC credit cards on BookMyShow app · live events, not movies ended on 31 Dec 2026.",
+   "type": "removed",
+   "who": "HSBC credit cards"
+  },
+  {
+   "at": "2027-01-01T04:07:46+05:30",
+   "date": "2027-01-01",
+   "id": "hdfc-pixel-times-bms-25pct",
+   "issuer": "HDFC Bank",
+   "label": "New",
+   "text": "HDFC Bank PIXEL Times on BookMyShow: 25% off, up to ₹350 a transaction.",
+   "type": "added",
+   "who": "HDFC Bank PIXEL Times"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "dbs-vantage-bms-50pct",
+   "issuer": "DBS",
+   "label": "Ended",
+   "text": "DBS Vantage on BookMyShow ended on 31 Dec 2026.",
+   "type": "removed",
+   "who": "DBS Vantage"
+  },
+  {
+   "at": "2027-01-01T04:08:55+05:30",
+   "date": "2027-01-01",
+   "id": "bobcard-hpcl-energie-district-25pct",
+   "issuer": "BOBCARD",
+   "label": "New",
+   "text": "BOBCARD HPCL Energie on District: 25% off, up to ₹100.",
+   "type": "added",
+   "who": "BOBCARD HPCL Energie"
+  },
+  {
+   "at": "2027-01-01T04:08:31+05:30",
+   "date": "2027-01-01",
+   "id": "bobcard-eterna-district-bogo",
+   "issuer": "BOBCARD",
+   "label": "New",
+   "text": "BOBCARD Eterna on District: 2nd ticket free, up to ₹250 a month.",
+   "type": "added",
+   "who": "BOBCARD Eterna"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "bandhan-mastercard-platinum-plus-debit-bms-bogo",
+   "issuer": "Bandhan",
+   "label": "No longer shown",
+   "text": "Bandhan Mastercard Platinum Plus Debit on BookMyShow: its terms could not be re-confirmed.",
+   "type": "removed",
+   "who": "Bandhan Mastercard Platinum Plus Debit"
+  },
+  {
+   "at": "2027-01-01T04:13:26+05:30",
+   "date": "2027-01-01",
+   "id": "bandhan-elite-debit-bms-bogo",
+   "issuer": "Bandhan",
+   "label": "No longer shown",
+   "text": "Bandhan Elite Debit on BookMyShow: its terms could not be re-confirmed.",
+   "type": "removed",
+   "who": "Bandhan Elite Debit"
+  },
+  {
+   "at": "2027-01-01T04:06:02+05:30",
+   "date": "2027-01-01",
+   "id": "axis-indigo-premium-bms-bogo",
+   "issuer": "Axis",
+   "label": "New",
+   "text": "Axis IndiGo Premium on BookMyShow: 2nd ticket free, up to ₹250 a month.",
+   "type": "added",
+   "who": "Axis IndiGo Premium"
+  },
+  {
+   "at": "2026-12-31T05:44:08+05:30",
+   "date": "2027-01-01",
+   "id": "au-royale-debit-bms-bogo",
+   "issuer": "AU",
+   "label": "Changed",
+   "text": "AU Royale Debit on BookMyShow: end date (31 Mar 2027) changed. Now: 2nd ticket free, up to ₹250.",
+   "type": "changed",
+   "who": "AU Royale Debit"
+  },
+  {
    "at": "2026-12-31T05:53:26+05:30",
    "date": "2026-12-31",
    "id": "sc-simply-cash-bms-bogo",
@@ -87,7 +327,7 @@
    "id": "au-royale-debit-bms-bogo",
    "issuer": "AU",
    "label": "Changed",
-   "text": "AU Royale Debit on BookMyShow: min tickets, valid to changed. Now: 2nd ticket free, up to ₹250.",
+   "text": "AU Royale Debit on BookMyShow: minimum tickets and end date (31 Dec 2026) changed. Now: 2nd ticket free, up to ₹250.",
    "type": "changed",
    "who": "AU Royale Debit"
   },

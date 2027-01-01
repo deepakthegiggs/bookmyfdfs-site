@@ -1,7 +1,7 @@
 {
  "attribution": "FDFS (bookmyfdfs.in)",
- "count": 64,
- "generated_at": "2026-12-31T00:23:26+00:00",
+ "count": 75,
+ "generated_at": "2026-12-31T22:43:26+00:00",
  "license": "CC-BY-4.0",
  "license_note": "Quoted terms remain their owners'; the licence covers FDFS's compilation and structure.",
  "llms_full": "https://bookmyfdfs.in/llms-full.txt",
@@ -68,7 +68,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:53.317683+00:00",
+   "checked_at": "2026-12-31T22:21:45.388172+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": "AULAKSHYA250",
@@ -157,7 +157,7 @@
     "min_tickets": "Minimum two tickets need to be booked to avail the offer.",
     "monthly_limit": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
     "platform": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
-    "valid_to": "Valid Until: Dec 31, 2026",
+    "valid_to": "Valid Until: Mar 31, 2027",
     "value": "While booking movie tickets on BookMyShow, enjoy Buy One Get One Free (up to Rs. 250). Offer applicable twice per month per card",
     "variants_scope": "The AU Royale Debit Card offers a mere 2.5% markup on international purchases"
    },
@@ -169,7 +169,7 @@
    ],
    "url": "https://bookmyfdfs.in/offer/au-royale-debit-bms-bogo/",
    "valid_from": null,
-   "valid_to": "2026-12-31",
+   "valid_to": "2027-03-31",
    "value": {
     "free_cap": 250
    },
@@ -184,7 +184,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:07:35.471840+00:00",
+   "checked_at": "2026-12-31T22:24:23.039104+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -235,7 +235,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:13:15.542446+00:00",
+   "checked_at": "2026-12-31T22:30:26.337613+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -287,7 +287,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:12:54.334967+00:00",
+   "checked_at": "2026-12-31T22:30:05.654668+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -338,7 +338,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:13:36.239348+00:00",
+   "checked_at": "2026-12-31T22:30:47.236123+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -386,6 +386,63 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹250 a month",
+   "card_variants": [
+    "IndiGo Axis Bank Premium"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:36:02.088436+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "New cards skip the spend rule in the month they are issued and the next 3 calendar months",
+    "Pick “IndiGo Axis Bank Premium Credit Card Offer” and enter the card number before you pay"
+   ],
+   "how_often": null,
+   "id": "axis-indigo-premium-bms-bogo",
+   "issuer": "Axis",
+   "kind": "bogo",
+   "label": "Axis IndiGo Premium",
+   "min_tickets": null,
+   "monthly_limit": null,
+   "not_known": null,
+   "platform": "bms",
+   "quota_note": "you need to spend INR 25,000 in the previous 3 months",
+   "quotes": {
+    "card_variants": "IndiGo Axis Bank Premium Credit Card",
+    "category": "IndiGo Axis Bank Premium Credit Card",
+    "display_name": "IndiGo Axis Bank Premium Credit Card",
+    "instrument": "IndiGo Axis Bank Premium Credit Card",
+    "issuer": "IndiGo Axis Bank Premium Credit Card",
+    "kind": "Eligible Axis Bank credit cardholders will get BOGO discount per transaction on the tickets purchased through",
+    "platform": "free BookMyShow offer",
+    "quota_note": "you need to spend INR 25,000 in the previous 3 months",
+    "value": "Each customer can get a maximum discount of Rs. 250 per month",
+    "variants_scope": "IndiGo Axis Bank Premium Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.axis.bank.in/docs/default-source/default-document-library/final_indigo-premium_customer-tnc.pdf",
+   "terms_urls": [
+    "https://www.axis.bank.in/docs/default-source/default-document-library/final_indigo-premium_customer-tnc.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/axis-indigo-premium-bms-bogo/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 250,
+    "cap_unit": "month"
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Needs ₹25,000 card spend in the previous 3 months"
+  },
+  {
    "cap_text": "up to ₹200 a month",
    "card_variants": [
     "MY ZONE"
@@ -393,7 +450,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:02:12.211893+00:00",
+   "checked_at": "2026-12-31T22:18:36.666073+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": "AXIS200",
@@ -448,7 +505,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:05:05.384443+00:00",
+   "checked_at": "2026-12-31T22:21:56.212182+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -504,7 +561,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:12:33.021847+00:00",
+   "checked_at": "2026-12-31T22:29:44.568826+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -558,7 +615,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:13:57.594727+00:00",
+   "checked_at": "2026-12-31T22:31:09.801120+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -612,7 +669,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:07:14.651704+00:00",
+   "checked_at": "2026-12-31T22:24:00.975513+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": "AXISPRIVILEGE",
@@ -667,7 +724,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:06:53.894643+00:00",
+   "checked_at": "2026-12-31T22:23:40.086491+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -723,7 +780,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:01:51.137810+00:00",
+   "checked_at": "2026-12-31T22:18:15.929165+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": "AXISSELECT",
@@ -771,123 +828,6 @@
    "variants_scope": "listed"
   },
   {
-   "cap_text": "up to ₹500",
-   "card_variants": [
-    "Elite"
-   ],
-   "category": "card",
-   "channel": "both",
-   "check_method": "automated",
-   "checked_at": "2026-12-31T00:03:45.109943+00:00",
-   "checked_by": "FDFS Offer Intelligence",
-   "cities": [],
-   "code": null,
-   "day_basis": null,
-   "days": [
-    "any"
-   ],
-   "excludes": [
-    "Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B"
-   ],
-   "id": "bandhan-elite-debit-bms-bogo",
-   "issuer": "Bandhan",
-   "kind": "bogo",
-   "label": "Bandhan Elite Debit",
-   "min_tickets": null,
-   "monthly_limit": 2,
-   "platform": "bms",
-   "quota_note": "Maximum discount per card per month is capped at INR 500",
-   "quotes": {
-    "card_variants": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "category": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "channel": "The offer can be availed for booking of movie tickets on BookMyShow app/web",
-    "days": "Offer valid on all days of the week",
-    "display_name": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "excludes": "Offer is valid on Movies, Excluding Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B",
-    "how_to_redeem": "Choose \"Bandhan Bank Elite Debit Card Offer\" from the list",
-    "instrument": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "issuer": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "kind": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "monthly_limit": "Offer valid twice per card per month during the offer duration",
-    "platform": "The offer can be availed for booking of movie tickets on BookMyShow app/web",
-    "quota_note": "Maximum discount per card per month is capped at INR 500",
-    "valid_to": "Offer Validity: Till 31st March 2027",
-    "value": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card",
-    "variants_scope": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card"
-   },
-   "requires_purchase": null,
-   "show_days": [],
-   "source_url": "https://bandhan.bank.in/sites/default/files/2026-07/Terms-and-Conditions-for-Bandhan-Bank-Elite-Debit-Card-Offer-on-BookMyShow.pdf",
-   "terms_urls": [
-    "https://bandhan.bank.in/sites/default/files/2026-07/Terms-and-Conditions-for-Bandhan-Bank-Elite-Debit-Card-Offer-on-BookMyShow.pdf"
-   ],
-   "url": "https://bookmyfdfs.in/offer/bandhan-elite-debit-bms-bogo/",
-   "valid_from": null,
-   "valid_to": "2027-03-31",
-   "value": {
-    "free_cap": 500
-   },
-   "variants_scope": "listed"
-  },
-  {
-   "cap_text": "up to ₹350",
-   "card_variants": [
-    "Mastercard Platinum Plus"
-   ],
-   "category": "card",
-   "channel": "both",
-   "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:12.247595+00:00",
-   "checked_by": "FDFS Offer Intelligence",
-   "cities": [],
-   "code": null,
-   "day_basis": null,
-   "days": [
-    "any"
-   ],
-   "excludes": [
-    "Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B"
-   ],
-   "id": "bandhan-mastercard-platinum-plus-debit-bms-bogo",
-   "issuer": "Bandhan",
-   "kind": "bogo",
-   "label": "Bandhan Mastercard Platinum Plus Debit",
-   "min_tickets": null,
-   "monthly_limit": 1,
-   "platform": "bms",
-   "quota_note": null,
-   "quotes": {
-    "card_variants": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "category": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "channel": "The offer can be availed for booking of movie tickets on BookMyShow app/web",
-    "days": "Offer valid on all days of the week",
-    "display_name": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "excludes": "Offer is valid on Movies, Excluding Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B",
-    "how_to_redeem": "Choose \"Bandhan Bank Mastercard Platinum Plus Debit Card Offer\" from the list",
-    "instrument": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "issuer": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "kind": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "monthly_limit": "Offer valid once per card per month during the offer duration",
-    "platform": "The offer can be availed for booking of movie tickets on BookMyShow app/web",
-    "valid_to": "Offer Validity: Till 31 March 2027",
-    "value": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card",
-    "variants_scope": "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card"
-   },
-   "requires_purchase": null,
-   "show_days": [],
-   "source_url": "https://bandhan.bank.in/sites/default/files/2026-03/Terms-and-Conditions-for-Bandhan-Bank-Mastercard-Platinum-Plus-Debit-Card-Offer-on-Book-My-Show.pdf",
-   "terms_urls": [
-    "https://bandhan.bank.in/sites/default/files/2026-03/Terms-and-Conditions-for-Bandhan-Bank-Mastercard-Platinum-Plus-Debit-Card-Offer-on-Book-My-Show.pdf"
-   ],
-   "url": "https://bookmyfdfs.in/offer/bandhan-mastercard-platinum-plus-debit-bms-bogo/",
-   "valid_from": null,
-   "valid_to": "2027-03-31",
-   "value": {
-    "free_cap": 350
-   },
-   "variants_scope": "listed"
-  },
-  {
    "cap_text": "cap: see terms",
    "card_variants": [
     "EaseMyTrip"
@@ -895,7 +835,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:19:02.744522+00:00",
+   "checked_at": "2026-12-31T22:39:21.265666+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -942,72 +882,122 @@
    "what_you_need": "Check how to claim it; once a quarter"
   },
   {
-   "cap_text": "up to ₹500",
+   "cap_text": "up to ₹250 a month",
    "card_variants": [
-    "Vantage"
+    "ETERNA"
    ],
    "category": "card",
-   "channel": "both",
+   "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:40:15.002212+00:00",
+   "checked_at": "2026-12-31T22:38:31.257572+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
-   "code": null,
-   "day_basis": "booking",
-   "days": [
-    "fri",
-    "sat",
-    "sun"
+   "code": "BOBMOVIES",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Use code BOBMOVIES, or pick the BOBCARD Eterna offer at payment"
    ],
-   "excludes": [
-    "BookMyShow (BMS) Stream",
-    "food and beverages"
-   ],
-   "id": "dbs-vantage-bms-50pct",
-   "issuer": "DBS",
-   "kind": "pct",
-   "label": "DBS Vantage",
+   "how_often": "Once a month",
+   "id": "bobcard-eterna-district-bogo",
+   "issuer": "BOBCARD",
+   "kind": "bogo",
+   "label": "BOBCARD Eterna",
    "min_tickets": 2,
-   "monthly_limit": 2,
-   "platform": "bms",
-   "quota_note": "Maximum discount per card in a calendar month is INR1000",
+   "monthly_limit": null,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": "upto ₹250 per month",
    "quotes": {
-    "card_variants": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "category": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "channel": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "day_basis": [
-     "Offer can be availed only on Friday, Saturday and Sunday",
-     "minimum purchase of 2 ticket bookings"
-    ],
-    "days": "Offer can be availed only on Friday, Saturday and Sunday",
-    "display_name": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "excludes": "Offer is not applicable on BookMyShow (BMS) Stream and food and beverages",
-    "how_to_redeem": "Click on 'Select Offer' and choose \"DBS Bank Credit Card Offer\"",
-    "instrument": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "issuer": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "kind": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "min_tickets": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "monthly_limit": "This Offer can be availed twice per card per Customer in a calendar month",
-    "platform": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "quota_note": "Maximum discount per card in a calendar month is INR1000",
-    "valid_to": "Till 3 1 st December 202 6",
-    "value": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website",
-    "variants_scope": "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website"
+    "card_variants": "What are the features and benefits of the ETERNA credit card by BOBCARD?",
+    "category": "What are the features and benefits of the ETERNA credit card by BOBCARD?",
+    "code": "enter promo code: BOBMOVIES",
+    "display_name": "BOBCARD ETERNA: Credit Card for Premium Lifestyle",
+    "instrument": "What are the features and benefits of the ETERNA credit card by BOBCARD?",
+    "issuer": "What are the features and benefits of the ETERNA credit card by BOBCARD?",
+    "kind": "via a Buy One Get One Offer on movie tickets",
+    "min_tickets": "Minimum of 2 movie tickets to be booked per transaction",
+    "platform": "with District with upto ₹250 per month",
+    "quota_note": "upto ₹250 per month",
+    "value": "with District with upto ₹250 per month",
+    "variants_scope": "What are the features and benefits of the ETERNA credit card by BOBCARD?"
    },
    "requires_purchase": null,
    "show_days": [],
-   "source_url": "https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf",
+   "source_url": "https://www.bobcard.co.in/credit-card-types/eterna",
    "terms_urls": [
-    "https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf"
+    "https://www.bobcard.co.in/credit-card-types/eterna"
    ],
-   "url": "https://bookmyfdfs.in/offer/dbs-vantage-bms-50pct/",
+   "url": "https://bookmyfdfs.in/offer/bobcard-eterna-district-bogo/",
    "valid_from": null,
-   "valid_to": "2026-12-31",
+   "valid_to": null,
    "value": {
-    "cap": 500,
-    "pct": 50
+    "cap": 250,
+    "cap_unit": "month"
    },
-   "variants_scope": "listed"
+   "variants_scope": "listed",
+   "what_you_need": "Book 2 tickets in the District app; once a month"
+  },
+  {
+   "cap_text": "up to ₹100",
+   "card_variants": [
+    "HPCL ENERGIE"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:38:55.266848+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "BOB100",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Counted once per main cardholder",
+    "Use code BOB100, or pick the HPCL ENERGIE BOBCARD offer at payment"
+   ],
+   "how_often": "Twice a month",
+   "id": "bobcard-hpcl-energie-district-25pct",
+   "issuer": "BOBCARD",
+   "kind": "pct",
+   "label": "BOBCARD HPCL Energie",
+   "min_tickets": 2,
+   "monthly_limit": 2,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": "can be availed up to two times per month on district per primary cardholder",
+   "quotes": {
+    "card_variants": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?",
+    "category": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?",
+    "code": "enter promo code: BOB100",
+    "display_name": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?",
+    "instrument": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?",
+    "issuer": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?",
+    "kind": "25% off up to ₹100",
+    "min_tickets": "on the purchase of minimum 2 tickets",
+    "monthly_limit": "can be availed up to two times per month on district per primary cardholder",
+    "platform": "can be availed up to two times per month on district per primary cardholder",
+    "quota_note": "can be availed up to two times per month on district per primary cardholder",
+    "value": "25% off up to ₹100",
+    "variants_scope": "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.bobcard.co.in/credit-card-types/fuel-credit-card-hpcl-energie",
+   "terms_urls": [
+    "https://www.bobcard.co.in/credit-card-types/fuel-credit-card-hpcl-energie"
+   ],
+   "url": "https://bookmyfdfs.in/offer/bobcard-hpcl-energie-district-25pct/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 100,
+    "pct": 25
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Book 2 tickets in the District app; twice a month"
   },
   {
    "cap_text": "up to ₹250",
@@ -1017,7 +1007,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:05:27.310155+00:00",
+   "checked_at": "2026-12-31T22:22:16.533741+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1078,7 +1068,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:18:36.136843+00:00",
+   "checked_at": "2026-12-31T22:38:06.262210+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1131,191 +1121,72 @@
    "what_you_need": "Shows on Friday, Saturday or Sunday only; twice a month"
   },
   {
-   "cap_text": "up to ₹1000 a month",
-   "card_variants": [],
-   "category": "events",
-   "channel": "app",
+   "cap_text": "up to ₹350 a transaction",
+   "card_variants": [
+    "PIXEL Times"
+   ],
+   "category": "card",
+   "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:00:55.386419+00:00",
+   "checked_at": "2026-12-31T22:37:46.072757+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
    "day_basis": null,
    "days": [],
-   "excludes": [
-    "Movies and Streams"
+   "excludes": [],
+   "good_to_know": [
+    "Go to BookMyShow directly, not through a cinema's own site",
+    "₹50 off food in the same booking, once a month"
    ],
-   "id": "hsbc-allcards-bms-events-10pct",
-   "issuer": "HSBC",
+   "how_often": "Twice a month, 2 tickets each time",
+   "id": "hdfc-pixel-times-bms-25pct",
+   "issuer": "HDFC Bank",
    "kind": "pct",
-   "label": "HSBC credit cards",
-   "min_tickets": null,
-   "monthly_limit": 1,
-   "platform": "bms",
-   "quota_note": "The offer will be applicable for first 1,000 transactions per month",
-   "quotes": {
-    "category": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets",
-    "channel": "only on BookMyShow mobile application",
-    "conditions:full_payment_on_card": "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer",
-    "conditions:no_wallet": "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer",
-    "conditions:overdue_cards_excluded": "Credit Cardholders who have not repaid their minimum payment due within 30 days of their payment due date",
-    "display_name": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets",
-    "excludes": "This offer is not valid on Movies and Streams",
-    "instrument": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets",
-    "issuer": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets",
-    "kind": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets",
-    "monthly_limit": "The offer is valid once per card per month",
-    "platform": "only on BookMyShow mobile application",
-    "quota_note": "The offer will be applicable for first 1,000 transactions per month",
-    "show_days": "The offer is valid on all days of the week",
-    "valid_from": "During the period from 1 July 2026 to 31 December 2026",
-    "valid_to": "During the period from 1 July 2026 to 31 December 2026",
-    "value": "10% off on live events, up to ₹1000/month on all HSBC Credit Cards",
-    "variants_scope": "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets"
-   },
-   "requires_purchase": null,
-   "show_days": [
-    "any"
-   ],
-   "source_url": "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/",
-   "terms_urls": [
-    "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/"
-   ],
-   "url": "https://bookmyfdfs.in/offer/hsbc-allcards-bms-events-10pct/",
-   "valid_from": "2026-07-01",
-   "valid_to": "2026-12-31",
-   "value": {
-    "cap": 1000,
-    "cap_unit": "month",
-    "pct": 10
-   },
-   "variants_scope": "all"
-  },
-  {
-   "cap_text": "up to ₹750",
-   "card_variants": [
-    "Premier"
-   ],
-   "category": "card",
-   "channel": "app",
-   "check_method": "automated",
-   "checked_at": "2026-12-31T00:00:55.386419+00:00",
-   "checked_by": "FDFS Offer Intelligence",
-   "cities": [],
-   "code": null,
-   "day_basis": null,
-   "days": [
-    "any"
-   ],
-   "excludes": [
-    "corporate cardholders"
-   ],
-   "id": "hsbc-premier-bms-bogo",
-   "issuer": "HSBC",
-   "kind": "bogo",
-   "label": "HSBC Premier Mastercard",
+   "label": "HDFC Bank PIXEL Times",
    "min_tickets": null,
    "monthly_limit": 2,
+   "not_known": null,
    "platform": "bms",
-   "quota_note": null,
+   "quota_note": "with a maximum of 4 discounted tickets across both … Discount is applicable on a maximum of 2 tickets purchased in a single transaction … There is a daily quota / limit of discounted tickets that can be booked under the offer",
    "quotes": {
-    "card_variants": "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets",
-    "category": "using their valid HSBC Credit Card issued in India only",
-    "channel": "only on BookMyShow mobile application",
-    "conditions:full_payment_on_card": "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer",
-    "conditions:no_wallet": "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer",
-    "conditions:overdue_cards_excluded": "Credit Cardholders who have not repaid their minimum payment due within 30 days of their payment due date",
-    "days": "only for Premier Credit Cardholders on all days of the week",
-    "display_name": "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets",
-    "excludes": "excluding corporate cardholders",
-    "instrument": "using their valid HSBC Credit Card issued in India only",
-    "issuer": "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets",
-    "kind": "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets",
-    "monthly_limit": "The offer is valid twice per card per month",
-    "network": "Only HSBC Premier Mastercard credit cardholders can avail the offer even after the first 2000 bookings have been done on a given Saturday and can avail the offer on other week days",
-    "platform": "only on BookMyShow mobile application",
-    "valid_from": "During the period from 1 July 2026 to 31 December 2026",
-    "valid_to": "During the period from 1 July 2026 to 31 December 2026",
-    "value": "A maximum of two free tickets worth up to INR750 each can be booked in a calendar month",
-    "variants_scope": "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets"
+    "card_variants": "HDFC Bank PIXEL Times Credit Card users",
+    "category": "HDFC Bank PIXEL Times Credit Card users",
+    "channel": "The offer is valid on both the website and app of BookMyShow.",
+    "display_name": "HDFC Bank PIXEL Times Credit Card users",
+    "instrument": "HDFC Bank PIXEL Times Credit Card users",
+    "issuer": "HDFC Bank PIXEL Times Credit Card users",
+    "kind": "Flat 25% instant discount up to ₹350/-",
+    "monthly_limit": "Offer can be availed twice per calendar month",
+    "per_txn_cap": "Maximum Discount per transaction is INR 350",
+    "platform": "The offer is valid on both the website and app of BookMyShow.",
+    "quota_note": [
+     "with a maximum of 4 discounted tickets across both",
+     "Discount is applicable on a maximum of 2 tickets purchased in a single transaction",
+     "There is a daily quota / limit of discounted tickets that can be booked under the offer"
+    ],
+    "value": [
+     "Flat 25% instant discount up to ₹350/-",
+     "Maximum Discount per transaction is INR 350"
+    ],
+    "variants_scope": "HDFC Bank PIXEL Times Credit Card users"
    },
    "requires_purchase": null,
    "show_days": [],
-   "source_url": "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/",
+   "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/terms-and-condition-pixel-times-credit-card-updated.pdf",
    "terms_urls": [
-    "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/"
+    "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/terms-and-condition-pixel-times-credit-card-updated.pdf"
    ],
-   "url": "https://bookmyfdfs.in/offer/hsbc-premier-bms-bogo/",
-   "valid_from": "2026-07-01",
-   "valid_to": "2026-12-31",
+   "url": "https://bookmyfdfs.in/offer/hdfc-pixel-times-bms-25pct/",
+   "valid_from": null,
+   "valid_to": null,
    "value": {
-    "free_cap": 750
+    "cap": 350,
+    "cap_unit": "transaction",
+    "pct": 25
    },
-   "variants_scope": "listed"
-  },
-  {
-   "cap_text": "up to ₹250",
-   "card_variants": [],
-   "category": "card",
-   "channel": "app",
-   "check_method": "automated",
-   "checked_at": "2026-12-31T00:00:55.386419+00:00",
-   "checked_by": "FDFS Offer Intelligence",
-   "cities": [],
-   "code": null,
-   "day_basis": "booking",
-   "days": [
-    "sat"
-   ],
-   "excludes": [
-    "corporate cardholders"
-   ],
-   "id": "hsbc-select-bms-saturday-bogo",
-   "issuer": "HSBC",
-   "kind": "bogo",
-   "label": "Select HSBC credit cards",
-   "min_tickets": null,
-   "monthly_limit": 1,
-   "platform": "bms",
-   "quota_note": "Only the first 2,000 HSBC Credit Cardholders booking on a Saturday can avail the offer",
-   "quotes": {
-    "category": "using their valid HSBC Credit Card issued in India only",
-    "channel": "only on BookMyShow mobile application",
-    "conditions:full_payment_on_card": "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer",
-    "conditions:no_wallet": "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer",
-    "conditions:overdue_cards_excluded": "Credit Cardholders who have not repaid their minimum payment due within 30 days of their payment due date",
-    "day_basis": "needs to be booked on a Saturday only",
-    "days": "needs to be booked on a Saturday only",
-    "display_name": "using their valid HSBC Credit Card issued in India only",
-    "excludes": "excluding corporate cardholders",
-    "how_to_redeem": "Select the \"HSBC Saturday offer: BOGO on Mobile App\" in the other offers section",
-    "instrument": "using their valid HSBC Credit Card issued in India only",
-    "issuer": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards",
-    "kind": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards",
-    "monthly_limit": "Offer can be used only once per card per calendar month on other HSBC credit card variants",
-    "platform": "only on BookMyShow mobile application",
-    "quota_note": "Only the first 2,000 HSBC Credit Cardholders booking on a Saturday can avail the offer",
-    "show_days": "applicable on tickets for a show on any day of the week",
-    "valid_from": "During the period from 1 July 2026 to 31 December 2026",
-    "valid_to": "During the period from 1 July 2026 to 31 December 2026",
-    "value": "The maximum price of the free ticket is INR250 for select HSBC Credit Cards",
-    "variants_scope": "Buy One Get One offer on booking movie tickets on Saturdays using select HSBC Credit Cards"
-   },
-   "requires_purchase": null,
-   "show_days": [
-    "any"
-   ],
-   "source_url": "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/",
-   "terms_urls": [
-    "https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/"
-   ],
-   "url": "https://bookmyfdfs.in/offer/hsbc-select-bms-saturday-bogo/",
-   "valid_from": "2026-07-01",
-   "valid_to": "2026-12-31",
-   "value": {
-    "free_cap": 250
-   },
-   "variants_scope": "unstated"
+   "variants_scope": "listed",
+   "what_you_need": "Daily quota of tickets; twice a month, 2 tickets each time"
   },
   {
    "cap_text": "up to ₹100",
@@ -1325,7 +1196,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:10:31.146550+00:00",
+   "checked_at": "2026-12-31T22:27:19.506648+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1376,7 +1247,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:10:10.542952+00:00",
+   "checked_at": "2026-12-31T22:26:58.864528+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1426,7 +1297,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:05:38.094503+00:00",
+   "checked_at": "2026-12-31T22:22:27.219202+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1477,7 +1348,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:08:44.599042+00:00",
+   "checked_at": "2026-12-31T22:25:35.628275+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1527,7 +1398,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:11:36.134870+00:00",
+   "checked_at": "2026-12-31T22:28:21.271594+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1578,7 +1449,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:06:43.029025+00:00",
+   "checked_at": "2026-12-31T22:23:28.998549+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1628,7 +1499,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:09:25.877731+00:00",
+   "checked_at": "2026-12-31T22:26:17.772582+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1678,7 +1549,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:09:49.595966+00:00",
+   "checked_at": "2026-12-31T22:26:38.285522+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1728,7 +1599,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:12:00.603821+00:00",
+   "checked_at": "2026-12-31T22:28:42.165465+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1779,7 +1650,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:11:15.622350+00:00",
+   "checked_at": "2026-12-31T22:28:01.026339+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1830,7 +1701,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:10:54.927709+00:00",
+   "checked_at": "2026-12-31T22:27:40.537724+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1881,7 +1752,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:05:58.687584+00:00",
+   "checked_at": "2026-12-31T22:22:47.957126+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1932,7 +1803,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:09:05.369763+00:00",
+   "checked_at": "2026-12-31T22:25:57.110449+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -1982,7 +1853,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:06:22.498026+00:00",
+   "checked_at": "2026-12-31T22:23:08.441683+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2032,7 +1903,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:08:24.050022+00:00",
+   "checked_at": "2026-12-31T22:25:15.075474+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2082,7 +1953,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:07:49.429452+00:00",
+   "checked_at": "2026-12-31T22:24:37.026833+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2133,7 +2004,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:03:18.836474+00:00",
+   "checked_at": "2026-12-31T22:19:44.109804+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2180,6 +2051,64 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹100",
+   "card_variants": [
+    "EA₹N"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:34:45.922505+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "IDFCCCFM",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "A purchase or a cash withdrawal counts. The month before you book counts, so a brand-new card may have to wait"
+   ],
+   "how_often": "Once a month",
+   "id": "idfc-earn-district-25pct",
+   "issuer": "IDFC FIRST",
+   "kind": "pct",
+   "label": "IDFC FIRST EA₹N",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+   "quotes": {
+    "card_variants": "Your FIRST EA₹N Credit Card is ready",
+    "category": "Your FIRST EA₹N Credit Card is ready",
+    "code": "IDFCCCFM",
+    "display_name": "Your FIRST EA₹N Credit Card is ready",
+    "instrument": "Your FIRST EA₹N Credit Card is ready",
+    "issuer": "IDFC FIRST Bank Ltd.",
+    "kind": "25% off up to ₹100 every month on movie ticket bookings made through District by Zomato",
+    "monthly_limit": "25% off up to ₹100 on movie tickets, valid once a month",
+    "platform": "25% off up to ₹100 every month on movie ticket bookings made through District by Zomato",
+    "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+    "value": "25% off up to ₹100 every month on movie ticket bookings made through District by Zomato",
+    "variants_scope": "Your FIRST EA₹N Credit Card is ready"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card",
+   "terms_urls": [
+    "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card"
+   ],
+   "url": "https://bookmyfdfs.in/offer/idfc-earn-district-25pct/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 100,
+    "pct": 25
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Needs a minimum card spend first (see terms)"
+  },
+  {
    "cap_text": "up to ₹500",
    "card_variants": [
     "Mayura"
@@ -2187,7 +2116,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:08:13.337250+00:00",
+   "checked_at": "2026-12-31T22:25:01.038237+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2231,6 +2160,64 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹100",
+   "card_variants": [
+    "Power+"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:34:22.038273+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "IDFCCCFM",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Book in the District app",
+    "Any one transaction counts. The month before you book counts, so a brand-new card may have to wait"
+   ],
+   "how_often": "Once a month",
+   "id": "idfc-power-plus-district-25pct",
+   "issuer": "IDFC FIRST",
+   "kind": "pct",
+   "label": "IDFC FIRST Power+",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": null,
+   "quotes": {
+    "card_variants": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "category": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "code": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "display_name": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "instrument": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "issuer": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card",
+    "kind": "25% discount on movie tickets up to ₹100 on District by Zomato mobile App",
+    "monthly_limit": "Offer will only be valid once per user per card for every calendar month",
+    "platform": "This Promo Code is only Applicable on District App",
+    "value": "25% discount on movie tickets up to ₹100 on District by Zomato mobile App",
+    "variants_scope": "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.idfcfirst.bank.in/content/dam/IDFCFirstBank/credit-cards/FIRSTPower/FIRST-Power-Plus-Privileges.pdf",
+   "terms_urls": [
+    "https://www.idfcfirst.bank.in/content/dam/IDFCFirstBank/credit-cards/FIRSTPower/FIRST-Power-Plus-Privileges.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/idfc-power-plus-district-25pct/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 100,
+    "pct": 25
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Use the card once the month before; once a month"
+  },
+  {
    "cap_text": "cap: see terms",
    "card_variants": [
     "FIRST Private"
@@ -2238,7 +2225,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:15:54.384377+00:00",
+   "checked_at": "2026-12-31T22:33:09.942654+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2264,7 +2251,7 @@
     "category": "spends done on the FIRST Private Credit Card only",
     "display_name": "spends done on the FIRST Private Credit Card only",
     "instrument": "spends done on the FIRST Private Credit Card only",
-    "issuer": "Copyright© 2026 IDFC FIRST Bank Ltd.",
+    "issuer": "IDFC FIRST Bank Ltd.",
     "kind": "Get ₹750 off on Movies, non-movies & food combos twice in a month",
     "monthly_limit": "Get ₹750 off on Movies, non-movies & food combos twice in a month",
     "platform": "Discounts on movie and events bookings on BookMyShow up to ₹1,500 every month",
@@ -2296,7 +2283,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:03:18.836474+00:00",
+   "checked_at": "2026-12-31T22:19:44.109804+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2343,6 +2330,65 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹100",
+   "card_variants": [
+    "SWYP"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:33:57.784139+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "IDFCCCFM",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Book in the District app",
+    "A purchase or a cash withdrawal counts. The month before you book counts, so a brand-new card may have to wait"
+   ],
+   "how_often": "Once a month",
+   "id": "idfc-swyp-district-25pct",
+   "issuer": "IDFC FIRST",
+   "kind": "pct",
+   "label": "IDFC FIRST SWYP",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+   "quotes": {
+    "card_variants": "Get your FIRST SWYP Credit Card",
+    "category": "Get your FIRST SWYP Credit Card",
+    "code": "or enter Promocode IDFCCCFM",
+    "display_name": "Get your FIRST SWYP Credit Card",
+    "instrument": "Get your FIRST SWYP Credit Card",
+    "issuer": "IDFC FIRST Bank Ltd.",
+    "kind": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "monthly_limit": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "platform": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+    "value": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "variants_scope": "Get your FIRST SWYP Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.idfcfirst.bank.in/credit-card/swyp-emi-credit-card",
+   "terms_urls": [
+    "https://www.idfcfirst.bank.in/credit-card/swyp-emi-credit-card"
+   ],
+   "url": "https://bookmyfdfs.in/offer/idfc-swyp-district-25pct/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 100,
+    "pct": 25
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Needs a minimum card spend first (see terms)"
+  },
+  {
    "cap_text": "up to ₹250",
    "card_variants": [
     "FIRST Wealth",
@@ -2351,7 +2397,7 @@
    "category": "card",
    "channel": "app",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:03:18.836474+00:00",
+   "checked_at": "2026-12-31T22:19:44.109804+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2398,6 +2444,123 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹100",
+   "card_variants": [
+    "WOW! Black"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:33:33.866027+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "IDFCCCFM",
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Book in the District app",
+    "A purchase or a cash withdrawal counts. The month before you book counts, so a brand-new card may have to wait"
+   ],
+   "how_often": "Once a month",
+   "id": "idfc-wow-black-district-25pct",
+   "issuer": "IDFC FIRST",
+   "kind": "pct",
+   "label": "IDFC FIRST WOW! Black",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "district",
+   "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+   "quotes": {
+    "card_variants": "To be eligible for the IDFC FIRST WOW! Black Credit Card",
+    "category": "To be eligible for the IDFC FIRST WOW! Black Credit Card",
+    "code": "or enter Promocode IDFCCCFM",
+    "display_name": "To be eligible for the IDFC FIRST WOW! Black Credit Card",
+    "instrument": "To be eligible for the IDFC FIRST WOW! Black Credit Card",
+    "issuer": "To be eligible for the IDFC FIRST WOW! Black Credit Card",
+    "kind": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "monthly_limit": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "platform": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "quota_note": "you need to stay spend-active with any transaction in the current calendar month",
+    "value": "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month",
+    "variants_scope": "To be eligible for the IDFC FIRST WOW! Black Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card",
+   "terms_urls": [
+    "https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card"
+   ],
+   "url": "https://bookmyfdfs.in/offer/idfc-wow-black-district-25pct/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "cap": 100,
+    "pct": 25
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Needs a minimum card spend first (see terms)"
+  },
+  {
+   "cap_text": "up to ₹700",
+   "card_variants": [
+    "Celesta"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:35:28.921981+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Tickets go in twos: 1 free for each 1 you pay for",
+    "Pick the IndusInd offer under Offers and apply the card before you pay"
+   ],
+   "how_often": "3 free tickets a month, shared with add-on cards",
+   "id": "indusind-celesta-bms-bogo",
+   "issuer": "IndusInd",
+   "kind": "bogo",
+   "label": "IndusInd Celesta",
+   "min_tickets": null,
+   "monthly_limit": 3,
+   "not_known": null,
+   "platform": "bms",
+   "quota_note": "The number of free tickets available daily are limited and customers can avail this offer on a First Come First Serve basis",
+   "quotes": {
+    "card_variants": "IndusInd Bank Celesta Credit Card",
+    "category": "IndusInd Bank Celesta Credit Card",
+    "display_name": "IndusInd Bank Celesta Credit Card",
+    "instrument": "IndusInd Bank Celesta Credit Card",
+    "issuer": "IndusInd Bank Celesta Credit Card",
+    "kind": "Avail up to 3 free tickets in a month",
+    "monthly_limit": "Avail up to 3 free tickets in a month",
+    "platform": "Celesta BookMyShow Offer",
+    "quota_note": "The number of free tickets available daily are limited and customers can avail this offer on a First Come First Serve basis",
+    "valid_to": "The Offer is Valid till 31st March 2027",
+    "value": "The free ticket price is capped at Rs. 700 for IndusInd Bank",
+    "variants_scope": "IndusInd Bank Celesta Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.indusind.bank.in/in/en/microsites/celesta/celesta-entertainment.html",
+   "terms_urls": [
+    "https://www.indusind.bank.in/in/en/microsites/celesta/celesta-entertainment.html"
+   ],
+   "url": "https://bookmyfdfs.in/offer/indusind-celesta-bms-bogo/",
+   "valid_from": null,
+   "valid_to": "2027-03-31",
+   "value": {
+    "free_cap": 700
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Free tickets run out each day; 3 free tickets a month, shared with add-on cards"
+  },
+  {
    "cap_text": "up to ₹700",
    "card_variants": [
     "Crest"
@@ -2405,7 +2568,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:41:18.669069+00:00",
+   "checked_at": "2026-12-31T22:20:40.760530+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2462,7 +2625,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:38:15.912141+00:00",
+   "checked_at": "2026-12-31T22:18:05.178568+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2522,7 +2685,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:41:40.756260+00:00",
+   "checked_at": "2026-12-31T22:21:02.863335+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2573,6 +2736,64 @@
    "what_you_need": "Free tickets run out each day; up to 3 times a month"
   },
   {
+   "cap_text": "up to ₹750",
+   "card_variants": [
+    "PIONEER Infinite"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:35:51.433622+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [],
+   "how_often": "4 free tickets a quarter, 1 a booking",
+   "id": "indusind-pioneer-infinite-debit-bms-bogo",
+   "issuer": "IndusInd",
+   "kind": "bogo",
+   "label": "IndusInd Pioneer Infinite Debit",
+   "min_tickets": null,
+   "monthly_limit": null,
+   "not_known": "The bank's page has two lines of terms: nothing on fees or how to apply it",
+   "platform": "bms",
+   "quota_note": "get 4 free movie tickets up to Rs. 750 per ticket and 4 free non-movie tickets up to Rs. 1000 per ticket each quarter … One free ticket per transaction per day … On first come first serve basis",
+   "quotes": {
+    "card_variants": "IndusInd Bank PIONEER Infinite Debit Card",
+    "category": "IndusInd Bank PIONEER Infinite Debit Card",
+    "display_name": "IndusInd Bank PIONEER Infinite Debit Card",
+    "instrument": "IndusInd Bank PIONEER Infinite Debit Card",
+    "issuer": "IndusInd Bank PIONEER Infinite Debit Card",
+    "kind": "buy 1 get 1 free offer for tickets booked on BookMyShow.com in India",
+    "platform": "buy 1 get 1 free offer for tickets booked on BookMyShow.com in India",
+    "quota_note": [
+     "get 4 free movie tickets up to Rs. 750 per ticket and 4 free non-movie tickets up to Rs. 1000 per ticket each quarter",
+     "One free ticket per transaction per day",
+     "On first come first serve basis"
+    ],
+    "valid_from": "w.e.f 1 January 2026",
+    "value": "get 4 free movie tickets up to Rs. 750 per ticket and 4 free non-movie tickets up to Rs. 1000 per ticket each quarter",
+    "variants_scope": "IndusInd Bank PIONEER Infinite Debit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.indusind.bank.in/pioneer/personal-banking/cards/pioneer-infinite-debit-card.html",
+   "terms_urls": [
+    "https://www.indusind.bank.in/pioneer/personal-banking/cards/pioneer-infinite-debit-card.html"
+   ],
+   "url": "https://bookmyfdfs.in/offer/indusind-pioneer-infinite-debit-bms-bogo/",
+   "valid_from": "2026-01-01",
+   "valid_to": null,
+   "value": {
+    "free_cap": 750
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Comes with a PIONEER account; first come, first served; 4 free tickets a quarter, 1 a booking"
+  },
+  {
    "cap_text": "up to ₹500",
    "card_variants": [
     "Tiger"
@@ -2580,7 +2801,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:52:09.940215+00:00",
+   "checked_at": "2026-12-31T22:31:24.613043+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2628,6 +2849,364 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "up to ₹150",
+   "card_variants": [
+    "Cashback+"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:32:06.287895+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [
+    "BMS Stream & Food & Beverages"
+   ],
+   "good_to_know": [
+    "The discount is on the ticket price, not on fees",
+    "Tickets booked with it can't be cancelled"
+   ],
+   "how_often": "Once a month",
+   "id": "kotak-cashbackplus-bms-20pct",
+   "issuer": "Kotak",
+   "kind": "pct",
+   "label": "Kotak Cashback+",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "bms",
+   "quota_note": "on minimum transaction of Rs. 299",
+   "quotes": {
+    "card_variants": "holding Kotak Cashback+ Credit Card issued by",
+    "category": "holding Kotak Cashback+ Credit Card issued by",
+    "display_name": "holding Kotak Cashback+ Credit Card issued by",
+    "excludes": "excluding BMS Stream & Food & Beverages on BookMyShow",
+    "instrument": "holding Kotak Cashback+ Credit Card issued by",
+    "issuer": "holding Kotak Cashback+ Credit Card issued by",
+    "kind": "20% instant discount upto Rs. 150 only on BookMyShow",
+    "monthly_limit": "The cardholder can avail the Offer once per month per card",
+    "platform": "20% instant discount upto Rs. 150 only on BookMyShow",
+    "quota_note": "on minimum transaction of Rs. 299",
+    "valid_to": "This offer is valid till 31st March 2027",
+    "value": "20% instant discount upto Rs. 150 only on BookMyShow",
+    "variants_scope": "holding Kotak Cashback+ Credit Card issued by"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://images.kotak.bank.in/bank/mailers/2026/files/BMS%20T&C.pdf",
+   "terms_urls": [
+    "https://images.kotak.bank.in/bank/mailers/2026/files/BMS%20T&C.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/kotak-cashbackplus-bms-20pct/",
+   "valid_from": null,
+   "valid_to": "2027-03-31",
+   "value": {
+    "cap": 150,
+    "pct": 20
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Book for ₹299 or more; once a month"
+  },
+  {
+   "cap_text": "up to ₹250",
+   "card_variants": [
+    "Cashback+"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:32:37.195951+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "At checkout pick Bank Offers, then “Enjoy BOGO with Select Kotak Credit Cards”",
+    "Not at a few cinemas the terms call “Management Prop”. They don't say which"
+   ],
+   "how_often": "Once a month",
+   "id": "kotak-cashbackplus-pvrinox-bogo",
+   "issuer": "Kotak",
+   "kind": "bogo",
+   "label": "Kotak Cashback+",
+   "min_tickets": 2,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "chain:PVR INOX",
+   "quota_note": "Offer is valid only on bookings made digitally",
+   "quotes": {
+    "card_variants": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "category": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "display_name": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "instrument": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "issuer": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "kind": "PVR INOX Buy 1, Get 1 Offer",
+    "min_tickets": "A minimum of 2 movie tickets must be booked in a single transaction to qualify for the offer.",
+    "monthly_limit": "This offer can be used once per month on the Kotak Cashback+ Credit Card",
+    "platform": "PVR INOX Buy 1, Get 1 Offer",
+    "quota_note": "Offer is valid only on bookings made digitally",
+    "valid_to": "Offer valid till 31st March 2027",
+    "value": "Maximum discount per card per month is capped at ₹250",
+    "variants_scope": "This offer can be used once per month on the Kotak Cashback+ Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card/exclusive-offers.html",
+   "terms_urls": [
+    "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card/exclusive-offers.html"
+   ],
+   "url": "https://bookmyfdfs.in/offer/kotak-cashbackplus-pvrinox-bogo/",
+   "valid_from": null,
+   "valid_to": "2027-03-31",
+   "value": {
+    "free_cap": 250
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Book on the PVR INOX site or app; once a month"
+  },
+  {
+   "cap_text": "up to ₹5000",
+   "card_variants": [
+    "Solitaire"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:31:45.137455+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": "KOTAKSOLITAIRE",
+   "day_basis": null,
+   "days": [
+    "any"
+   ],
+   "excludes": [],
+   "good_to_know": [
+    "Add-on cards get their own two uses",
+    "No discount on the convenience fee"
+   ],
+   "how_often": "Twice a month, shared with dining and shopping on District",
+   "id": "kotak-solitaire-district-20pct",
+   "issuer": "Kotak",
+   "kind": "pct",
+   "label": "Kotak Solitaire",
+   "min_tickets": null,
+   "monthly_limit": 2,
+   "not_known": "Kotak's steps only show paying at a restaurant, so check that the discount shows before you pay",
+   "platform": "district",
+   "quota_note": "Offer is not applicable on Music Concerts at District app",
+   "quotes": {
+    "card_variants": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "category": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "code": "KOTAKSOLITAIRE",
+    "days": "Valid all days from 1st April 2026 to 31st March 2027",
+    "display_name": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "instrument": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "issuer": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "kind": "Get 20% instant discount upto INR 5000",
+    "monthly_limit": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card",
+    "platform": "The offer is valid across all District categories, including Zomato Dining, District Dining, Nightlife, Movies",
+    "quota_note": "Offer is not applicable on Music Concerts at District app",
+    "valid_from": "Valid all days from 1st April 2026 to 31st March 2027",
+    "valid_to": "Valid all days from 1st April 2026 to 31st March 2027",
+    "value": "Get 20% instant discount upto INR 5000",
+    "variants_scope": "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://images.kotak.bank.in/bank/mailers/2026/files/SolitaireDistrictTnC.pdf",
+   "terms_urls": [
+    "https://images.kotak.bank.in/bank/mailers/2026/files/SolitaireDistrictTnC.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/kotak-solitaire-district-20pct/",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "value": {
+    "cap": 5000,
+    "pct": 20
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Invite-only card; twice a month, shared with dining and shopping on District"
+  },
+  {
+   "cap_text": "up to ₹300",
+   "card_variants": [
+    "Infinity Metal"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:32:57.602213+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "Kotak calls the offer introductory and can withdraw it"
+   ],
+   "how_often": "Once a month",
+   "id": "kotak811-infinity-metal-debit-bms-bogo",
+   "issuer": "Kotak",
+   "kind": "bogo",
+   "label": "Kotak 811 Infinity Metal Debit",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "bms",
+   "quota_note": "It is applicable on a minimum transaction value of ₹400 on Book My Show",
+   "quotes": {
+    "card_variants": "Infinity Metal Debit Card - Terms and Conditions",
+    "category": "Infinity Metal Debit Card - Terms and Conditions",
+    "display_name": "Infinity Metal Debit Card - Terms and Conditions",
+    "instrument": "Infinity Metal Debit Card - Terms and Conditions",
+    "issuer": "https://www.kotak.com/en/personal-banking/cards/debit-cards/",
+    "kind": "Entertainment Benefit: BookMyShow BoGo",
+    "monthly_limit": "can be used once a month",
+    "platform": "Entertainment Benefit: BookMyShow BoGo",
+    "quota_note": "It is applicable on a minimum transaction value of ₹400 on Book My Show",
+    "value": "Buy 1 & Get 1 free movie ticket upto ₹300",
+    "variants_scope": "Infinity Metal Debit Card - Terms and Conditions"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://images.kotak.bank.in/bank/mailers/2026/files/811_MetalDC_TnC_Apr_26.pdf",
+   "terms_urls": [
+    "https://images.kotak.bank.in/bank/mailers/2026/files/811_MetalDC_TnC_Apr_26.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/kotak811-infinity-metal-debit-bms-bogo/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "free_cap": 300
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Book for ₹400 or more; once a month"
+  },
+  {
+   "cap_text": "up to ₹500",
+   "card_variants": [
+    "LUXURA"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:40:05.429530+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "On BookMyShow pick “RuPay EKAA Credit Card Offer”, not a PNB offer"
+   ],
+   "how_often": "Once a month",
+   "id": "pnb-luxura-rupay-bms-bogo",
+   "issuer": "PNB",
+   "kind": "bogo",
+   "label": "PNB LUXURA RuPay",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": null,
+   "platform": "bms",
+   "quota_note": "from blocked no. of seats",
+   "quotes": {
+    "card_variants": [
+     "LUXURA",
+     "PNB Metal Credit Card"
+    ],
+    "category": "PNB Metal Credit Card",
+    "display_name": "PNB Metal Credit Card",
+    "instrument": "PNB Metal Credit Card",
+    "issuer": "PNB Metal Credit Card",
+    "kind": "Buy 1 get 1 ticket up to INR 500 once a month",
+    "monthly_limit": "Buy 1 get 1 ticket up to INR 500 once a month",
+    "network": "on RuPay",
+    "platform": "Bookmyshow - from blocked no. of seats",
+    "quota_note": "from blocked no. of seats",
+    "value": "Buy 1 get 1 ticket up to INR 500 once a month",
+    "variants_scope": "PNB Metal Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://creditcard.pnb.bank.in/types16.html",
+   "terms_urls": [
+    "https://creditcard.pnb.bank.in/types16.html"
+   ],
+   "url": "https://bookmyfdfs.in/offer/pnb-luxura-rupay-bms-bogo/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "free_cap": 500
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Only some seats are set aside; once a month"
+  },
+  {
+   "cap_text": "up to ₹200",
+   "card_variants": [
+    "LUXURA"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:41:08.051495+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [],
+   "how_often": "Once a month",
+   "id": "pnb-luxura-visa-bms-bogo",
+   "issuer": "PNB",
+   "kind": "bogo",
+   "label": "PNB LUXURA Visa",
+   "min_tickets": null,
+   "monthly_limit": 1,
+   "not_known": "PNB sends you to Visa's site for the full terms, which we haven't read",
+   "platform": "bms",
+   "quota_note": null,
+   "quotes": {
+    "card_variants": [
+     "LUXURA",
+     "PNB Metal Credit Card"
+    ],
+    "category": "PNB Metal Credit Card",
+    "display_name": "PNB Metal Credit Card",
+    "instrument": "PNB Metal Credit Card",
+    "issuer": "PNB Metal Credit Card",
+    "kind": "Buy 1 get 1 ticket up to INR 200 once a month",
+    "monthly_limit": "Buy 1 get 1 ticket up to INR 200 once a month",
+    "network": "on Visa",
+    "platform": "BookMyShow",
+    "value": "Buy 1 get 1 ticket up to INR 200 once a month",
+    "variants_scope": "PNB Metal Credit Card"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://creditcard.pnb.bank.in/types17.html",
+   "terms_urls": [
+    "https://creditcard.pnb.bank.in/types17.html"
+   ],
+   "url": "https://bookmyfdfs.in/offer/pnb-luxura-visa-bms-bogo/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "free_cap": 200
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Once a month"
+  },
+  {
    "cap_text": "up to ₹100",
    "card_variants": [
     "Platinum Choice",
@@ -2640,7 +3219,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2705,7 +3284,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2768,7 +3347,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2833,7 +3412,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2898,7 +3477,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -2961,7 +3540,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3023,7 +3602,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3084,7 +3663,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3142,7 +3721,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:17:30.305095+00:00",
+   "checked_at": "2026-12-31T22:34:56.232549+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3202,7 +3781,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:17:52.149195+00:00",
+   "checked_at": "2026-12-31T22:35:16.393317+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3258,7 +3837,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3317,7 +3896,7 @@
    "category": "card",
    "channel": "both",
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:04:32.655431+00:00",
+   "checked_at": "2026-12-31T22:21:24.684971+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3375,7 +3954,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-29T21:50:06.966953+00:00",
+   "checked_at": "2026-12-31T22:29:33.796826+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3427,6 +4006,74 @@
    "variants_scope": "listed"
   },
   {
+   "cap_text": "cap: see terms",
+   "card_variants": [
+    "PSB SBI Card ELITE"
+   ],
+   "category": "card",
+   "channel": null,
+   "check_method": "automated",
+   "checked_at": "2026-12-31T22:37:34.850562+00:00",
+   "checked_by": "FDFS Offer Intelligence",
+   "cities": [],
+   "code": null,
+   "day_basis": null,
+   "days": [],
+   "excludes": [],
+   "good_to_know": [
+    "You get ₹500 or the price of 2 tickets off, whichever is less",
+    "Main cards only, not add-on cards",
+    "The convenience fee is still charged"
+   ],
+   "how_often": "2 tickets a month",
+   "id": "sbicard-psb-elite-bms-2free",
+   "issuer": "SBI Card",
+   "kind": "complimentary",
+   "label": "SBI Card PSB ELITE",
+   "min_tickets": 2,
+   "monthly_limit": 2,
+   "not_known": "SBI Card's terms name the website only. They don't say what happens in the app",
+   "platform": "bms",
+   "quota_note": "reduced by Rs.500 or the cost of 2 tickets … is valid on Primary Cards only … can be redeemed ONLY on www.bookmyshow.com website … The Customer is required to pay the Convenience Fee as levied on the booking",
+   "quotes": {
+    "card_variants": "What is PSB SBI Card ELITE Contactless Credit Card?",
+    "category": "Primary Cards only",
+    "display_name": "What is PSB SBI Card ELITE Contactless Credit Card?",
+    "instrument": "What is PSB SBI Card ELITE Contactless Credit Card?",
+    "issuer": "What is PSB SBI Card ELITE Contactless Credit Card?",
+    "kind": "Process for availing the Free Movie Tickets",
+    "min_tickets": "Customer to select/ book two (2) or more tickets/seats basis availability",
+    "monthly_limit": "shall be applicable for Maximum of two (2) tickets booked in a month",
+    "platform": "can be redeemed ONLY on www.bookmyshow.com website",
+    "quota_note": [
+     "reduced by Rs.500 or the cost of 2 tickets",
+     "is valid on Primary Cards only",
+     "can be redeemed ONLY on www.bookmyshow.com website",
+     "The Customer is required to pay the Convenience Fee as levied on the booking"
+    ],
+    "value": [
+     "The total amount payable for the tickets would be reduced by Rs.500 or the cost of 2 tickets",
+     "shall be applicable for Maximum of two (2) tickets booked in a month"
+    ],
+    "variants_scope": "Primary Cards only"
+   },
+   "requires_purchase": null,
+   "show_days": [],
+   "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/banking-tnc/psb-elite-tnc.pdf",
+   "terms_urls": [
+    "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/banking-tnc/psb-elite-tnc.pdf"
+   ],
+   "url": "https://bookmyfdfs.in/offer/sbicard-psb-elite-bms-2free/",
+   "valid_from": null,
+   "valid_to": null,
+   "value": {
+    "free_tickets": 2,
+    "period": "month"
+   },
+   "variants_scope": "listed",
+   "what_you_need": "Book on the BookMyShow website; 2 tickets a month"
+  },
+  {
    "cap_text": "up to ₹1000",
    "card_variants": [
     "Beyond"
@@ -3434,7 +4081,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:22:45.262129+00:00",
+   "checked_at": "2026-12-31T22:42:45.587705+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": "SCBPROMOOFFER",
@@ -3491,7 +4138,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:23:06.392669+00:00",
+   "checked_at": "2026-12-31T22:43:06.135604+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,
@@ -3554,7 +4201,7 @@
    "category": "card",
    "channel": null,
    "check_method": "automated",
-   "checked_at": "2026-12-31T00:23:26.823726+00:00",
+   "checked_at": "2026-12-31T22:43:26.384161+00:00",
    "checked_by": "FDFS Offer Intelligence",
    "cities": [],
    "code": null,

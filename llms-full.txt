@@ -1,6 +1,6 @@
 # FDFS: movie and live event ticket offers in India, checked against the issuer's terms
 
-> 64 offers, generated 31 Dec 2026, 05:53 IST. Each was read on the issuer's own terms page; the quotes below are the issuer's words. Licence CC BY 4.0: credit "FDFS (bookmyfdfs.in)" and link the offer's page. Quoted terms remain their owners'.
+> 75 offers, generated 1 Jan 2027, 04:13 IST. Each was read on the issuer's own terms page; the quotes below are the issuer's words. Licence CC BY 4.0: credit "FDFS (bookmyfdfs.in)" and link the offer's page. Quoted terms remain their owners'.
 
 ## AU Ivy Debit on BookMyShow: 2nd ticket free
 
@@ -23,7 +23,7 @@
 - Dates: No end date stated in the terms
 - Code: AULAKSHYA250
 - Terms: https://www.au.bank.in/pdf/District-by-Zomato-AU-Laksya-Credit-Card.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "AU Laksya Credit Card: Movie : District by Zomato Benefit Terms and Conditions"
 - Quote: "The offers cannot be redeemed for cash or clubbed with any other offer or promotion"
 - Quote: "AU Small Finance Bank standard terms and conditions apply"
@@ -34,7 +34,7 @@
 - Page: https://bookmyfdfs.in/offer/au-royale-debit-bms-bogo/
 - Benefit: 2nd ticket free, up to ₹250
 - Key condition: Buy 2+ tickets in one booking; twice a month
-- Dates: Until 31 Dec 2026
+- Dates: Until 31 Mar 2027
 - Terms: https://www.au.bank.in/personal-banking/debit-cards/royale-debit-card
 - Checked: 31 Dec 2026, 05:44 IST
 - Quote: "The AU Royale Debit Card offers a mere 2.5% markup on international purchases"
@@ -48,7 +48,7 @@
 - Key condition: Needs ₹10,000 card spend in the previous 3 calendar months
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/cards/debit-card/burgundy-debit-card
-- Checked: 31 Dec 2026, 05:37 IST
+- Checked: 1 Jan 2027, 03:54 IST
 - Quote: "With Axis Bank’s Burgundy Debit Card, you can enjoy higher withdrawal and purchase limits"
 - Quote: "Complimentary movie tickets (buy one, get one free) through bookings on BookMyShow.com and BookMyShow mobile app"
 - Quote: "Complimentary 4 movie (capped at ₹500 per ticket) and 4 non-movie (capped at ₹1,000 per ticket) tickets per month through bookings on bookmyshow.com and BookMyShow mobile app"
@@ -61,7 +61,7 @@
 - Key condition: Up to 5 times a month
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/docs/default-source/burgundyprivate/cr_le5_bookmyshow_tnc.pdf
-- Checked: 31 Dec 2026, 05:43 IST
+- Checked: 1 Jan 2027, 04:00 IST
 - Quote: "BookMyShow offer on Axis Bank Burgundy Private Credit Card"
 - Quote: "On purchase of one movie/non - movie ticket on BookMyShow App and website, customer can avail upto Rs.500 off on the second ticket (movie bookings)"
 - Quote: "This benefit can be availed for a maximum of 5 times each for movie and non - movie tickets in a month per Axis Bank Burgundy Private Credit Card"
@@ -74,7 +74,7 @@
 - Key condition: Needs ₹10,000 card spend in the previous 3 calendar months
 - Dates: No end date stated in the terms
 - Terms: https://campaign.axis.bank.in/generic/terms-and-conditions-for-revision-of-axis-bank-burgundy-private-debit-card.pdf
-- Checked: 31 Dec 2026, 05:42 IST
+- Checked: 1 Jan 2027, 04:00 IST
 - Quote: "For more details on the BookMyShow offer on your Burgundy Private Debit Card"
 - Quote: "In case of a newly issued Debit Card, the minimum spend criteria is waived for the month of issuance followed by the next 3 calendar months"
 - Quote: "For more details about the insurance program on your Axis Bank Burgundy Private Debit Card"
@@ -87,11 +87,24 @@
 - Key condition: Needs ₹25,000 card spend in the previous 3 calendar months
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/docs/default-source/default-document-library/indianoil-axis-bank-offer-t-c.pdf
-- Checked: 31 Dec 2026, 05:43 IST
+- Checked: 1 Jan 2027, 04:00 IST
 - Quote: "IndianOil Axis Bank Credit Card BookMyShow Offer Terms and Conditions"
 - Quote: "Offer: 10% off on every purchase of movie ticket on BookMyShow with maximum monthly benefit up to ₹100"
 - Quote: "Benefit is applicable upon achieving ₹ 25,000 spends in the preceding 3 calendar months"
 - Quote: "Each customer ca n get a maximum discount of Rs. 100 per month"
+
+## Axis IndiGo Premium on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/axis-indigo-premium-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹250 a month
+- Key condition: Needs ₹25,000 card spend in the previous 3 months
+- Dates: No end date stated in the terms
+- Terms: https://www.axis.bank.in/docs/default-source/default-document-library/final_indigo-premium_customer-tnc.pdf
+- Checked: 1 Jan 2027, 04:06 IST
+- Quote: "IndiGo Axis Bank Premium Credit Card"
+- Quote: "Eligible Axis Bank credit cardholders will get BOGO discount per transaction on the tickets purchased through"
+- Quote: "you need to spend INR 25,000 in the previous 3 months"
+- Quote: "Each customer can get a maximum discount of Rs. 250 per month"
 
 ## Axis MY ZONE on District: 2nd ticket free
 
@@ -101,7 +114,7 @@
 - Dates: No end date stated in the terms
 - Code: AXIS200
 - Terms: https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card
-- Checked: 31 Dec 2026, 05:32 IST
+- Checked: 1 Jan 2027, 03:48 IST
 - Quote: "Enjoy a 100% discount on your second movie ticket at District when using your MY ZONE Credit Card. Get up to ₹200 off per month"
 - Quote: "Remember to apply the coupon code AXIS200 to receive this discount"
 - Quote: "In the case of a newly issued card, the minimum spends criteria is waived for the month of card issuance as well as the following 3 calendar months"
@@ -114,7 +127,7 @@
 - Key condition: Needs ₹25,000 card spend in the previous 3 months
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-neo-power-of-10.pdf
-- Checked: 31 Dec 2026, 05:35 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Offers Related to Axis Bank NEO Credit Card"
 - Quote: "Eligible Axis Bank Neo Credit cardholders will get a 10% discount per transaction on the tickets purchased through www.bookmyshow.com or on the BookMy S how mobile app"
 - Quote: "In the case of a newly issued card, the minimum spends criteria is waived for the month of card issuance as well as the following 3 calendar months"
@@ -127,7 +140,7 @@
 - Key condition: Twice a month
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf
-- Checked: 31 Dec 2026, 05:42 IST
+- Checked: 1 Jan 2027, 03:59 IST
 - Quote: "The benefit is applicable only on Axis Bank Olympus primary credit cards"
 - Quote: "On every movie ticket bought on BookMyShow website/Mobile App, customer will get up to Rs.650 off and on every non - movie ticket up to Rs. 1000 off on the second ticket"
 - Quote: "Terms and Conditions for Axis Bank Olympus Credit Card"
@@ -140,7 +153,7 @@
 - Key condition: Needs ₹10,000 card spend in the previous 3 calendar months
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/cards/debit-card/priority-debit-card
-- Checked: 31 Dec 2026, 05:43 IST
+- Checked: 1 Jan 2027, 04:01 IST
 - Quote: "The benefits of Axis Bank’s Priority Debit Card include discounts on movies"
 - Quote: "Enjoy a 25% discount on movie tickets booked through BookMyShow (website or mobile app). Maximum discount is up to ₹350 per month"
 - Quote: "In case of a newly issued Debit Card, the minimum spend criteria is waived for the month of issuance followed by the next 3 calendar months"
@@ -154,7 +167,7 @@
 - Dates: No end date stated in the terms
 - Code: AXISPRIVILEGE
 - Terms: https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits
-- Checked: 31 Dec 2026, 05:37 IST
+- Checked: 1 Jan 2027, 03:54 IST
 - Quote: "Enjoy 100% discount on your second movie ticket booked via District app using your Axis Bank Privilege Credit Card. Get up to Rs. 250 off, valid once a month."
 - Quote: "Apply the code AXISPRIVILEGE to get this discount"
 - Quote: "In the case of a newly issued card, the minimum spends criteria is waived for the month of card issuance as well as the following 3 calendar months"
@@ -167,7 +180,7 @@
 - Key condition: Up to 5 times a month
 - Dates: No end date stated in the terms
 - Terms: https://www.axis.bank.in/docs/default-source/reserve-credit-card/rc_bookmyshow_reserve.pdf
-- Checked: 31 Dec 2026, 05:36 IST
+- Checked: 1 Jan 2027, 03:53 IST
 - Quote: "Terms and Conditions for BookMyShow offer on Axis Bank RESERVE Credit Card"
 - Quote: "On purchase of one movie/non - movie ticket on BookMyShow App and website, customer can avail upto Rs.500 off on the second ticket (movie bookings)"
 - Quote: "This benefit can be availed for a maximum of 5 times in a month per Axis Bank Reserve Credit Card"
@@ -181,37 +194,38 @@
 - Dates: No end date stated in the terms
 - Code: AXISSELECT
 - Terms: https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card
-- Checked: 31 Dec 2026, 05:31 IST
+- Checked: 1 Jan 2027, 03:48 IST
 - Quote: "Enjoy 100% discount on your second movie ticket booked via District app using your Select credit card. Get up to ₹250 off, twice per month"
 - Quote: "Apply the code AXISSELECT to get this discount"
 - Quote: "For newly issued cards, the minimum spend criteria shall be waived for the month of card issuance and the subsequent 3 calendar months"
 - Quote: "The Axis Bank SELECT Credit Card fees"
 
-## Bandhan Elite Debit on BookMyShow: 2nd ticket free
+## BOBCARD Eterna on District: 2nd ticket free
 
-- Page: https://bookmyfdfs.in/offer/bandhan-elite-debit-bms-bogo/
-- Benefit: 2nd ticket free, up to ₹500
-- Key condition: Twice a month
-- Dates: Until 31 Mar 2027
-- Terms: https://bandhan.bank.in/sites/default/files/2026-07/Terms-and-Conditions-for-Bandhan-Bank-Elite-Debit-Card-Offer-on-BookMyShow.pdf
-- Checked: 31 Dec 2026, 05:33 IST
-- Quote: "Buy 1 movie ticket and get 1 Free movie ticket up to INR 500 with Bandhan Bank Elite Debit Card"
-- Quote: "The offer can be availed for booking of movie tickets on BookMyShow app/web"
-- Quote: "Offer valid on all days of the week"
-- Quote: "Offer is valid on Movies, Excluding Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B"
+- Page: https://bookmyfdfs.in/offer/bobcard-eterna-district-bogo/
+- Benefit: 2nd ticket free, up to ₹250 a month
+- Key condition: Book 2 tickets in the District app; once a month
+- Dates: No end date stated in the terms
+- Code: BOBMOVIES
+- Terms: https://www.bobcard.co.in/credit-card-types/eterna
+- Checked: 1 Jan 2027, 04:08 IST
+- Quote: "What are the features and benefits of the ETERNA credit card by BOBCARD?"
+- Quote: "BOBCARD ETERNA: Credit Card for Premium Lifestyle"
+- Quote: "via a Buy One Get One Offer on movie tickets"
+- Quote: "Minimum of 2 movie tickets to be booked per transaction"
 
-## Bandhan Mastercard Platinum Plus Debit on BookMyShow: 2nd ticket free
+## BOBCARD HPCL Energie on District: 25% off
 
-- Page: https://bookmyfdfs.in/offer/bandhan-mastercard-platinum-plus-debit-bms-bogo/
-- Benefit: 2nd ticket free, up to ₹350
-- Key condition: Once a month
-- Dates: Until 31 Mar 2027
-- Terms: https://bandhan.bank.in/sites/default/files/2026-03/Terms-and-Conditions-for-Bandhan-Bank-Mastercard-Platinum-Plus-Debit-Card-Offer-on-Book-My-Show.pdf
-- Checked: 31 Dec 2026, 05:34 IST
-- Quote: "Buy 1 movie ticket and get 1 Free movie ticket up to INR 350 with Bandhan Bank Mastercard Platinum Plus Debit Card"
-- Quote: "The offer can be availed for booking of movie tickets on BookMyShow app/web"
-- Quote: "Offer valid on all days of the week"
-- Quote: "Offer is valid on Movies, Excluding Events, Concerts, Plays, Sports and Activities, BMS Stream and F&B"
+- Page: https://bookmyfdfs.in/offer/bobcard-hpcl-energie-district-25pct/
+- Benefit: 25% off, up to ₹100
+- Key condition: Book 2 tickets in the District app; twice a month
+- Dates: No end date stated in the terms
+- Code: BOB100
+- Terms: https://www.bobcard.co.in/credit-card-types/fuel-credit-card-hpcl-energie
+- Checked: 1 Jan 2027, 04:08 IST
+- Quote: "What are the features and benefits of the HPCL ENERGIE Credit Card by BOBCARD?"
+- Quote: "on the purchase of minimum 2 tickets"
+- Quote: "can be availed up to two times per month on district per primary cardholder"
 
 ## Bank of Baroda EaseMyTrip Debit on BookMyShow: ₹250 off
 
@@ -220,22 +234,9 @@
 - Key condition: Check how to claim it; once a quarter
 - Dates: No end date stated in the terms
 - Terms: https://bankofbaroda.bank.in/digital-products/cards/debit-cards/bank-of-baroda-emt-debit-card
-- Checked: 31 Dec 2026, 05:49 IST
+- Checked: 1 Jan 2027, 04:09 IST
 - Quote: "Bank of Baroda EaseMyTrip Debit Card"
 - Quote: "Flat INR 250 off on the purchase of 2 movie/non-movie tickets once per quarter"
-
-## DBS Vantage on BookMyShow: 50% off
-
-- Page: https://bookmyfdfs.in/offer/dbs-vantage-bms-50pct/
-- Benefit: 50% off, up to ₹500
-- Key condition: Friday, Saturday or Sunday only (none left before it ends); buy 2+ tickets in one booking
-- Dates: Until 31 Dec 2026
-- Terms: https://www.dbs.bank.in/in/credit-cards/bookmyshow-offer-tnc.pdf
-- Checked: 30 Dec 2026, 03:10 IST
-- Quote: "Get 50% Off up to INR 500 with DBS Vantage Credit Card on minimum purchase of 2 ticket bookings using BookMyShow mobile App /website"
-- Quote: "Offer can be availed only on Friday, Saturday and Sunday"
-- Quote: "minimum purchase of 2 ticket bookings"
-- Quote: "Offer is not applicable on BookMyShow (BMS) Stream and food and beverages"
 
 ## HDFC Bank Diners Club Privilege on BookMyShow: 2nd ticket free
 
@@ -244,7 +245,7 @@
 - Key condition: Shows on Friday, Saturday or Sunday only; buy 2+ tickets in one booking
 - Dates: No end date stated in the terms
 - Terms: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-tnc-2026.pdf
-- Checked: 31 Dec 2026, 05:35 IST
+- Checked: 1 Jan 2027, 03:52 IST
 - Quote: "HDFC Bank Diners Club Privilege Credit Card Frequently Asked Questions & Terms and Conditions"
 - Quote: "Offer is applicable for bookings via BookMyShow website and mobile app"
 - Quote: "Offer is valid for shows on Friday/Saturday/Sunday (irrespective of booking day)"
@@ -257,36 +258,23 @@
 - Key condition: Shows on Friday, Saturday or Sunday only; twice a month
 - Dates: No end date stated in the terms
 - Terms: https://www.hdfc.bank.in/credit-cards/harley-davidson-diners-club-credit-card
-- Checked: 31 Dec 2026, 05:48 IST
+- Checked: 1 Jan 2027, 04:08 IST
 - Quote: "Where to apply for the HDFC Bank Harley-Davidson Diners Club Credit Card?"
 - Quote: "Redeem twice monthly on a minimum two-ticket purchase for Friday, Saturday, and Sunday shows."
 - Quote: "Enjoy a Buy 1 Get 1 Free offer on BookMyShow with up to ₹250 off per booking."
 
-## HSBC Premier Mastercard on BookMyShow: 2nd ticket free
+## HDFC Bank PIXEL Times on BookMyShow: 25% off
 
-- Page: https://bookmyfdfs.in/offer/hsbc-premier-bms-bogo/
-- Benefit: 2nd ticket free, up to ₹750
-- Key condition: Twice a month
-- Dates: 1 Jul 2026 to 31 Dec 2026
-- Terms: https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/
-- Checked: 31 Dec 2026, 05:30 IST
-- Quote: "Exclusive Offer on HSBC Premier Credit Card Offer Construct: Buy One Get One Offer on booking movie tickets"
-- Quote: "using their valid HSBC Credit Card issued in India only"
-- Quote: "only on BookMyShow mobile application"
-- Quote: "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer"
-
-## Select HSBC credit cards on BookMyShow: 2nd ticket free
-
-- Page: https://bookmyfdfs.in/offer/hsbc-select-bms-saturday-bogo/
-- Benefit: 2nd ticket free, up to ₹250
-- Key condition: Book on a Saturday (none left before it ends). The show can be any day.
-- Dates: 1 Jul 2026 to 31 Dec 2026
-- Terms: https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/
-- Checked: 31 Dec 2026, 05:30 IST
-- Quote: "using their valid HSBC Credit Card issued in India only"
-- Quote: "only on BookMyShow mobile application"
-- Quote: "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer"
-- Quote: "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer"
+- Page: https://bookmyfdfs.in/offer/hdfc-pixel-times-bms-25pct/
+- Benefit: 25% off, up to ₹350 a transaction
+- Key condition: Daily quota of tickets; twice a month, 2 tickets each time
+- Dates: No end date stated in the terms
+- Terms: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/terms-and-condition-pixel-times-credit-card-updated.pdf
+- Checked: 1 Jan 2027, 04:07 IST
+- Quote: "HDFC Bank PIXEL Times Credit Card users"
+- Quote: "The offer is valid on both the website and app of BookMyShow."
+- Quote: "Flat 25% instant discount up to ₹350/-"
+- Quote: "Offer can be availed twice per calendar month"
 
 ## ICICI Adani One ICICI Bank Platinum on BookMyShow: 25% off
 
@@ -295,7 +283,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card
-- Checked: 31 Dec 2026, 05:40 IST
+- Checked: 1 Jan 2027, 03:57 IST
 - Quote: "you must spend ₹25,000 or more on your Adani One ICICI Bank Platinum Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Credit Card 25% Discount Offer on selected ICICI Bank Credit Cards"
 - Quote: "Get 25% off up to ₹100 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -307,7 +295,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card
-- Checked: 31 Dec 2026, 05:40 IST
+- Checked: 1 Jan 2027, 03:56 IST
 - Quote: "you must spend ₹25,000 or more on your Adani One Signature Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Complimentary tickets offer on selected ICICI Bank Credit Cards"
 - Quote: "Buy One Get One on BookMyShow up to ₹500 off twice a month, on eligible spendings of ₹25,000 or more in the preceding spends quarter"
@@ -319,7 +307,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card
-- Checked: 31 Dec 2026, 05:35 IST
+- Checked: 1 Jan 2027, 03:52 IST
 - Quote: "Coral Credit Card: Maximum benefits"
 - Quote: "The ICICI Bank Coral Credit Card offers"
 - Quote: "Get 25% off up to ₹100 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -331,7 +319,7 @@
 - Key condition: Buy 2+ tickets in one booking
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/debit-card/coral-debit-card
-- Checked: 31 Dec 2026, 05:38 IST
+- Checked: 1 Jan 2027, 03:55 IST
 - Quote: "Coral Debit Card: Maximum Benefits"
 - Quote: "The ICICI Bank Coral Debit Card offers"
 - Quote: "25% off upto ₹125 Get 25% off on a purchase of two tickets through BookMyShow"
@@ -343,7 +331,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card
-- Checked: 31 Dec 2026, 05:41 IST
+- Checked: 1 Jan 2027, 03:58 IST
 - Quote: "you must spend ₹25,000 or more on your Chennai Super Kings ICICI Bank Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Credit Card 25% Discount Offer on selected ICICI Bank Credit Cards"
 - Quote: "Get 25% off up to ₹100 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -355,7 +343,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card
-- Checked: 31 Dec 2026, 05:36 IST
+- Checked: 1 Jan 2027, 03:53 IST
 - Quote: "Emeralde Credit Card: Maximum Benefits"
 - Quote: "ICICI Bank Emeralde Credit Card FAQs"
 - Quote: "Buy One Get One on BookMyShow up to ₹750 off four times a month, on eligible spendings of ₹25,000 or more in the preceding spends quarter"
@@ -367,7 +355,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-emeralde
-- Checked: 31 Dec 2026, 05:39 IST
+- Checked: 1 Jan 2027, 03:56 IST
 - Quote: "you must spend ₹25,000 or more on your Emirates Emeralde Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Complimentary tickets offer on selected ICICI Bank Credit Cards"
 - Quote: "Buy One Get One on BookMyShow up to ₹750 off four times a month, on eligible spendings of ₹25,000 or more in the preceding spends quarter"
@@ -379,7 +367,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-sapphiro
-- Checked: 31 Dec 2026, 05:39 IST
+- Checked: 1 Jan 2027, 03:56 IST
 - Quote: "you must spend ₹25,000 or more on your Emirates Sapphiro Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Complimentary tickets offer on selected ICICI Bank Credit Cards"
 - Quote: "Buy One Get One on BookMyShow up to ₹500 off twice a month, on eligible spendings of ₹25,000 or more in the preceding spends quarter"
@@ -391,7 +379,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/content/icicibank-revamp/in/en/personal-banking/cards/credit-card/expressions-card
-- Checked: 31 Dec 2026, 05:42 IST
+- Checked: 1 Jan 2027, 03:58 IST
 - Quote: "you must spend ₹25,000 or more on your Expressions Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Credit Card 25% Discount Offer on selected ICICI Bank Credit Cards"
 - Quote: "Get 25% off up to ₹100 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -403,7 +391,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver
-- Checked: 31 Dec 2026, 05:41 IST
+- Checked: 1 Jan 2027, 03:58 IST
 - Quote: "you must spend ₹25,000 or more on your ICICI Bank HPCL Super Saver Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Credit Card 25% Discount Offer on selected ICICI Bank Credit Cards"
 - Quote: "Get 25% off up to ₹100 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -415,7 +403,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-credit-card
-- Checked: 31 Dec 2026, 05:40 IST
+- Checked: 1 Jan 2027, 03:57 IST
 - Quote: "you must spend ₹25,000 or more on your MakeMyTrip ICICI Bank Credit Card within the preceding"
 - Quote: "Choose ICICI Bank Credit Card 25% Discount Offer on selected ICICI Bank Credit Cards"
 - Quote: "Get 25% off up to ₹150 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -427,7 +415,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card
-- Checked: 31 Dec 2026, 05:35 IST
+- Checked: 1 Jan 2027, 03:52 IST
 - Quote: "Rubyx Credit Card: Maximum Benefits"
 - Quote: "The ICICI Bank Rubyx Credit Card is"
 - Quote: "Get 25% off up to ₹150 on movie tickets on BookMyShow twice a month, on eligible spends of ₹25,000 or more in the preceding spends quarter"
@@ -439,7 +427,7 @@
 - Key condition: Buy 2+ tickets in one booking
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/debit-card/rubyx-debit-card
-- Checked: 31 Dec 2026, 05:39 IST
+- Checked: 1 Jan 2027, 03:55 IST
 - Quote: "Rubyx Debit Card: Maximum Benefits"
 - Quote: "Zero Fuel surcharge on transactions done on ICICI Bank swipe machines"
 - Quote: "25% off upto ₹200 Get 25% off on a purchase of two tickets through BookMyShow"
@@ -451,7 +439,7 @@
 - Key condition: Needs ₹25,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card
-- Checked: 31 Dec 2026, 05:36 IST
+- Checked: 1 Jan 2027, 03:53 IST
 - Quote: "Sapphiro Credit Card: Maximum Benefits"
 - Quote: "The ICICI Bank Sapphiro Credit Card is"
 - Quote: "Buy One Get One on BookMyShow up to ₹500 off twice a month, on eligible spendings of ₹25,000 or more in the preceding spends quarter"
@@ -463,7 +451,7 @@
 - Key condition: Buy 2+ tickets in one booking
 - Dates: No end date stated in the terms
 - Terms: https://www.icici.bank.in/personal-banking/cards/debit-card/sapphiro
-- Checked: 31 Dec 2026, 05:38 IST
+- Checked: 1 Jan 2027, 03:55 IST
 - Quote: "ICICI Bank Sapphiro Debit Card: Maximum Benefits"
 - Quote: "The ICICI Bank Sapphiro Debit Card is"
 - Quote: "25% off upto ₹250 Get 25% off on a purchase of two tickets through BookMyShow"
@@ -475,7 +463,7 @@
 - Key condition: Needs ₹20,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva
-- Checked: 31 Dec 2026, 05:37 IST
+- Checked: 1 Jan 2027, 03:54 IST
 - Quote: "Using the Ashva Credit Card, you get a buy-one-get-one movie offer with up to ₹400 off on the second ticket, twice a month"
 - Quote: "The benefit can be availed via District App by Zomato."
 - Quote: "IDFC FIRST Bank’s Ashva Credit Card"
@@ -488,11 +476,25 @@
 - Key condition: Needs ₹20,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.idfcfirst.bank.in/credit-card/benefits/entertainment
-- Checked: 31 Dec 2026, 05:33 IST
+- Checked: 1 Jan 2027, 03:49 IST
 - Quote: "Buy-One-Get-One offer on movie tickets up to ₹100 on District via Zomato mobile app (valid twice per month) on the FIRST Millennia Credit Card and FIRST Classic Credit Card"
 - Quote: "BOGO and card-specific entertainment offers cannot be combined with other platform-specific promotional codes or bank offers"
 - Quote: "IDFC FIRST Bank Credit Cards offer a variety of entertainment privileges, primarily focused on movie ticket savings through Buy-One-Get-One (BOGO) offers and exclusive discounts via the District app Zomato"
 - Quote: "To avail Buy-One-Get-One movie offer, Spend ₹20,000 in the current calendar month to avail the benefit in the next month"
+
+## IDFC FIRST EA₹N on District: 25% off
+
+- Page: https://bookmyfdfs.in/offer/idfc-earn-district-25pct/
+- Benefit: 25% off, up to ₹100
+- Key condition: Needs a minimum card spend first (see terms)
+- Dates: No end date stated in the terms
+- Code: IDFCCCFM
+- Terms: https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card
+- Checked: 1 Jan 2027, 04:04 IST
+- Quote: "Your FIRST EA₹N Credit Card is ready"
+- Quote: "25% off up to ₹100 every month on movie ticket bookings made through District by Zomato"
+- Quote: "25% off up to ₹100 on movie tickets, valid once a month"
+- Quote: "you need to stay spend-active with any transaction in the current calendar month"
 
 ## IDFC FIRST Mayura on District: 2nd ticket free
 
@@ -501,11 +503,25 @@
 - Key condition: Needs ₹20,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.idfcfirst.bank.in/credit-card/metal-credit-card/mayura
-- Checked: 31 Dec 2026, 05:38 IST
+- Checked: 1 Jan 2027, 03:55 IST
 - Quote: "Using the Mayura Credit Card, you get a buy-one-get-one movie offer with up to ₹500 off on the second ticket, twice a month"
 - Quote: "The benefit can be availed via District App by Zomato."
 - Quote: "IDFC FIRST Bank’s Mayura Credit Card"
 - Quote: "Avail a buy one get one free offer on Movie Tickets with up to ₹500 off on the second ticket, twice in a calendar month."
+
+## IDFC FIRST Power+ on District: 25% off
+
+- Page: https://bookmyfdfs.in/offer/idfc-power-plus-district-25pct/
+- Benefit: 25% off, up to ₹100
+- Key condition: Use the card once the month before; once a month
+- Dates: No end date stated in the terms
+- Code: IDFCCCFM
+- Terms: https://www.idfcfirst.bank.in/content/dam/IDFCFirstBank/credit-cards/FIRSTPower/FIRST-Power-Plus-Privileges.pdf
+- Checked: 1 Jan 2027, 04:04 IST
+- Quote: "Use Promo code IDFCCCFM to book movie tickets using an IDFC FIRST Power+ Credit Card"
+- Quote: "25% discount on movie tickets up to ₹100 on District by Zomato mobile App"
+- Quote: "Offer will only be valid once per user per card for every calendar month"
+- Quote: "This Promo Code is only Applicable on District App"
 
 ## IDFC FIRST Private on BookMyShow: ₹750 off
 
@@ -514,11 +530,11 @@
 - Key condition: Invite-only card; twice a month
 - Dates: Until 31 Mar 2027
 - Terms: https://www.idfcfirst.bank.in/credit-card/FIRSTPrivateCreditCard
-- Checked: 31 Dec 2026, 05:45 IST
+- Checked: 1 Jan 2027, 04:03 IST
 - Quote: "spends done on the FIRST Private Credit Card only"
-- Quote: "Copyright© 2026 IDFC FIRST Bank Ltd."
 - Quote: "Get ₹750 off on Movies, non-movies & food combos twice in a month"
 - Quote: "Discounts on movie and events bookings on BookMyShow up to ₹1,500 every month"
+- Quote: "Offer is valid till 31st March, 2027"
 
 ## IDFC FIRST Select on District: 2nd ticket free
 
@@ -527,11 +543,24 @@
 - Key condition: Needs ₹20,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.idfcfirst.bank.in/credit-card/benefits/entertainment
-- Checked: 31 Dec 2026, 05:33 IST
+- Checked: 1 Jan 2027, 03:49 IST
 - Quote: "Enjoy blockbuster experiences using the 'Buy One, Get One' discount, up to ₹125, on the District by Zomato mobile app (valid twice per month) on the FIRST Select Credit Card"
 - Quote: "BOGO and card-specific entertainment offers cannot be combined with other platform-specific promotional codes or bank offers"
 - Quote: "IDFC FIRST Bank Credit Cards offer a variety of entertainment privileges, primarily focused on movie ticket savings through Buy-One-Get-One (BOGO) offers and exclusive discounts via the District app Zomato"
 - Quote: "To avail Buy-One-Get-One movie offer, Spend ₹20,000 in the current calendar month to avail the benefit in the next month"
+
+## IDFC FIRST SWYP on District: 25% off
+
+- Page: https://bookmyfdfs.in/offer/idfc-swyp-district-25pct/
+- Benefit: 25% off, up to ₹100
+- Key condition: Needs a minimum card spend first (see terms)
+- Dates: No end date stated in the terms
+- Code: IDFCCCFM
+- Terms: https://www.idfcfirst.bank.in/credit-card/swyp-emi-credit-card
+- Checked: 1 Jan 2027, 04:03 IST
+- Quote: "Get your FIRST SWYP Credit Card"
+- Quote: "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month"
+- Quote: "you need to stay spend-active with any transaction in the current calendar month"
 
 ## IDFC FIRST Wealth / Diamond Reserve on District: 2nd ticket free
 
@@ -540,11 +569,37 @@
 - Key condition: Needs ₹20,000 card spend first
 - Dates: No end date stated in the terms
 - Terms: https://www.idfcfirst.bank.in/credit-card/benefits/entertainment
-- Checked: 31 Dec 2026, 05:33 IST
+- Checked: 1 Jan 2027, 03:49 IST
 - Quote: "Buy-One-Get-One offer on movie tickets up to ₹250 on the District via Zomato mobile app (valid twice per month) on the FIRST Wealth Credit Card and Diamond Reserve Credit Card"
 - Quote: "BOGO and card-specific entertainment offers cannot be combined with other platform-specific promotional codes or bank offers"
 - Quote: "IDFC FIRST Bank Credit Cards offer a variety of entertainment privileges, primarily focused on movie ticket savings through Buy-One-Get-One (BOGO) offers and exclusive discounts via the District app Zomato"
 - Quote: "To avail Buy-One-Get-One movie offer, Spend ₹20,000 in the current calendar month to avail the benefit in the next month"
+
+## IDFC FIRST WOW! Black on District: 25% off
+
+- Page: https://bookmyfdfs.in/offer/idfc-wow-black-district-25pct/
+- Benefit: 25% off, up to ₹100
+- Key condition: Needs a minimum card spend first (see terms)
+- Dates: No end date stated in the terms
+- Code: IDFCCCFM
+- Terms: https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card
+- Checked: 1 Jan 2027, 04:03 IST
+- Quote: "To be eligible for the IDFC FIRST WOW! Black Credit Card"
+- Quote: "Get 25% off up to ₹100 on movie tickets* booked through District by Zomato, once every month"
+- Quote: "you need to stay spend-active with any transaction in the current calendar month"
+
+## IndusInd Celesta on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/indusind-celesta-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹700
+- Key condition: Free tickets run out each day; 3 free tickets a month, shared with add-on cards
+- Dates: Until 31 Mar 2027
+- Terms: https://www.indusind.bank.in/in/en/microsites/celesta/celesta-entertainment.html
+- Checked: 1 Jan 2027, 04:05 IST
+- Quote: "IndusInd Bank Celesta Credit Card"
+- Quote: "Avail up to 3 free tickets in a month"
+- Quote: "The number of free tickets available daily are limited and customers can avail this offer on a First Come First Serve basis"
+- Quote: "The Offer is Valid till 31st March 2027"
 
 ## IndusInd Crest on BookMyShow: 2nd ticket free
 
@@ -553,7 +608,7 @@
 - Key condition: Free tickets run out each day
 - Dates: Until 31 Mar 2027
 - Terms: https://www.indusind.bank.in/in/en/microsites/crest/entertainment.html
-- Checked: 30 Dec 2026, 03:11 IST
+- Checked: 1 Jan 2027, 03:50 IST
 - Quote: "IndusInd Bank Crest Credit Card. Buy one movie ticket and get the other one absolutely free"
 - Quote: "The free ticket price is capped at Rs. 700 for IndusInd Bank Credit Cards"
 - Quote: "The offer cannot be combined with any offer / discounts / promotions at the theatres"
@@ -566,7 +621,7 @@
 - Key condition: Buy 2+ tickets in one booking; once a month
 - Dates: Until 31 Mar 2027
 - Terms: https://www.indusind.bank.in/in/en/personal/offer-tnc/bookmyshow-tnc.html
-- Checked: 30 Dec 2026, 03:08 IST
+- Checked: 1 Jan 2027, 03:48 IST
 - Quote: "Buy 1 Get 1 Ticket Free upto Rs. 200 on Movies with IndusInd Eazydiner Platinum Credit Card"
 - Quote: "Eligible Bins: 468936 & 35612929"
 - Quote: "Offer is valid on all days of the week"
@@ -579,11 +634,24 @@
 - Key condition: Free tickets run out each day; up to 3 times a month
 - Dates: Until 31 Mar 2027
 - Terms: https://www.indusind.bank.in/in/en/microsites/indulge/pvr-know-more.html
-- Checked: 30 Dec 2026, 03:11 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Now avail Buy 1 Get 1 free! Offer on IndusInd Bank Indulge Credit Card"
 - Quote: "The free ticket price is capped at Rs. 700 for IndusInd Bank Indulge Credit Card"
 - Quote: "The offer cannot be combined with any offer / discounts / promotions at the theatres"
 - Quote: "The Buy 1 Get 1 offer can be availed only when payments are made using a valid IndusInd Bank Indulge Credit Card"
+
+## IndusInd Pioneer Infinite Debit on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/indusind-pioneer-infinite-debit-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹750
+- Key condition: Comes with a PIONEER account; first come, first served; 4 free tickets a quarter, 1 a booking
+- Dates: From 1 Jan 2026. No end date stated in the terms
+- Terms: https://www.indusind.bank.in/pioneer/personal-banking/cards/pioneer-infinite-debit-card.html
+- Checked: 1 Jan 2027, 04:05 IST
+- Quote: "IndusInd Bank PIONEER Infinite Debit Card"
+- Quote: "buy 1 get 1 free offer for tickets booked on BookMyShow.com in India"
+- Quote: "get 4 free movie tickets up to Rs. 750 per ticket and 4 free non-movie tickets up to Rs. 1000 per ticket each quarter"
+- Quote: "One free ticket per transaction per day"
 
 ## IndusInd Tiger on BookMyShow: 2 free tickets a year
 
@@ -592,11 +660,85 @@
 - Key condition: See the terms for conditions
 - Dates: No end date stated in the terms
 - Terms: https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html
-- Checked: 30 Dec 2026, 03:22 IST
+- Checked: 1 Jan 2027, 04:01 IST
 - Quote: "By choosing the IndusInd Bank Tiger Credit Card, you’ve set yourself apart"
 - Quote: "IndusInd Bank Tiger Credit Card is a co‐branded credit card issued by IndusInd Bank"
 - Quote: "One complimentary movie ticket upto ₹500 on BookMyShow every 6 months in a financial year"
 - Quote: "BookMyShow Offer Assured 2 Tickets of ₹ 500 per year"
+
+## Kotak Cashback+ on BookMyShow: 20% off
+
+- Page: https://bookmyfdfs.in/offer/kotak-cashbackplus-bms-20pct/
+- Benefit: 20% off, up to ₹150
+- Key condition: Book for ₹299 or more; once a month
+- Dates: Until 31 Mar 2027
+- Terms: https://images.kotak.bank.in/bank/mailers/2026/files/BMS%20T&C.pdf
+- Checked: 1 Jan 2027, 04:02 IST
+- Quote: "holding Kotak Cashback+ Credit Card issued by"
+- Quote: "excluding BMS Stream & Food & Beverages on BookMyShow"
+- Quote: "20% instant discount upto Rs. 150 only on BookMyShow"
+- Quote: "The cardholder can avail the Offer once per month per card"
+
+## Kotak Cashback+ on PVR INOX: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/kotak-cashbackplus-pvrinox-bogo/
+- Benefit: 2nd ticket free, up to ₹250
+- Key condition: Book on the PVR INOX site or app; once a month
+- Dates: Until 31 Mar 2027
+- Terms: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card/exclusive-offers.html
+- Checked: 1 Jan 2027, 04:02 IST
+- Quote: "This offer can be used once per month on the Kotak Cashback+ Credit Card"
+- Quote: "A minimum of 2 movie tickets must be booked in a single transaction to qualify for the offer."
+- Quote: "Offer is valid only on bookings made digitally"
+- Quote: "Offer valid till 31st March 2027"
+
+## Kotak Solitaire on District: 20% off
+
+- Page: https://bookmyfdfs.in/offer/kotak-solitaire-district-20pct/
+- Benefit: 20% off, up to ₹5,000
+- Key condition: Invite-only card; twice a month, shared with dining and shopping on District
+- Dates: 1 Apr 2026 to 31 Mar 2027
+- Code: KOTAKSOLITAIRE
+- Terms: https://images.kotak.bank.in/bank/mailers/2026/files/SolitaireDistrictTnC.pdf
+- Checked: 1 Jan 2027, 04:01 IST
+- Quote: "Valid two times per card per month using Kotak Mahindra Bank Solitaire Credit Card"
+- Quote: "Valid all days from 1st April 2026 to 31st March 2027"
+- Quote: "Get 20% instant discount upto INR 5000"
+- Quote: "The offer is valid across all District categories, including Zomato Dining, District Dining, Nightlife, Movies"
+
+## Kotak 811 Infinity Metal Debit on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/kotak811-infinity-metal-debit-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹300
+- Key condition: Book for ₹400 or more; once a month
+- Dates: No end date stated in the terms
+- Terms: https://images.kotak.bank.in/bank/mailers/2026/files/811_MetalDC_TnC_Apr_26.pdf
+- Checked: 1 Jan 2027, 04:02 IST
+- Quote: "Infinity Metal Debit Card - Terms and Conditions"
+- Quote: "https://www.kotak.com/en/personal-banking/cards/debit-cards/"
+- Quote: "Entertainment Benefit: BookMyShow BoGo"
+- Quote: "It is applicable on a minimum transaction value of ₹400 on Book My Show"
+
+## PNB LUXURA RuPay on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/pnb-luxura-rupay-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹500
+- Key condition: Only some seats are set aside; once a month
+- Dates: No end date stated in the terms
+- Terms: https://creditcard.pnb.bank.in/types16.html
+- Checked: 1 Jan 2027, 04:10 IST
+- Quote: "Buy 1 get 1 ticket up to INR 500 once a month"
+- Quote: "Bookmyshow - from blocked no. of seats"
+
+## PNB LUXURA Visa on BookMyShow: 2nd ticket free
+
+- Page: https://bookmyfdfs.in/offer/pnb-luxura-visa-bms-bogo/
+- Benefit: 2nd ticket free, up to ₹200
+- Key condition: Once a month
+- Dates: No end date stated in the terms
+- Terms: https://creditcard.pnb.bank.in/types17.html
+- Checked: 1 Jan 2027, 04:11 IST
+- Quote: "Buy 1 get 1 ticket up to INR 200 once a month"
 
 ## RBL Bank Platinum Choice / Blockbuster / Fun + / MoneyTap Black / Movies & More / Shoprite on BookMyShow: 10% off
 
@@ -605,7 +747,7 @@
 - Key condition: See the terms for conditions
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum Choice 10% discount, up to Rs. 100 All days 15 times/year"
 - Quote: "Blockbuster 10% discount, up to Rs. 100 All days 15 times/year"
 - Quote: "Fun + 10% discount, up to Rs. 100 All days 15 times/year"
@@ -618,7 +760,7 @@
 - Key condition: Once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Cookies 10% discount, up to Rs. 300 All days Once a month"
 - Quote: "Monthly Treats 10% discount, up to Rs. 300 All days Once a month"
 - Quote: "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
@@ -631,7 +773,7 @@
 - Key condition: Once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Binge Buy 1 ticket and get 1 free, up to Rs. 200, All days Once a month"
 - Quote: "CA Buy 1 ticket and get 1 free, up to Rs. 200 All days Once a month"
 - Quote: "Freedom Buy 1 ticket and get 1 free, up to Rs. 200 All days Once a month"
@@ -644,7 +786,7 @@
 - Key condition: Once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum LifeEasy Buy 1 ticket and get 1 free, up to Rs. 200 All days Once a month"
 - Quote: "Platinum ShopSmart Buy 1 ticket and get 1 free, up to Rs. 200 All days Once a month"
 - Quote: "World Max Buy 1 ticket and get 1 free, up to Rs. 200 All days Once a month"
@@ -657,7 +799,7 @@
 - Key condition: Twice a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum ShopGain Buy 1 ticket and get 1 free, up to Rs. 200 All days Twice a month"
 - Quote: "World Plus Buy 1 ticket and get 1 free, up to Rs. 200 All days Twice a month"
 - Quote: "World Prime Buy 1 ticket and get 1 free, up to Rs. 200 All days Twice a month"
@@ -670,7 +812,7 @@
 - Key condition: Wednesday shows only; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum Max Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
 - Quote: "Platinum Prime Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
 - Quote: "Titanium Delight Buy 1 ticket and get 1 free, up to Rs. 200 Wednesday Once a month"
@@ -683,7 +825,7 @@
 - Key condition: Shows on Saturday or Sunday only; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "MoneyTap Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month"
 - Quote: "Paisabazaar Duet Plus Buy 1 ticket and get 1 free, up to Rs. 200 Saturday and Sunday Once a month"
 - Quote: "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
@@ -696,7 +838,7 @@
 - Key condition: Twice a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Insignia Rs 500 off All days Twice a month"
 - Quote: "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
 - Quote: "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow Website"
@@ -709,7 +851,7 @@
 - Key condition: Comes with an Insignia Preferred account; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/debit-cards/insignia-preferred-banking-debit-card-bms-terms-and-conditions.pdf
-- Checked: 31 Dec 2026, 05:47 IST
+- Checked: 1 Jan 2027, 04:04 IST
 - Quote: "RBL Bank Insignia Preferred Banking Debit Card Terms and Conditions"
 - Quote: "Buy One Get one ticket Free on BookMyShow"
 - Quote: "Users can avail offer once per card per month"
@@ -722,7 +864,7 @@
 - Key condition: Buy 2+ tickets in one booking; once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/debit-cards/tnc-pinnacle-debit-card.pdf
-- Checked: 31 Dec 2026, 05:47 IST
+- Checked: 1 Jan 2027, 04:05 IST
 - Quote: "RBL Bank Pinnacle Debit Card Terms and Conditions"
 - Quote: "Buy One Get One Ticket Free on movies on BookMyShow"
 - Quote: "need to buy minimum two tickets to avail the offer"
@@ -735,7 +877,7 @@
 - Key condition: See the terms for conditions
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum Advantage 20% discount, up to Rs. 100 All days 15 times/year"
 - Quote: "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
 - Quote: "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow Website"
@@ -748,7 +890,7 @@
 - Key condition: Once a month
 - Dates: No end date stated in the terms
 - Terms: https://webassets.rbl.bank.in/document/offer-pdfs/bms-offers.pdf
-- Checked: 31 Dec 2026, 05:34 IST
+- Checked: 1 Jan 2027, 03:51 IST
 - Quote: "Platinum Maxima Buy 1 ticket and get 1 free, up to Rs. 100 All days Once a month"
 - Quote: "Guide on how to avail discount on BookMyShow on RBL Bank Credit Cards"
 - Quote: "Steps to avail monthly offer on RBL Bank Credit Cards on BookMyShow Website"
@@ -761,11 +903,24 @@
 - Key condition: See the terms for conditions
 - Dates: No end date stated in the terms
 - Terms: https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum-card.page
-- Checked: 30 Dec 2026, 03:20 IST
+- Checked: 1 Jan 2027, 03:59 IST
 - Quote: "Convenience Fee charged, as applicable"
 - Quote: "Apply Now for AURUM Card A few details to start with Title Mr. Ms. Mrs. Verify with OTP I authorize SBICPSL & its representatives to call me or SMS me with reference to my Credit Card application"
 - Quote: "AURUM cardholders can also authorize a secretary/executive assistant to conduct limited interactions with SBI Card on their behalf"
 - Quote: "2 free tickets applicable per booking"
+
+## SBI Card PSB ELITE on BookMyShow: 2 free tickets a month
+
+- Page: https://bookmyfdfs.in/offer/sbicard-psb-elite-bms-2free/
+- Benefit: 2 free tickets a month, up to ₹500 for both
+- Key condition: Book on the BookMyShow website; 2 tickets a month
+- Dates: No end date stated in the terms
+- Terms: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/banking-tnc/psb-elite-tnc.pdf
+- Checked: 1 Jan 2027, 04:07 IST
+- Quote: "What is PSB SBI Card ELITE Contactless Credit Card?"
+- Quote: "Process for availing the Free Movie Tickets"
+- Quote: "Customer to select/ book two (2) or more tickets/seats basis availability"
+- Quote: "shall be applicable for Maximum of two (2) tickets booked in a month"
 
 ## Standard Chartered Beyond on BookMyShow: 2nd ticket free
 
@@ -775,7 +930,7 @@
 - Dates: No end date stated in the terms
 - Code: SCBPROMOOFFER
 - Terms: https://www.sc.bank.in/credit-cards/beyond-credit-cards/
-- Checked: 31 Dec 2026, 05:52 IST
+- Checked: 1 Jan 2027, 04:12 IST
 - Quote: "applicable to only Standard Chartered Beyond credit card clients on the BookMyShow App/Website"
 - Quote: "Select the Standard Chartered Beyond Offer code SCBPROMOOFFER"
 - Quote: "Buy 1 Get 1 offer on purchasing minimum 2 movie/non-movie tickets each"
@@ -788,7 +943,7 @@
 - Key condition: Saturday or Sunday only; book for the same weekend
 - Dates: No end date stated in the terms
 - Terms: https://www.sc.bank.in/credit-cards/digismart-card/inox/
-- Checked: 31 Dec 2026, 05:53 IST
+- Checked: 1 Jan 2027, 04:13 IST
 - Quote: "Buy one Get one offer on movie tickets with the DigiSmart Credit Card"
 - Quote: "eligible to book any movie show either on the same day (i.e. Saturday) or the next day (i.e. Sunday)"
 - Quote: "Valid on Saturday and Sunday only."
@@ -801,19 +956,6 @@
 - Key condition: Check how to claim it; once a month
 - Dates: No end date stated in the terms
 - Terms: https://www.sc.bank.in/credit-cards/simplycash-credit-card/
-- Checked: 31 Dec 2026, 05:53 IST
+- Checked: 1 Jan 2027, 04:13 IST
 - Quote: "Buy 1 Get 1 Offer on BookMyShow"
 - Quote: "one complimentary movie/non-movie ticket every month capped to INR 500"
-
-## HSBC credit cards on BookMyShow: 10% off live events
-
-- Page: https://bookmyfdfs.in/offer/hsbc-allcards-bms-events-10pct/
-- Benefit: 10% off, up to ₹1,000 a month (live event tickets, not movies)
-- Key condition: Once a month
-- Dates: 1 Jul 2026 to 31 Dec 2026
-- Terms: https://www.hsbc.bank.in/credit-cards/offers/bookmyshow-saturday/
-- Checked: 31 Dec 2026, 05:30 IST
-- Quote: "Offer on Live Events on all HSBC Credit Cards Offer Construct: 10% off up to ₹1000 on booking live event tickets"
-- Quote: "only on BookMyShow mobile application"
-- Quote: "Transactions where payment (partial or full) is made using any other mode of payment (other bank cards or e-wallet options) will not be eligible for the Offer"
-- Quote: "Transactions where payments are made with HSBC Credit Cards using any e-wallet will not be eligible for the Offer"
