@@ -2573,6 +2573,9 @@ def week_path(y: int, w: int, current: bool) -> str:
     return "/this-week/" if current else f"/this-week/{y}-w{w:02d}/"
 
 
+WEEK_CHANGES = 12
+
+
 def weekly_pages(site: "Site", offers: list, changes: list, hist: Path, now: datetime, spots: list) -> list:
     """One dated digest per ISO week with data. The running week is /this-week/; a finished week keeps a permanent
     /this-week/YYYY-wNN/ built from that week's last snapshot. Article dates are real: datePublished is the week's
@@ -2619,9 +2622,15 @@ def weekly_pages(site: "Site", offers: list, changes: list, hist: Path, now: dat
                 else " No new, changed or ended offers were recorded this week.")
         answer = (f"<strong>Week of {E(label)}: {len(movie)} movie offer{'s' if len(movie) != 1 else ''} "
                   f"{'pass' if current else 'passed'} our checks</strong>" + (f", with caps of {rng}." if rng else ".") + E(tail))
+        # 1 Jan 2027: a night that added 17 offers made this list longer than the offers people came for. Newest day first,
+        # what ended before what's new (nobody should plan on it), WEEK_CHANGES lines, and the change log has every one.
+        top = sorted(wk, key=lambda c: ({"removed": 0, "changed": 1}.get(c["type"], 2)))
+        top = sorted(top, key=lambda c: c["date"], reverse=True)[:WEEK_CHANGES]
+        more = (f'<p class="log-one">And {len(wk) - len(top)} more this week. <a href="/changes/">See every change</a>.</p>'
+                if len(wk) > len(top) else "")
         changes_html = ('<ol class="log log-1">' + "".join(
             f'<li class="log-i"><span class="tag">{E(c["label"])} · {E(fmt_day(_d(c["date"])))}</span><p>{E(c["text"])}</p></li>'
-            for c in wk) + "</ol>") if wk else '<p class="log-one">Nothing new, changed or ended this week.</p>'
+            for c in top) + "</ol>" + more) if wk else '<p class="log-one">Nothing new, changed or ended this week.</p>'
         rows = [offer_row(o, today if current else asof.astimezone(IST).date(), with_app=True, link_card=current) for o in movie]
         head = ["Card", "Where"] + ROW_HEAD[1:]
         tbl = table(rows, head, f"Movie offers {'that pass' if current else 'that passed'} our checks, week of {E(label)}",
