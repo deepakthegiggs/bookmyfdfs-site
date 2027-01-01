@@ -13,7 +13,7 @@
   "valid_to": "2027-01-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2027-01-01T02:29:37+05:30",
+  "spotted_at": "2027-01-02T02:26:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -31,7 +31,7 @@
   "valid_to": "2027-03-31",
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-31T04:12:09+05:30",
+  "spotted_at": "2027-01-02T02:26:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -571,7 +571,7 @@
   "valid_to": null,
   "code": null,
   "confidence": "medium",
-  "spotted_at": "2026-12-29T05:25:33+05:30",
+  "spotted_at": "2027-01-02T02:26:18+05:30",
   "notes": "found by google/gemini-2.5-flash-lite:online",
   "found_by": "discovery"
  },
@@ -960,7 +960,7 @@
   "source_date": "2026-07-13",
   "valid_to": null,
   "code": null,
-  "spotted_at": "2027-01-01T04:13:43+05:30",
+  "spotted_at": "2027-01-02T02:26:18+05:30",
   "notes": "Quote joins heading and line. Min 2 tickets, once per card per month. Older than 60 days."
  },
  {

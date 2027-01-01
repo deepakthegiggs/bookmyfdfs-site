@@ -1,8 +1,8 @@
 {
  "/": {
-  "hash": "f2a2cc3bf43bdfc1",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "036c861f1ee6f89e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/about/": {
@@ -18,14 +18,14 @@
   "noindex": false
  },
  "/bank/au/": {
-  "hash": "4ce3b4eb420b419e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:45+05:30",
+  "hash": "2d2341b1a31473f3",
+  "lastmod": "2027-01-02",
+  "modified": "2026-12-31T05:44:08+05:30",
   "noindex": false
  },
  "/bank/au/bookmyshow/": {
-  "hash": "feac62336adaeaff",
-  "lastmod": "2027-01-01",
+  "hash": "c25f123335b136ad",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:44:08+05:30",
   "noindex": false
  },
@@ -36,26 +36,26 @@
   "noindex": false
  },
  "/bank/axis/": {
-  "hash": "f383829b8d124516",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:15+05:30",
+  "hash": "a0f51ca89382a8d5",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:05+05:30",
   "noindex": false
  },
  "/bank/axis/bookmyshow/": {
-  "hash": "b799b3612aa12d5e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:56+05:30",
+  "hash": "db09ac780aeffc64",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:01+05:30",
   "noindex": false
  },
  "/bank/axis/district/": {
-  "hash": "16e6ba0865b02c8b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:15+05:30",
+  "hash": "93864347c411d015",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:05+05:30",
   "noindex": false
  },
  "/bank/bandhan/": {
-  "hash": "90d2282ad2b71f02",
-  "lastmod": "2027-01-01",
+  "hash": "45b28ff49539f5fd",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:34:12+05:30",
   "noindex": false
  },
@@ -66,146 +66,146 @@
   "noindex": false
  },
  "/bank/bobcard/": {
-  "hash": "6dae7b6cd4055222",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:31+05:30",
+  "hash": "0aeeb0e7c418f352",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:23:20+05:30",
   "noindex": false
  },
  "/bank/dbs/": {
-  "hash": "2bb53b54e2513b51",
-  "lastmod": "2027-01-01",
+  "hash": "89a9d06f322c6560",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-30T03:10:15+05:30",
   "noindex": false
  },
  "/bank/hdfc-bank/": {
-  "hash": "30768a6f93435662",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:16+05:30",
+  "hash": "094246218c5afb0b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:22+05:30",
   "noindex": false
  },
  "/bank/hsbc/": {
-  "hash": "a818e489d5f80d3f",
-  "lastmod": "2027-01-01",
+  "hash": "6cc9a5187e191845",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:30:55+05:30",
   "noindex": false
  },
  "/bank/icici/": {
-  "hash": "89ddb519618f9afb",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:27+05:30",
+  "hash": "9c20c8d0ad780a60",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:32+05:30",
   "noindex": false
  },
  "/bank/idfc-first/": {
-  "hash": "c9d67c9022aa7a4a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "5c7de0a7bda851dc",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/bank/idfc-first/bookmyshow/": {
-  "hash": "c07f82f83a81ddf3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:09+05:30",
+  "hash": "d99ff0f859b1a2d7",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:55+05:30",
   "noindex": false
  },
  "/bank/idfc-first/district/": {
-  "hash": "121648f28e9316b3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "4a610bb641d3adc9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/bank/indusind/": {
-  "hash": "9deb6007cb2c1bd7",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "7fe73534280e5bd2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/bank/kotak/": {
-  "hash": "8228c533125b15ef",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:45+05:30",
+  "hash": "dd093891bbcb95a9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:31+05:30",
   "noindex": false
  },
  "/bank/kotak/bookmyshow/": {
-  "hash": "d772e46639aa93f5",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:06+05:30",
+  "hash": "01925b1c188177be",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:51+05:30",
   "noindex": false
  },
  "/bank/kotak/district/": {
-  "hash": "268d08430aaffe4d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:45+05:30",
+  "hash": "c12db89fddddcce0",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:31+05:30",
   "noindex": false
  },
  "/bank/kotak/pvr-inox/": {
-  "hash": "3d0220cc293d7a31",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:37+05:30",
+  "hash": "2c241b26c34cffa3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:22+05:30",
   "noindex": false
  },
  "/bank/pnb/": {
-  "hash": "7608b6fc599482de",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:10:05+05:30",
+  "hash": "65eb13f7546d158c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:24:28+05:30",
   "noindex": false
  },
  "/bank/rbl-bank/": {
-  "hash": "d80106537d8e249d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "78e9837d469efec3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/bank/sbi-card/": {
-  "hash": "67a010af4c00a7e4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:59:33+05:30",
+  "hash": "cdf49afe36f7ed73",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:21+05:30",
   "noindex": false
  },
  "/bank/standard-chartered/": {
-  "hash": "3eb4155a16eaf168",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:12:45+05:30",
+  "hash": "31119bcdb5f3b5c8",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:11+05:30",
   "noindex": false
  },
  "/bank/standard-chartered/bookmyshow/": {
-  "hash": "c26fa5965d0e4438",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:12:45+05:30",
+  "hash": "dcc5514cc5257bc6",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:11+05:30",
   "noindex": false
  },
  "/bank/standard-chartered/pvr-inox/": {
-  "hash": "4bc68d8a7d7eecc6",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:06+05:30",
+  "hash": "8abd1f61ba2ebeb3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:32+05:30",
   "noindex": false
  },
  "/best-card-for-movie-tickets/": {
-  "hash": "f758b62b866d8b6e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "7d7da705496e2db0",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/bookmyshow-offers/": {
-  "hash": "b575025fc87f26a1",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "a7e3735588736696",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/buy-1-get-1-movie-tickets/": {
-  "hash": "5eb35b9f6edffc93",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "bdf06b58667760e4",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/calendar/": {
-  "hash": "5f97f27235927211",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "37d564e699f51964",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/card/au-ivy/": {
-  "hash": "3b157f32b2734721",
-  "lastmod": "2026-12-31",
+  "hash": "a7292863479154b1",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:50:58+05:30",
   "noindex": false
  },
@@ -222,86 +222,86 @@
   "noindex": false
  },
  "/card/axis-burgundy-private-debit/": {
-  "hash": "749e0504f485ac65",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:05+05:30",
+  "hash": "7c8068a9503d8c6c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:53+05:30",
   "noindex": false
  },
  "/card/axis-burgundy-private/": {
-  "hash": "16e2b4a12d7d73d3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:26+05:30",
+  "hash": "bc39aa86faf6b435",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:14+05:30",
   "noindex": false
  },
  "/card/axis-burgundy/": {
-  "hash": "0b94499d78cbe4a4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:23+05:30",
+  "hash": "f396494dcf61e561",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:29+05:30",
   "noindex": false
  },
  "/card/axis-indianoil/": {
-  "hash": "5e34932c8a5f8cb5",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:47+05:30",
+  "hash": "fb8a0560dd437135",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:35+05:30",
   "noindex": false
  },
  "/card/axis-indigo-premium/": {
-  "hash": "e34f415e19f26186",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:06:02+05:30",
+  "hash": "6df7ecb4a413ff7e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:48+05:30",
   "noindex": false
  },
  "/card/axis-my-zone/": {
-  "hash": "ddf261dcf8369eaa",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:36+05:30",
+  "hash": "b5091a67ed35b031",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:26+05:30",
   "noindex": false
  },
  "/card/axis-neo/": {
-  "hash": "f328fe8d9eaeaba4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:56+05:30",
+  "hash": "cbc3b1118b4b93d9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:01+05:30",
   "noindex": false
  },
  "/card/axis-olympus/": {
-  "hash": "85c7600485b713fe",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:59:44+05:30",
+  "hash": "964920d7abbe1224",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:32+05:30",
   "noindex": false
  },
  "/card/axis-priority/": {
-  "hash": "81ff07263b0af472",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:09+05:30",
+  "hash": "2de1340aa59769b6",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:56+05:30",
   "noindex": false
  },
  "/card/axis-privilege/": {
-  "hash": "f66431ca41f5841f",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:00+05:30",
+  "hash": "8e3229082d7bcac1",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:08+05:30",
   "noindex": false
  },
  "/card/axis-reserve/": {
-  "hash": "65ba7ad880202103",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:40+05:30",
+  "hash": "a9949a8c89ad75a9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:45+05:30",
   "noindex": false
  },
  "/card/axis-select/": {
-  "hash": "567ca3e4c7435b43",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:15+05:30",
+  "hash": "a24064fd10291c5c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:05+05:30",
   "noindex": false
  },
  "/card/bandhan-elite/": {
-  "hash": "e210298e57f01a9a",
-  "lastmod": "2027-01-01",
+  "hash": "2abef496719b2557",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:33:45+05:30",
   "noindex": true
  },
  "/card/bandhan-mastercard-platinum-plus/": {
-  "hash": "6f931e423992b3d0",
-  "lastmod": "2027-01-01",
+  "hash": "54fd16d1aa2e75b9",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:34:12+05:30",
   "noindex": true
  },
@@ -312,309 +312,309 @@
   "noindex": false
  },
  "/card/bobcard-eterna/": {
-  "hash": "a8951bd04fa52a3b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:31+05:30",
+  "hash": "a48954bca432ceee",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:23:20+05:30",
   "noindex": false
  },
  "/card/bobcard-hpcl-energie/": {
-  "hash": "98631d13f8d06383",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:55+05:30",
+  "hash": "631c0d58f899e07d",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:23:44+05:30",
   "noindex": false
  },
  "/card/dbs-vantage/": {
-  "hash": "d838cda37295090a",
-  "lastmod": "2027-01-01",
+  "hash": "c5d1eaebe33687cc",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-30T03:10:15+05:30",
   "noindex": true
  },
  "/card/hdfc-bank-diners-club-privilege/": {
-  "hash": "4d0f873e0d0471fc",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:16+05:30",
+  "hash": "bad939c03185905e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:22+05:30",
   "noindex": false
  },
  "/card/hdfc-bank-harley-davidson-diners-club/": {
-  "hash": "07ad8ff4d1b118b9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:06+05:30",
+  "hash": "e40f299fa5a32ce2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:55+05:30",
   "noindex": false
  },
  "/card/hdfc-bank-pixel-times/": {
-  "hash": "28a3fcae99b489ef",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:07:46+05:30",
+  "hash": "8b632af84f840dea",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:34+05:30",
   "noindex": false
  },
  "/card/hsbc-premier/": {
-  "hash": "46236197c4593dd8",
-  "lastmod": "2027-01-01",
+  "hash": "d4f6943dc2548915",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:30:55+05:30",
   "noindex": true
  },
  "/card/icici-adani-one-icici-bank-platinum/": {
-  "hash": "61ca9997f3e01598",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:57:19+05:30",
+  "hash": "476622dba6fc4468",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:28+05:30",
   "noindex": false
  },
  "/card/icici-adani-one-signature/": {
-  "hash": "9cb9f23f717c1fb3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:58+05:30",
+  "hash": "fdf52478d2423357",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:08+05:30",
   "noindex": false
  },
  "/card/icici-chennai-super-kings/": {
-  "hash": "4b8f3012e1fd832a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:21+05:30",
+  "hash": "02ece7ba98587e2f",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:30+05:30",
   "noindex": false
  },
  "/card/icici-coral-debit/": {
-  "hash": "f3e1175737f16923",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:35+05:30",
+  "hash": "39dd5d24ee157300",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:41+05:30",
   "noindex": false
  },
  "/card/icici-coral/": {
-  "hash": "c637ffccbe7f2665",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:27+05:30",
+  "hash": "6e5325e704b3e3f4",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:32+05:30",
   "noindex": false
  },
  "/card/icici-emeralde/": {
-  "hash": "b84f82173dbe7b8d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:28+05:30",
+  "hash": "1b9dfd583c3046f6",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:34+05:30",
   "noindex": false
  },
  "/card/icici-emirates-emeralde/": {
-  "hash": "d70420e83fb2c19a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:17+05:30",
+  "hash": "854b935aa81eda33",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:26+05:30",
   "noindex": false
  },
  "/card/icici-emirates-sapphiro/": {
-  "hash": "75b93f03a4c5eda3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:38+05:30",
+  "hash": "241c07bbbf6d8ec3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:47+05:30",
   "noindex": false
  },
  "/card/icici-expressions/": {
-  "hash": "33139d5fbee0232c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:42+05:30",
+  "hash": "1d94261339124d71",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:50+05:30",
   "noindex": false
  },
  "/card/icici-hpcl-super-saver/": {
-  "hash": "b1053d211dac873a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:01+05:30",
+  "hash": "092aa1f36772698a",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:09+05:30",
   "noindex": false
  },
  "/card/icici-makemytrip/": {
-  "hash": "40a6689b1b76101f",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:57:40+05:30",
+  "hash": "5b6b2ef44e427ab1",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:49+05:30",
   "noindex": false
  },
  "/card/icici-rubyx-debit/": {
-  "hash": "4423485e0788197d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:57+05:30",
+  "hash": "d3bbbe27379d0d2b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:06+05:30",
   "noindex": false
  },
  "/card/icici-rubyx/": {
-  "hash": "d7436a2f66923f7f",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:47+05:30",
+  "hash": "45d1977478e76ff1",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:53+05:30",
   "noindex": false
  },
  "/card/icici-sapphiro-debit/": {
-  "hash": "ca59eb63dff502b0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:15+05:30",
+  "hash": "aec8d1a49512efc3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:18+05:30",
   "noindex": false
  },
  "/card/icici-sapphiro/": {
-  "hash": "7421fe52adc1772b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:08+05:30",
+  "hash": "2b608f3bab0e1411",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:13+05:30",
   "noindex": false
  },
  "/card/idfc-first-ashva/": {
-  "hash": "fc873c341fb2e724",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:37+05:30",
+  "hash": "63eb2464f86e5f11",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:43+05:30",
   "noindex": false
  },
  "/card/idfc-first-classic/": {
-  "hash": "2e97a3f59ca3c37a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "775ff2636c7d3f11",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/card/idfc-first-ea-n/": {
-  "hash": "12349f71fb8901a0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:45+05:30",
+  "hash": "846f552c568a32a9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:31+05:30",
   "noindex": false
  },
  "/card/idfc-first-mayura/": {
-  "hash": "9bb5f094269e933f",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:01+05:30",
+  "hash": "3b2dbae87e00f1be",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:07+05:30",
   "noindex": false
  },
  "/card/idfc-first-power/": {
-  "hash": "6316652f13873a5e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:22+05:30",
+  "hash": "6d9e701b14c19a6e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:07+05:30",
   "noindex": false
  },
  "/card/idfc-first-private/": {
-  "hash": "48268187558e6d3a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:09+05:30",
+  "hash": "75bc54de7252118b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:55+05:30",
   "noindex": false
  },
  "/card/idfc-first-select/": {
-  "hash": "a3b32b1da4830146",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "fc0047560f654cd5",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/card/idfc-first-swyp/": {
-  "hash": "9f0dc74698b65991",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:57+05:30",
+  "hash": "fc9e703bb96f854c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:18:42+05:30",
   "noindex": false
  },
  "/card/idfc-first-wow-black/": {
-  "hash": "84cd6453e071ea66",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:33+05:30",
+  "hash": "96bde14c210cd272",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:18:18+05:30",
   "noindex": false
  },
  "/card/indusind-celesta/": {
-  "hash": "a757c277d06f791c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:28+05:30",
+  "hash": "c7a0e4c49e3fd023",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:15+05:30",
   "noindex": false
  },
  "/card/indusind-crest/": {
-  "hash": "4c389d149b7b904b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:50:40+05:30",
+  "hash": "ec2c0e0479e29813",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:05+05:30",
   "noindex": false
  },
  "/card/indusind-eazydiner-platinum/": {
-  "hash": "cd24c4836e55246e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "cc1f5b6873808865",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/card/indusind-indulge/": {
-  "hash": "436a5bd19d62647c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:02+05:30",
+  "hash": "4c0547ef5289a7e6",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:27+05:30",
   "noindex": false
  },
  "/card/indusind-pioneer-infinite/": {
-  "hash": "04b406df8581780e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:51+05:30",
+  "hash": "8f04788ca93da20b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:37+05:30",
   "noindex": false
  },
  "/card/indusind-tiger/": {
-  "hash": "cfb3d9393e863285",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:24+05:30",
+  "hash": "3b5376216950d411",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:10+05:30",
   "noindex": false
  },
  "/card/kotak-811-infinity-metal/": {
-  "hash": "20c0c251342b9ba3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:57+05:30",
+  "hash": "4ff8666edee4020b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:42+05:30",
   "noindex": false
  },
  "/card/kotak-cashback/": {
-  "hash": "7f02b776ae1f64ef",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:06+05:30",
+  "hash": "fd87f93181baa705",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:51+05:30",
   "noindex": false
  },
  "/card/kotak-solitaire/": {
-  "hash": "63f7c34562396df7",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:45+05:30",
+  "hash": "f8e3a6c81b83877e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:31+05:30",
   "noindex": false
  },
  "/card/pnb-luxura/": {
-  "hash": "ba01d8359f889ea2",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:10:05+05:30",
+  "hash": "a0d51ceb066450ae",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:24:28+05:30",
   "noindex": false
  },
  "/card/rbl-bank-insignia-preferred-banking/": {
-  "hash": "83f34d6b1734b9f9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:56+05:30",
+  "hash": "c526b16caa80b498",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:42+05:30",
   "noindex": false
  },
  "/card/rbl-bank-insignia/": {
-  "hash": "1627e0037848b897",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "ded360850b638a14",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/card/rbl-bank-pinnacle/": {
-  "hash": "183f0c6ae3bf7db5",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:16+05:30",
+  "hash": "beee03a9e7cecd1f",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:02+05:30",
   "noindex": false
  },
  "/card/rbl-bank-platinum-advantage/": {
-  "hash": "1b07ad5569ac7bbc",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "ebea3059195380c2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/card/rbl-bank-platinum-maxima/": {
-  "hash": "4d634493c7098cd8",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "40d844c8478a0dc2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/card/sbi-card-aurum/": {
-  "hash": "6209062f56d99dca",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:59:33+05:30",
+  "hash": "e4f4cd7fd1ae2779",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:21+05:30",
   "noindex": false
  },
  "/card/sbi-card-psb-elite/": {
-  "hash": "81448e8e4f922178",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:07:34+05:30",
+  "hash": "62501d16f9463dc2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:21+05:30",
   "noindex": false
  },
  "/card/standard-chartered-beyond/": {
-  "hash": "3f43fef01472b56b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:12:45+05:30",
+  "hash": "b406d101fe99a132",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:11+05:30",
   "noindex": false
  },
  "/card/standard-chartered-digismart/": {
-  "hash": "60fec74d6582f6d9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:06+05:30",
+  "hash": "84cc145ea8125f34",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:32+05:30",
   "noindex": false
  },
  "/card/standard-chartered-simply-cash/": {
-  "hash": "072874f4c6756cf6",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "5506113f755b60d8",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/": {
@@ -636,9 +636,9 @@
   "noindex": false
  },
  "/cards/axis/": {
-  "hash": "182ed19935a48af0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "376c5414dc2c56e4",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/bank-of-baroda/": {
@@ -666,9 +666,9 @@
   "noindex": false
  },
  "/cards/dbs/": {
-  "hash": "5dc2c3150d8b075e",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "ad0112b8e7b458de",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/federal-bank/": {
@@ -690,9 +690,9 @@
   "noindex": false
  },
  "/cards/hsbc/": {
-  "hash": "c0dd63d6fb3f7f65",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "1fb79cbaa4f0d087",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/icici/": {
@@ -732,9 +732,9 @@
   "noindex": false
  },
  "/cards/rbl-bank/": {
-  "hash": "654586a0a343112e",
-  "lastmod": "2026-12-31",
-  "modified": "2026-12-31T05:53:26+05:30",
+  "hash": "a58f88272cbb1936",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/sbi-card/": {
@@ -768,9 +768,9 @@
   "noindex": false
  },
  "/changes/": {
-  "hash": "bedf9a4111e6bad0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "76e5d3c45cfaaa3f",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/corrections/": {
@@ -780,9 +780,9 @@
   "noindex": false
  },
  "/debit-card-movie-offers/": {
-  "hash": "014521c12bc6260a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:23+05:30",
+  "hash": "e291b0afdb88c4d0",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:29+05:30",
   "noindex": false
  },
  "/disclosures/": {
@@ -792,15 +792,15 @@
   "noindex": false
  },
  "/district-offers/": {
-  "hash": "e0a3debe9df88aae",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:15+05:30",
+  "hash": "e4bd237cc21be355",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:05+05:30",
   "noindex": false
  },
  "/guide/how-movie-card-offers-work/": {
-  "hash": "bb0991cdd8c59adf",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "2046134e8d8939ca",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/how-we-check/": {
@@ -810,8 +810,8 @@
   "noindex": false
  },
  "/offer/au-ivy-debit-bms-bogo/": {
-  "hash": "aef0effed1b62714",
-  "lastmod": "2026-12-31",
+  "hash": "396f191edfdd2d7a",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:50:58+05:30",
   "noindex": false
  },
@@ -828,86 +828,86 @@
   "noindex": false
  },
  "/offer/axis-burgundy-debit-bms-bogo/": {
-  "hash": "0915268f5e2ed68d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:23+05:30",
+  "hash": "0068e9e4e27ccf9c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:29+05:30",
   "noindex": false
  },
  "/offer/axis-burgundy-private-cc-bms-bogo/": {
-  "hash": "0c3934af97767f52",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:26+05:30",
+  "hash": "a572a9dc2d0f0dcf",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:14+05:30",
   "noindex": false
  },
  "/offer/axis-burgundy-private-debit-bms-bogo/": {
-  "hash": "97938d3bcc4a4872",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:05+05:30",
+  "hash": "4d53fc3b0e200ed6",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:53+05:30",
   "noindex": false
  },
  "/offer/axis-indianoil-bms-10pct/": {
-  "hash": "f32953d3e9136edb",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:00:47+05:30",
+  "hash": "bc0da70fe3398f44",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:35+05:30",
   "noindex": false
  },
  "/offer/axis-indigo-premium-bms-bogo/": {
-  "hash": "a184c2bc437bb9fe",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:06:02+05:30",
+  "hash": "f4c0408f4d515efb",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:48+05:30",
   "noindex": false
  },
  "/offer/axis-myzone-district-bogo/": {
-  "hash": "18b0829f67fbbf56",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:36+05:30",
+  "hash": "9f8206657c255255",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:26+05:30",
   "noindex": false
  },
  "/offer/axis-neo-bms-10pct/": {
-  "hash": "2af8ac6e29cd62f9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:56+05:30",
+  "hash": "0fd987ce046eb5c9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:01+05:30",
   "noindex": false
  },
  "/offer/axis-olympus-bms-bogo/": {
-  "hash": "7225b8724d0469c4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:59:44+05:30",
+  "hash": "13686aff6f1c6e5b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:32+05:30",
   "noindex": false
  },
  "/offer/axis-priority-debit-bms-25pct/": {
-  "hash": "f7d445c3befdfa3b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:09+05:30",
+  "hash": "11376d8cea26a2b8",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:15:56+05:30",
   "noindex": false
  },
  "/offer/axis-privilege-district-bogo/": {
-  "hash": "e832052893bc47de",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:00+05:30",
+  "hash": "01cf02919ea6728a",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:08+05:30",
   "noindex": false
  },
  "/offer/axis-reserve-bms-bogo/": {
-  "hash": "e469ed7f6668fbc7",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:40+05:30",
+  "hash": "02075adecf4534ab",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:45+05:30",
   "noindex": false
  },
  "/offer/axis-select-district-bogo/": {
-  "hash": "a51657065535fb3c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:15+05:30",
+  "hash": "6858c8e52d6bfff2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:04:05+05:30",
   "noindex": false
  },
  "/offer/bandhan-elite-debit-bms-bogo/": {
-  "hash": "ac83e3e6d8f364e0",
-  "lastmod": "2027-01-01",
+  "hash": "a5b61551e0c9768a",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:33:45+05:30",
   "noindex": true
  },
  "/offer/bandhan-mastercard-platinum-plus-debit-bms-bogo/": {
-  "hash": "95c7f88e98dc6089",
-  "lastmod": "2027-01-01",
+  "hash": "3b1840ba0819a025",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:34:12+05:30",
   "noindex": true
  },
@@ -918,411 +918,411 @@
   "noindex": false
  },
  "/offer/bobcard-eterna-district-bogo/": {
-  "hash": "42df46ee5ed7640c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:31+05:30",
+  "hash": "dd6dff203d6e8629",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:23:20+05:30",
   "noindex": false
  },
  "/offer/bobcard-hpcl-energie-district-25pct/": {
-  "hash": "9ca9097514e563c6",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:55+05:30",
+  "hash": "64ab181c76525a7d",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:23:44+05:30",
   "noindex": false
  },
  "/offer/dbs-vantage-bms-50pct/": {
-  "hash": "36a75776e7a3b172",
-  "lastmod": "2027-01-01",
+  "hash": "bb706fcf2a4a8cec",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-30T03:10:15+05:30",
   "noindex": true
  },
  "/offer/hdfc-diners-privilege-bms-bogo/": {
-  "hash": "6020aa12da74db53",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:16+05:30",
+  "hash": "0ac6b390e78c8cb7",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:22+05:30",
   "noindex": false
  },
  "/offer/hdfc-harley-diners-bms-bogo/": {
-  "hash": "ee4db8446370dfe4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:08:06+05:30",
+  "hash": "02e7c45cdd5a494c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:55+05:30",
   "noindex": false
  },
  "/offer/hdfc-pixel-times-bms-25pct/": {
-  "hash": "317d4d21f65b6a05",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:07:46+05:30",
+  "hash": "a55255c1605e6d51",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:34+05:30",
   "noindex": false
  },
  "/offer/hsbc-allcards-bms-events-10pct/": {
-  "hash": "73e13d57b4aa7526",
-  "lastmod": "2027-01-01",
+  "hash": "d04f059313e96fe1",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:30:55+05:30",
   "noindex": true
  },
  "/offer/hsbc-premier-bms-bogo/": {
-  "hash": "85088f92cb70899a",
-  "lastmod": "2027-01-01",
+  "hash": "39bc687f34b05ac7",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:30:55+05:30",
   "noindex": true
  },
  "/offer/hsbc-select-bms-saturday-bogo/": {
-  "hash": "74c1b113641d3378",
-  "lastmod": "2027-01-01",
+  "hash": "f1974c5f146db9d7",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-31T05:30:55+05:30",
   "noindex": true
  },
  "/offer/icici-adani-one-platinum-card-bms-25pct/": {
-  "hash": "8f3ed48df6449065",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:57:19+05:30",
+  "hash": "3847e7a1e48755ef",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:28+05:30",
   "noindex": false
  },
  "/offer/icici-adani-one-signature-card-bms-bogo/": {
-  "hash": "165db9c9d78048a1",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:58+05:30",
+  "hash": "18be8ff5110b8b17",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:08+05:30",
   "noindex": false
  },
  "/offer/icici-coral-card-bms-25pct/": {
-  "hash": "44c77b8b3e25bb42",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:27+05:30",
+  "hash": "452d7762bb28e299",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:32+05:30",
   "noindex": false
  },
  "/offer/icici-coral-debit-bms-25pct/": {
-  "hash": "8d10b14d016d2348",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:35+05:30",
+  "hash": "26715daf54e364ff",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:41+05:30",
   "noindex": false
  },
  "/offer/icici-csk-card-bms-25pct/": {
-  "hash": "2e2799de2cb6376a",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:21+05:30",
+  "hash": "51cb1ad6da6c8d5b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:30+05:30",
   "noindex": false
  },
  "/offer/icici-emeralde-card-bms-bogo/": {
-  "hash": "71a6f97ed81a0819",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:28+05:30",
+  "hash": "c60b1d1a52e84367",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:34+05:30",
   "noindex": false
  },
  "/offer/icici-emirates-emeralde-card-bms-bogo/": {
-  "hash": "81c4e877d522b4d0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:17+05:30",
+  "hash": "b19638001135d0bb",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:26+05:30",
   "noindex": false
  },
  "/offer/icici-emirates-sapphiro-card-bms-bogo/": {
-  "hash": "05af50f52c3a9825",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:56:38+05:30",
+  "hash": "cd6c9ffb5db0f6fc",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:47+05:30",
   "noindex": false
  },
  "/offer/icici-expressions-card-bms-25pct/": {
-  "hash": "92ecc4e2969c388c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:42+05:30",
+  "hash": "7b9968a52d13cc7b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:50+05:30",
   "noindex": false
  },
  "/offer/icici-hpcl-super-saver-card-bms-25pct/": {
-  "hash": "73469879340a6702",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:58:01+05:30",
+  "hash": "4fdaae6b5c3b67da",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:13:09+05:30",
   "noindex": false
  },
  "/offer/icici-makemytrip-card-bms-25pct/": {
-  "hash": "242b9b860e9e52bf",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:57:40+05:30",
+  "hash": "e72067cc8b124494",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:12:49+05:30",
   "noindex": false
  },
  "/offer/icici-rubyx-card-bms-25pct/": {
-  "hash": "31f992b3ef92653c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:52:47+05:30",
+  "hash": "7acc208f4adcb49c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:07:53+05:30",
   "noindex": false
  },
  "/offer/icici-rubyx-debit-bms-25pct/": {
-  "hash": "1969bc97af700bfa",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:57+05:30",
+  "hash": "f00d1b86a7a1c09b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:11:06+05:30",
   "noindex": false
  },
  "/offer/icici-sapphiro-card-bms-bogo/": {
-  "hash": "5e1d8d60ab44abbe",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:53:08+05:30",
+  "hash": "2d152350130ca476",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:08:13+05:30",
   "noindex": false
  },
  "/offer/icici-sapphiro-debit-bms-25pct/": {
-  "hash": "50d4e57e67f6e645",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:15+05:30",
+  "hash": "4c6daaf5861c1ed8",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:18+05:30",
   "noindex": false
  },
  "/offer/idfc-ashva-district-bogo/": {
-  "hash": "2d9089134be456ed",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:54:37+05:30",
+  "hash": "3f19e3413453198a",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:09:43+05:30",
   "noindex": false
  },
  "/offer/idfc-classic-district-bogo/": {
-  "hash": "81d1530a8d4ec5d0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "7dfa3110ed3d9bea",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/offer/idfc-earn-district-25pct/": {
-  "hash": "552ba58ee67d2aa6",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:45+05:30",
+  "hash": "c85fa33475fa92da",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:31+05:30",
   "noindex": false
  },
  "/offer/idfc-mayura-district-bogo/": {
-  "hash": "a3496c23e116f23f",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:55:01+05:30",
+  "hash": "cacbcf46e645e3f9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:10:07+05:30",
   "noindex": false
  },
  "/offer/idfc-power-plus-district-25pct/": {
-  "hash": "92f3150c31025137",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:22+05:30",
+  "hash": "a19cf9f1d78efc5e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:07+05:30",
   "noindex": false
  },
  "/offer/idfc-private-bms-750off/": {
-  "hash": "91cd2b46a8668397",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:09+05:30",
+  "hash": "953098fc8063ab13",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:55+05:30",
   "noindex": false
  },
  "/offer/idfc-select-district-bogo/": {
-  "hash": "c927eef6ea6fe044",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "6c97caf1d7b5340e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/offer/idfc-swyp-district-25pct/": {
-  "hash": "91768a5f686957ca",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:57+05:30",
+  "hash": "783d4a6672189021",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:18:42+05:30",
   "noindex": false
  },
  "/offer/idfc-wealth-diamond-district-bogo/": {
-  "hash": "acf2f8da4e234668",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:49:44+05:30",
+  "hash": "dedca66d163369e9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:05:33+05:30",
   "noindex": false
  },
  "/offer/idfc-wow-black-district-25pct/": {
-  "hash": "47d6ae4922475f4c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:03:33+05:30",
+  "hash": "65629b8b1257d08e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:18:18+05:30",
   "noindex": false
  },
  "/offer/indusind-celesta-bms-bogo/": {
-  "hash": "fd4d25ed6ac246f9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:28+05:30",
+  "hash": "f3548e7e6364966a",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:15+05:30",
   "noindex": false
  },
  "/offer/indusind-crest-bms-bogo/": {
-  "hash": "4064bfa89decb6a1",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:50:40+05:30",
+  "hash": "acf0d8d9090db756",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:05+05:30",
   "noindex": false
  },
  "/offer/indusind-eazydiner-platinum-bms-bogo/": {
-  "hash": "ef97d2669c02f474",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "0ebccc3382e37a97",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/offer/indusind-indulge-bms-bogo/": {
-  "hash": "fdefd1e125049c07",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:02+05:30",
+  "hash": "5d76fac131ab4b83",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:27+05:30",
   "noindex": false
  },
  "/offer/indusind-pioneer-infinite-debit-bms-bogo/": {
-  "hash": "53a417fa5bdb2fcb",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:51+05:30",
+  "hash": "ca9ef083654ee145",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:37+05:30",
   "noindex": false
  },
  "/offer/indusind-tiger-bms-complimentary/": {
-  "hash": "8a49b4b040f271f4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:24+05:30",
+  "hash": "c5756e459a396646",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:10+05:30",
   "noindex": false
  },
  "/offer/kotak-cashbackplus-bms-20pct/": {
-  "hash": "cdd6b37aff1bcf73",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:06+05:30",
+  "hash": "b1ad9a36d13a5495",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:51+05:30",
   "noindex": false
  },
  "/offer/kotak-cashbackplus-pvrinox-bogo/": {
-  "hash": "26ff4e54262950a4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:37+05:30",
+  "hash": "02f49f3279f78305",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:22+05:30",
   "noindex": false
  },
  "/offer/kotak-solitaire-district-20pct/": {
-  "hash": "2597dae08b45b6d0",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:01:45+05:30",
+  "hash": "df853da25d91bcb2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:16:31+05:30",
   "noindex": false
  },
  "/offer/kotak811-infinity-metal-debit-bms-bogo/": {
-  "hash": "fbbcd7f543bc3637",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:57+05:30",
+  "hash": "8506b2a46bf07d55",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:42+05:30",
   "noindex": false
  },
  "/offer/pnb-luxura-rupay-bms-bogo/": {
-  "hash": "2683821a81dfccda",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:10:05+05:30",
+  "hash": "cadc21df69c7816a",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:24:28+05:30",
   "noindex": false
  },
  "/offer/pnb-luxura-visa-bms-bogo/": {
-  "hash": "aa27104ec6ad10f9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:11:08+05:30",
+  "hash": "ff8a0d1368568777",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:24:51+05:30",
   "noindex": false
  },
  "/offer/rbl-10pct-15peryear-bms/": {
-  "hash": "8a3fb263c52ea9a6",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "eae80eb76cd692cf",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-10pct300-monthly-bms/": {
-  "hash": "dfd8db18592c57fd",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "c968a3e08bf40d84",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-bogo200-alldays-monthly-bms-2/": {
-  "hash": "26a7f89a1ca5d18b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "40170b1f734b56eb",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-bogo200-alldays-monthly-bms/": {
-  "hash": "0ad0af91d1e46a88",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "30ec479f31cedef4",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-bogo200-alldays-twice-bms/": {
-  "hash": "75280f3252eed23c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "36b4f6b9ced1ee6f",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-bogo200-wednesday-bms/": {
-  "hash": "df086189d3647db4",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "3c18231ac137c42b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-bogo200-weekend-bms/": {
-  "hash": "a499e58e76d287a9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "97f168a6d1ba3ff1",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-insignia-500off-bms/": {
-  "hash": "5c96b892aae635c3",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "9a2924755ad8de3f",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-insignia-debit-bms-bogo/": {
-  "hash": "05cc965ebdef8433",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:04:56+05:30",
+  "hash": "cc8947fb95b25366",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:19:42+05:30",
   "noindex": false
  },
  "/offer/rbl-pinnacle-debit-bms-bogo/": {
-  "hash": "baa576b8311b5d56",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:05:16+05:30",
+  "hash": "ef48ed4e528721ac",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:20:02+05:30",
   "noindex": false
  },
  "/offer/rbl-platinum-advantage-20pct-bms/": {
-  "hash": "da69bfee12585cd5",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "ace200c4200bb675",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/rbl-platinum-maxima-bogo100-bms/": {
-  "hash": "314251e03a1c70f1",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:51:24+05:30",
+  "hash": "b5e22e839df80b6e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:06:49+05:30",
   "noindex": false
  },
  "/offer/sbicard-aurum-bms-complimentary/": {
-  "hash": "bb72889b432aa44d",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:59:33+05:30",
+  "hash": "85779471a11abf71",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:14:21+05:30",
   "noindex": false
  },
  "/offer/sbicard-psb-elite-bms-2free/": {
-  "hash": "ce766861cf806097",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:07:34+05:30",
+  "hash": "a1e667b6159d80b2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:22:21+05:30",
   "noindex": false
  },
  "/offer/sc-beyond-bms-bogo/": {
-  "hash": "84f8dfa43f907e98",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:12:45+05:30",
+  "hash": "09c371b554969393",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:11+05:30",
   "noindex": false
  },
  "/offer/sc-digismart-inox-bogo/": {
-  "hash": "3cd185659009a779",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:06+05:30",
+  "hash": "7d8b9505e91a4c03",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:32+05:30",
   "noindex": false
  },
  "/offer/sc-simply-cash-bms-bogo/": {
-  "hash": "2b1fadcc90b0415b",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "17f4534b5b0c0dc7",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/offers-on/friday/": {
-  "hash": "d74debf802dd609c",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "71a424f5787ee0a5",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/offers-on/saturday/": {
-  "hash": "d8049407f9a875d9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "beb5ebb1aafc39a9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/offers-on/sunday/": {
-  "hash": "5dbc327dcbda7d84",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "b7334fab1b57cc9e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/offers-on/wednesday/": {
-  "hash": "c1553fa59bc08a51",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T03:48:05+05:30",
+  "hash": "f481b1d884a5627e",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:03:54+05:30",
   "noindex": false
  },
  "/pvr-inox-offers/": {
-  "hash": "2a22eee802d24878",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:02:37+05:30",
+  "hash": "78efe64cf6a8b232",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:17:22+05:30",
   "noindex": false
  },
  "/screens/": {
@@ -1398,45 +1398,45 @@
   "noindex": false
  },
  "/spotted/": {
-  "hash": "760bb0fd131e6f91",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "6d53e01c358ecde0",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/": {
-  "hash": "9b6abfa427761cd9",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "d75d8443fc93a95b",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/2026-w48/": {
-  "hash": "487d5517d58fad8f",
-  "lastmod": "2026-12-30",
-  "modified": "2026-12-30T03:22:09+05:30",
+  "hash": "d9aaee1f70a01272",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/2026-w49/": {
-  "hash": "8cfe90b3a371c316",
-  "lastmod": "2026-12-30",
-  "modified": "2026-12-30T03:22:09+05:30",
+  "hash": "46aec289c0298c6c",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/2026-w50/": {
-  "hash": "db869b6de8dba866",
-  "lastmod": "2026-12-30",
-  "modified": "2026-12-30T03:22:09+05:30",
+  "hash": "c72edffc0258cad3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/2026-w51/": {
-  "hash": "d180ee7ee71dcf9d",
-  "lastmod": "2026-12-30",
-  "modified": "2026-12-30T03:22:09+05:30",
+  "hash": "39f8195f71c037b3",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/this-week/2026-w52/": {
-  "hash": "d76c725835af8898",
-  "lastmod": "2026-12-30",
-  "modified": "2026-12-30T03:22:09+05:30",
+  "hash": "df0e0b45cf040558",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  }
 }
