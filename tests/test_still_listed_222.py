@@ -50,6 +50,10 @@ class GoneBankPage(Base):
             self.assertIn("HSBC's own pages still describe a movie offer for", v)
             self.assertIn("We haven't confirmed those terms yet", v)
         self.assertNotIn("<strong>Yes", read(out, "/bank/hsbc/"))
+        for page in Path(out).rglob("index.html"):   # every card search box comes with its styles (2 Jan: HSBC's and DBS's didn't)
+            t = page.read_text(encoding="utf-8")
+            if 'class="fc"' in t:
+                self.assertIn(".fc input{", t, page)
 
     def test_text_names_no_more_than_four(self):
         rows = [({"n": f"C{i}"}, ["BookMyShow"]) for i in range(6)]

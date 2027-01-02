@@ -3372,7 +3372,8 @@ def page_gone(site: "Site", path: str, name: str, mine: list, changes: list, tod
     crumbs.append((f"{name} offers" if is_bank else name, path))
     badge = f"Ended {fmt_day(last)}" if all_ended else "Not shown now"
     return Page(path, title, desc, h1, answer, body, crumbs, "Last checked", checked,
-                facts(mine) + json.dumps(hist, sort_keys=True) + how + json.dumps([[c["n"], a] for c, a in spotted]), css=GONE_CSS,
+                facts(mine) + json.dumps(hist, sort_keys=True) + how + json.dumps([[c["n"], a] for c, a in spotted]),
+                css=GONE_CSS + (CARDS.CSS if is_bank and CARDS.for_bank(site.cards_list, lead[0].issuer) else ""),
                 noindex=not is_bank or not movie or (today - last).days > GONE_INDEX_DAYS,
                 hero=f'<p class="gone-badge">{E(badge)}</p>')
 

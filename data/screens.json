@@ -616,9 +616,13 @@
    "format": "imax",
    "laser": true,
    "status": "upcoming",
-   "opens_on": "2026-12-18",
-   "note": null,
+   "opens_on": "2027-01-08",
+   "missed": "2026-12-18",
+   "read_at": "2027-01-02T17:50:00+05:30",
+   "note": "Delayed from 18 Dec. The multiplex also has one 4DX screen and five regular ones.",
    "src": [
+    "s78",
+    "s79",
     "s18"
    ]
   },
@@ -2045,6 +2049,18 @@
    "name": "The Week",
    "url": "https://www.theweek.in/news/entertainment/2026/12/10/love-and-war-official-trailer-released.html",
    "date": "2026-12-10",
+   "kind": "press"
+  },
+  "s78": {
+   "name": "Telugu360",
+   "url": "https://www.telugu360.com/good-news-imax-is-back-to-hyderabad/",
+   "date": "2026-12-28",
+   "kind": "press"
+  },
+  "s79": {
+   "name": "Tupaki",
+   "url": "https://english.tupaki.com/entertainment/hyderabad-amb-victory-imax-theatre-opening-january-8-1521855",
+   "date": "2026-12-28",
    "kind": "press"
   }
  }
