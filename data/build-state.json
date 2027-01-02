@@ -618,9 +618,9 @@
   "noindex": false
  },
  "/cards/": {
-  "hash": "daf086566c2ec253",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "e7aa6d9e4cd2cdc2",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/american-express/": {
@@ -678,9 +678,9 @@
   "noindex": false
  },
  "/cards/hdfc-bank/": {
-  "hash": "0474f6e79f909f88",
-  "lastmod": "2027-01-01",
-  "modified": "2027-01-01T04:13:26+05:30",
+  "hash": "4d3c81aa7a62b7b7",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/hdfc-bank/infinia/": {
@@ -744,9 +744,9 @@
   "noindex": false
  },
  "/cards/standard-chartered/": {
-  "hash": "bc48ede0dbcaa008",
-  "lastmod": "2026-12-31",
-  "modified": "2026-12-31T05:53:26+05:30",
+  "hash": "675299bf2d3b42fb",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/cards/state-bank-of-india/": {
@@ -1326,74 +1326,74 @@
   "noindex": false
  },
  "/screens/": {
-  "hash": "c6d543982e5932fe",
-  "lastmod": "2026-12-29",
-  "modified": "2026-12-16T22:45:00+05:30",
+  "hash": "6d8134d69c41de64",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/screens/ahmedabad/": {
-  "hash": "1ac109f657282027",
-  "lastmod": "2026-12-29",
+  "hash": "1e401df84b290e5d",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/bengaluru/": {
-  "hash": "abf6f40a444fd998",
-  "lastmod": "2026-12-29",
+  "hash": "7e1ddb029787e685",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/chennai/": {
-  "hash": "49d2aa223c7b6ad3",
-  "lastmod": "2026-12-29",
+  "hash": "755121ce80074756",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/delhi-ncr/": {
-  "hash": "74f9b4fd3f9507a1",
-  "lastmod": "2026-12-29",
+  "hash": "b3e09edf28c6a2b8",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/hyderabad/": {
-  "hash": "6586bb662e929864",
-  "lastmod": "2026-12-29",
-  "modified": "2026-12-16T22:45:00+05:30",
+  "hash": "a67b1f3a839d5aa9",
+  "lastmod": "2027-01-02",
+  "modified": "2027-01-02T02:25:52+05:30",
   "noindex": false
  },
  "/screens/kochi/": {
-  "hash": "536e4710fe3617b9",
-  "lastmod": "2026-12-29",
+  "hash": "cd0617d076ad192d",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/kolkata/": {
-  "hash": "5c245762c021e1a3",
-  "lastmod": "2026-12-29",
+  "hash": "7deca2496682025c",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/love-and-war/": {
-  "hash": "5cfa4a6312da3c1d",
-  "lastmod": "2026-12-29",
+  "hash": "d2a38ffd294264ee",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/lucknow/": {
-  "hash": "c30124e796ef51a2",
-  "lastmod": "2026-12-29",
+  "hash": "74e32778ec4dd989",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/mumbai/": {
-  "hash": "16e5a127a7bb421e",
-  "lastmod": "2026-12-29",
+  "hash": "ef11444405106c94",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
  "/screens/pune/": {
-  "hash": "822a02499392c13c",
-  "lastmod": "2026-12-29",
+  "hash": "7da4a60d0940d45f",
+  "lastmod": "2027-01-02",
   "modified": "2026-12-16T22:45:00+05:30",
   "noindex": false
  },
